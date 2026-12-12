@@ -58,8 +58,8 @@ window.I18N_PAGE = {
     'proj.card1desc': 'Menata ulang listing produk, promo, dan performa toko lintas marketplace untuk meningkatkan penjualan.',
     'proj.card2title': 'Desain Kemasan & Branding Multi-Brand',
     'proj.card2desc': 'Merancang kemasan produk untuk berbagai varian brand lintas industri di bawah beberapa merek berbeda.',
-    'proj.card3title': 'Dashboard Laporan Penjualan Multi-Marketplace',
-    'proj.card3desc': 'Menyusun dashboard Google Sheets untuk memantau penjualan dan performa toko secara real-time.',
+    'proj.card3title': 'Integrated E-Commerce &amp; Financial Management System',
+    'proj.card3desc': 'Sistem terintegrasi untuk laporan keuangan, penjualan, stok, iklan, rekonsiliasi dan closing.',
     'proj.detail': 'Lihat Detail',
     'proj.cta': 'Lihat Semua Project',
 
@@ -131,8 +131,8 @@ window.I18N_PAGE = {
     'proj.card1desc': 'Restructured product listings, promotions, and store performance across marketplaces to boost sales.',
     'proj.card2title': 'Multi-Brand Packaging & Branding Design',
     'proj.card2desc': 'Designed product packaging for various brand variants across industries under several different labels.',
-    'proj.card3title': 'Multi-Marketplace Sales Reporting Dashboard',
-    'proj.card3desc': 'Built a Google Sheets dashboard to monitor sales and store performance in real time.',
+    'proj.card3title': 'Integrated E-Commerce &amp; Financial Management System',
+    'proj.card3desc': 'Integrated finance, sales, inventory, advertising, reconciliation and monthly closing system.',
     'proj.detail': 'View Details',
     'proj.cta': 'View All Projects',
 
