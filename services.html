@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="assets/css/styles.css?v=11">
 <link rel="canonical" href="https://dianpurnanugraha.my.id/services.html">
+<link rel="stylesheet" href="assets/css/services-pricing.css?v=2">
 </head>
 <body>
 
@@ -28,6 +29,7 @@
       <li><a href="index.html">Home</a></li>
       <li><a href="project.html">Project</a></li>
 <li><a href="tools.html">Tools</a></li>
+<li><a href="digital-products.html">Products</a></li>
       <li><a href="skill.html">Skill</a></li>
       <li><a href="services.html" class="active">Services</a></li>
       <li><a href="experience.html">Experience</a></li>
@@ -94,6 +96,7 @@
       <h1 data-i18n="svchero.title">Layanan</h1>
       <p data-i18n="svchero.desc">Saya membantu bisnis meningkatkan operasional, penjualan online, dan branding melalui layanan E-commerce &amp; Marketplace Operations, Operasional Bisnis &amp; Administrasi, Design &amp; Content Creative, Digital Marketing &amp; Riset, Web &amp; Teknologi</p>
       <a href="contact.html" class="btn btn-solid"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="svchero.cta">Mari Bekerja Sama</span></a>
+      <a href="#toc-layanan" class="btn sp-hero-link"><i class="fa-solid fa-tags"></i> <span data-i18n="svcp.hero">Lihat Paket &amp; Harga</span></a>
     </div>
 
     <div class="svc-graphic">
@@ -119,6 +122,8 @@
       <p data-i18n="svcgrid.desc">Saya membantu bisnis dan tim untuk bekerja lebih efisien, terorganisir, serta mencapai hasil yang maksimal melalui berbagai keahlian yang saya miliki.</p>
     </div>
 
+<div class="sp-intro" aria-label="Service pricing"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><p><span data-i18n="svcp.intro">Pilih satu atau beberapa jasa. Harga di bawah adalah tarif awal untuk cakupan yang disebutkan; biaya akhir, revisi, dan jadwal disepakati sebelum pembayaran.</span></p></div>
+    <div class="sp-toolbar" id="sp-toolbar"><div><strong><span id="sp-count" aria-live="polite">0</span> <span data-i18n="svcp.selected">jasa dipilih</span></strong><div class="sp-estimate"><span data-i18n="svcp.estimate">Estimasi awal</span>: <b id="sp-bar-total">Rp0</b></div></div><button type="button" class="sp-primary" id="sp-open" disabled><i class="fa-solid fa-clipboard-list"></i> <span data-i18n="svcp.review">Lihat Ringkasan</span></button></div>
     <!-- ===== Kategori A: E-commerce & Marketplace Operations ===== -->
     <div class="svc-category">
       <div class="svc-category-head" style="margin-bottom:18px;">
@@ -143,6 +148,12 @@
             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="svc1.li6">Analisis performa toko</span></li>
             <li><i class="fa-solid fa-circle-check"></i> Customer Service &amp; After-sales</li>
           </ul>
+          <div class="sp-price" data-service="1" data-price="150000">
+            <span class="sp-from"><span data-i18n="svcp.from">Mulai dari</span></span>
+            <strong class="sp-amount">Rp150.000</strong>
+            <p class="sp-scope"><span data-i18n="svcp.scope1">Audit 1 toko + rekomendasi optimasi</span></p>
+            <button type="button" class="sp-select" aria-pressed="false"><i class="fa-solid fa-plus" aria-hidden="true"></i> <span data-i18n="svcp.add">Pilih Jasa</span></button>
+          </div>
         </div>
 
         <!-- Card 2 -->
@@ -166,6 +177,12 @@
             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="svc2.li4">Optimasi SEO marketplace</span></li>
             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="svc2.li5">Banner toko</span></li>
           </ul>
+          <div class="sp-price" data-service="2" data-price="100000">
+            <span class="sp-from"><span data-i18n="svcp.from">Mulai dari</span></span>
+            <strong class="sp-amount">Rp100.000</strong>
+            <p class="sp-scope"><span data-i18n="svcp.scope2">Upload / optimasi maks. 10 listing, 1 platform</span></p>
+            <button type="button" class="sp-select" aria-pressed="false"><i class="fa-solid fa-plus" aria-hidden="true"></i> <span data-i18n="svcp.add">Pilih Jasa</span></button>
+          </div>
         </div>
 
         <!-- Card 3 -->
@@ -182,6 +199,12 @@
 	    <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="svc3.li4">Koordinasi Pengadaan</span></li>
             <li><i class="fa-solid fa-circle-check"></i> Reorder Planning</li>
           </ul>
+          <div class="sp-price" data-service="3" data-price="150000">
+            <span class="sp-from"><span data-i18n="svcp.from">Mulai dari</span></span>
+            <strong class="sp-amount">Rp150.000</strong>
+            <p class="sp-scope"><span data-i18n="svcp.scope3">Setup rekap stok maks. 100 SKU</span></p>
+            <button type="button" class="sp-select" aria-pressed="false"><i class="fa-solid fa-plus" aria-hidden="true"></i> <span data-i18n="svcp.add">Pilih Jasa</span></button>
+          </div>
         </div>
 
         <!-- Card 4 -->
@@ -199,6 +222,12 @@
 	    <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="svc4.li5">Product Strategi</span></li>
             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="svc4.li6">Standarisasi Katalog</span></li>
           </ul>
+          <div class="sp-price" data-service="4" data-price="125000">
+            <span class="sp-from"><span data-i18n="svcp.from">Mulai dari</span></span>
+            <strong class="sp-amount">Rp125.000</strong>
+            <p class="sp-scope"><span data-i18n="svcp.scope4">Standarisasi katalog maks. 20 SKU</span></p>
+            <button type="button" class="sp-select" aria-pressed="false"><i class="fa-solid fa-plus" aria-hidden="true"></i> <span data-i18n="svcp.add">Pilih Jasa</span></button>
+          </div>
         </div>
 
       </div>
@@ -225,6 +254,12 @@
             <li><i class="fa-solid fa-circle-check"></i> Vendor &amp; Purchasing Management</li>
             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="svc5.li4">Koordinasi Tim Operasional</span></li>
           </ul>
+          <div class="sp-price" data-service="5" data-price="150000">
+            <span class="sp-from"><span data-i18n="svcp.from">Mulai dari</span></span>
+            <strong class="sp-amount">Rp150.000</strong>
+            <p class="sp-scope"><span data-i18n="svcp.scope5">1 dokumen SOP sederhana</span></p>
+            <button type="button" class="sp-select" aria-pressed="false"><i class="fa-solid fa-plus" aria-hidden="true"></i> <span data-i18n="svcp.add">Pilih Jasa</span></button>
+          </div>
         </div>
 
         <!-- Card 6 -->
@@ -243,6 +278,12 @@
             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="svc6.li6">Spreadsheet Otomatis</span></li>
             <li><i class="fa-solid fa-circle-check"></i> Budget Tracking</li>
           </ul>
+          <div class="sp-price" data-service="6" data-price="200000">
+            <span class="sp-from"><span data-i18n="svcp.from">Mulai dari</span></span>
+            <strong class="sp-amount">Rp200.000</strong>
+            <p class="sp-scope"><span data-i18n="svcp.scope6">Rekap 1 periode, maks. 100 transaksi</span></p>
+            <button type="button" class="sp-select" aria-pressed="false"><i class="fa-solid fa-plus" aria-hidden="true"></i> <span data-i18n="svcp.add">Pilih Jasa</span></button>
+          </div>
         </div>
 
         <!-- Card 7 -->
@@ -259,6 +300,13 @@
             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="svc7.li4">Penyelesaian Isu Akun Toko</span></li>
 	    <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="svc7.li5">SPT Tahunan Usaha dan Pribadi</span></li>
           </ul>
+          <div class="sp-price" data-service="7" data-price="100000">
+            <span class="sp-from"><span data-i18n="svcp.from">Mulai dari</span></span>
+            <strong class="sp-amount">Rp100.000</strong>
+            <p class="sp-scope"><span data-i18n="svcp.scope7">Pendampingan administrasi dasar, 1 sesi / 60 menit</span></p>
+            <p class="sp-scope"><span data-i18n="svcp.note7">Bukan jasa penasihat hukum/pajak; biaya resmi terpisah.</span></p>
+            <button type="button" class="sp-select" aria-pressed="false"><i class="fa-solid fa-plus" aria-hidden="true"></i> <span data-i18n="svcp.add">Pilih Jasa</span></button>
+          </div>
         </div>
 
         <!-- Card 8 -->
@@ -274,6 +322,12 @@
             <li><i class="fa-solid fa-circle-check"></i> Inventory Report</li>
             <li><i class="fa-solid fa-circle-check"></i> Dashboard Excel / Google Sheets</li>
           </ul>
+          <div class="sp-price" data-service="8" data-price="250000">
+            <span class="sp-from"><span data-i18n="svcp.from">Mulai dari</span></span>
+            <strong class="sp-amount">Rp250.000</strong>
+            <p class="sp-scope"><span data-i18n="svcp.scope8">1 dashboard dasar, maks. 3 indikator utama</span></p>
+            <button type="button" class="sp-select" aria-pressed="false"><i class="fa-solid fa-plus" aria-hidden="true"></i> <span data-i18n="svcp.add">Pilih Jasa</span></button>
+          </div>
         </div>
 
         <!-- Card 9 -->
@@ -288,6 +342,12 @@
             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="svc9.li2">Standarisasi Prosedur</span></li>
             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="svc9.li3">Automasi Tugas Rutin</span></li>
           </ul>
+          <div class="sp-price" data-service="9" data-price="200000">
+            <span class="sp-from"><span data-i18n="svcp.from">Mulai dari</span></span>
+            <strong class="sp-amount">Rp200.000</strong>
+            <p class="sp-scope"><span data-i18n="svcp.scope9">Audit 1 alur kerja + rekomendasi</span></p>
+            <button type="button" class="sp-select" aria-pressed="false"><i class="fa-solid fa-plus" aria-hidden="true"></i> <span data-i18n="svcp.add">Pilih Jasa</span></button>
+          </div>
         </div>
 
         <!-- Card 10 -->
@@ -303,6 +363,12 @@
             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="svc10.li3">Koordinasi Tugas Harian</span></li>
             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="svc10.li4">Dokumentasi Administratif</span></li>
           </ul>
+          <div class="sp-price" data-service="10" data-price="50000">
+            <span class="sp-from"><span data-i18n="svcp.from">Mulai dari</span></span>
+            <strong class="sp-amount">Rp50.000</strong>
+            <p class="sp-scope"><span data-i18n="svcp.scope10">1 jam dukungan administrasi remote</span></p>
+            <button type="button" class="sp-select" aria-pressed="false"><i class="fa-solid fa-plus" aria-hidden="true"></i> <span data-i18n="svcp.add">Pilih Jasa</span></button>
+          </div>
         </div>
 
         <!-- Card 11 -->
@@ -318,6 +384,12 @@
             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="svc11.li3">Dokumen Tutorial Kerja</span></li>
             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="svc11.li4">Pendampingan Implementasi SOP</span></li>
           </ul>
+          <div class="sp-price" data-service="11" data-price="150000">
+            <span class="sp-from"><span data-i18n="svcp.from">Mulai dari</span></span>
+            <strong class="sp-amount">Rp150.000</strong>
+            <p class="sp-scope"><span data-i18n="svcp.scope11">1 sesi pelatihan remote / 60 menit</span></p>
+            <button type="button" class="sp-select" aria-pressed="false"><i class="fa-solid fa-plus" aria-hidden="true"></i> <span data-i18n="svcp.add">Pilih Jasa</span></button>
+          </div>
         </div>
 
       </div>
@@ -344,6 +416,12 @@
             <li><i class="fa-solid fa-circle-check"></i> Packaging Concept</li>
             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="svc12.li4">Label Produk</span></li>
           </ul>
+          <div class="sp-price" data-service="12" data-price="350000">
+            <span class="sp-from"><span data-i18n="svcp.from">Mulai dari</span></span>
+            <strong class="sp-amount">Rp350.000</strong>
+            <p class="sp-scope"><span data-i18n="svcp.scope12">Konsep identitas visual dasar, 1 arah desain</span></p>
+            <button type="button" class="sp-select" aria-pressed="false"><i class="fa-solid fa-plus" aria-hidden="true"></i> <span data-i18n="svcp.add">Pilih Jasa</span></button>
+          </div>
         </div>
 
         <!-- Card 13 -->
@@ -361,6 +439,12 @@
             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="svc13.li5">Foto Produk Tanpa Background</span></li>
             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="svc13.li6">Template Produk untuk Marketplace</span></li>
           </ul>
+          <div class="sp-price" data-service="13" data-price="75000">
+            <span class="sp-from"><span data-i18n="svcp.from">Mulai dari</span></span>
+            <strong class="sp-amount">Rp75.000</strong>
+            <p class="sp-scope"><span data-i18n="svcp.scope13">1 desain statis sederhana, 1 ukuran</span></p>
+            <button type="button" class="sp-select" aria-pressed="false"><i class="fa-solid fa-plus" aria-hidden="true"></i> <span data-i18n="svcp.add">Pilih Jasa</span></button>
+          </div>
         </div>
 
         <!-- Card 14 -->
@@ -378,6 +462,12 @@
             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="svc14.li5">Daftar Menu</span></li>
             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="svc14.li6">Materi Marketing Franchise</span></li>
           </ul>
+          <div class="sp-price" data-service="14" data-price="150000">
+            <span class="sp-from"><span data-i18n="svcp.from">Mulai dari</span></span>
+            <strong class="sp-amount">Rp150.000</strong>
+            <p class="sp-scope"><span data-i18n="svcp.scope14">1 desain materi event sederhana, tanpa cetak</span></p>
+            <button type="button" class="sp-select" aria-pressed="false"><i class="fa-solid fa-plus" aria-hidden="true"></i> <span data-i18n="svcp.add">Pilih Jasa</span></button>
+          </div>
         </div>
 
         <!-- Card 15 -->
@@ -392,6 +482,12 @@
             <li><i class="fa-solid fa-circle-check"></i> Moodboard</li>
             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="svc15.li3">Konsultasi Visual</span></li>
           </ul>
+          <div class="sp-price" data-service="15" data-price="100000">
+            <span class="sp-from"><span data-i18n="svcp.from">Mulai dari</span></span>
+            <strong class="sp-amount">Rp100.000</strong>
+            <p class="sp-scope"><span data-i18n="svcp.scope15">1 moodboard atau konsep konten</span></p>
+            <button type="button" class="sp-select" aria-pressed="false"><i class="fa-solid fa-plus" aria-hidden="true"></i> <span data-i18n="svcp.add">Pilih Jasa</span></button>
+          </div>
         </div>
 
         <!-- Card 16 -->
@@ -407,6 +503,12 @@
             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="svc16.li3">Caption Media Sosial</span></li>
             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="svc16.li4">Artikel &amp; Blog Sederhana</span></li>
           </ul>
+          <div class="sp-price" data-service="16" data-price="50000">
+            <span class="sp-from"><span data-i18n="svcp.from">Mulai dari</span></span>
+            <strong class="sp-amount">Rp50.000</strong>
+            <p class="sp-scope"><span data-i18n="svcp.scope16">3 deskripsi produk singkat</span></p>
+            <button type="button" class="sp-select" aria-pressed="false"><i class="fa-solid fa-plus" aria-hidden="true"></i> <span data-i18n="svcp.add">Pilih Jasa</span></button>
+          </div>
         </div>
 
         <!-- Card 17 -->
@@ -422,6 +524,12 @@
             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="svc17.li3">Editing dengan CapCut &amp; Tools AI</span></li>
             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="svc17.li4">Subtitle &amp; Caption Otomatis</span></li>
           </ul>
+          <div class="sp-price" data-service="17" data-price="125000">
+            <span class="sp-from"><span data-i18n="svcp.from">Mulai dari</span></span>
+            <strong class="sp-amount">Rp125.000</strong>
+            <p class="sp-scope"><span data-i18n="svcp.scope17">1 video pendek maks. 30 detik, aset dari klien</span></p>
+            <button type="button" class="sp-select" aria-pressed="false"><i class="fa-solid fa-plus" aria-hidden="true"></i> <span data-i18n="svcp.add">Pilih Jasa</span></button>
+          </div>
         </div>
 
       </div>
@@ -450,6 +558,12 @@
             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="svc18.li5">Program Afiliasi</span></li>
             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="svc18.li6">Giveaway &amp; Promo Bundling</span></li>
           </ul>
+          <div class="sp-price" data-service="18" data-price="200000">
+            <span class="sp-from"><span data-i18n="svcp.from">Mulai dari</span></span>
+            <strong class="sp-amount">Rp200.000</strong>
+            <p class="sp-scope"><span data-i18n="svcp.scope18">Audit / setup 1 kampanye, anggaran iklan terpisah</span></p>
+            <button type="button" class="sp-select" aria-pressed="false"><i class="fa-solid fa-plus" aria-hidden="true"></i> <span data-i18n="svcp.add">Pilih Jasa</span></button>
+          </div>
         </div>
 
         <!-- Card 19 -->
@@ -465,6 +579,12 @@
             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="svc19.li3">Positioning Produk</span></li>
             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="svc19.li4">Ringkasan Insight Bisnis</span></li>
           </ul>
+          <div class="sp-price" data-service="19" data-price="150000">
+            <span class="sp-from"><span data-i18n="svcp.from">Mulai dari</span></span>
+            <strong class="sp-amount">Rp150.000</strong>
+            <p class="sp-scope"><span data-i18n="svcp.scope19">Riset maks. 5 kompetitor, 1 kategori</span></p>
+            <button type="button" class="sp-select" aria-pressed="false"><i class="fa-solid fa-plus" aria-hidden="true"></i> <span data-i18n="svcp.add">Pilih Jasa</span></button>
+          </div>
         </div>
 
       </div>
@@ -491,6 +611,12 @@
             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="svc20.li3">Optimasi Kecepatan &amp; Struktur Website</span></li>
             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="svc20.li4">Audit &amp; Perbaikan SEO Dasar</span></li>
           </ul>
+          <div class="sp-price" data-service="20" data-price="200000">
+            <span class="sp-from"><span data-i18n="svcp.from">Mulai dari</span></span>
+            <strong class="sp-amount">Rp200.000</strong>
+            <p class="sp-scope"><span data-i18n="svcp.scope20">Audit SEO dasar, maks. 3 halaman</span></p>
+            <button type="button" class="sp-select" aria-pressed="false"><i class="fa-solid fa-plus" aria-hidden="true"></i> <span data-i18n="svcp.add">Pilih Jasa</span></button>
+          </div>
         </div>
 
         <!-- Card 21 -->
@@ -506,6 +632,12 @@
             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="svc21.li3">Pengelolaan Domain &amp; Hosting Dasar</span></li>
             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="svc21.li4">Monitoring Performa Website</span></li>
           </ul>
+          <div class="sp-price" data-service="21" data-price="150000">
+            <span class="sp-from"><span data-i18n="svcp.from">Mulai dari</span></span>
+            <strong class="sp-amount">Rp150.000</strong>
+            <p class="sp-scope"><span data-i18n="svcp.scope21">Update maks. 5 konten pada website yang ada</span></p>
+            <button type="button" class="sp-select" aria-pressed="false"><i class="fa-solid fa-plus" aria-hidden="true"></i> <span data-i18n="svcp.add">Pilih Jasa</span></button>
+          </div>
         </div>
 
         <!-- Card 22 -->
@@ -521,6 +653,12 @@
             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="svc22.li3">Portofolio &amp; Katalog Online</span></li>
             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="svc22.li4">Integrasi Form &amp; Kontak</span></li>
           </ul>
+          <div class="sp-price" data-service="22" data-price="500000">
+            <span class="sp-from"><span data-i18n="svcp.from">Mulai dari</span></span>
+            <strong class="sp-amount">Rp500.000</strong>
+            <p class="sp-scope"><span data-i18n="svcp.scope22">1 landing page statis sederhana, domain/hosting terpisah</span></p>
+            <button type="button" class="sp-select" aria-pressed="false"><i class="fa-solid fa-plus" aria-hidden="true"></i> <span data-i18n="svcp.add">Pilih Jasa</span></button>
+          </div>
         </div>
 
         <!-- Card 23 -->
@@ -536,6 +674,12 @@
             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="svc23.li3">Automasi Sistem Sederhana</span></li>
             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="svc23.li4">Troubleshooting Software (Remote)</span></li>
           </ul>
+          <div class="sp-price" data-service="23" data-price="100000">
+            <span class="sp-from"><span data-i18n="svcp.from">Mulai dari</span></span>
+            <strong class="sp-amount">Rp100.000</strong>
+            <p class="sp-scope"><span data-i18n="svcp.scope23">1 sesi troubleshooting remote / 60 menit</span></p>
+            <button type="button" class="sp-select" aria-pressed="false"><i class="fa-solid fa-plus" aria-hidden="true"></i> <span data-i18n="svcp.add">Pilih Jasa</span></button>
+          </div>
         </div>
 
         <!-- Card 24 -->
@@ -551,6 +695,12 @@
             <li><i class="fa-solid fa-circle-check"></i> AI Research</li>
             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="svc24.li4">AI Automation Sederhana</span></li>
           </ul>
+          <div class="sp-price" data-service="24" data-price="100000">
+            <span class="sp-from"><span data-i18n="svcp.from">Mulai dari</span></span>
+            <strong class="sp-amount">Rp100.000</strong>
+            <p class="sp-scope"><span data-i18n="svcp.scope24">1 workflow AI sederhana atau sesi 60 menit</span></p>
+            <button type="button" class="sp-select" aria-pressed="false"><i class="fa-solid fa-plus" aria-hidden="true"></i> <span data-i18n="svcp.add">Pilih Jasa</span></button>
+          </div>
         </div>
 
         <!-- Card 25 -->
@@ -566,6 +716,12 @@
             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="svc25.li3">Custom Menu &amp; Fungsi Sheets</span></li>
             <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="svc25.li4">Trigger &amp; Penjadwalan Otomatis</span></li>
           </ul>
+          <div class="sp-price" data-service="25" data-price="300000">
+            <span class="sp-from"><span data-i18n="svcp.from">Mulai dari</span></span>
+            <strong class="sp-amount">Rp300.000</strong>
+            <p class="sp-scope"><span data-i18n="svcp.scope25">1 automasi Google Sheets sederhana, 1 alur kerja</span></p>
+            <button type="button" class="sp-select" aria-pressed="false"><i class="fa-solid fa-plus" aria-hidden="true"></i> <span data-i18n="svcp.add">Pilih Jasa</span></button>
+          </div>
         </div>
 
       </div>
@@ -704,6 +860,7 @@
           <li><a href="index.html">Home</a></li>
           <li><a href="project.html">Project</a></li>
 <li><a href="tools.html">Tools</a></li>
+<li><a href="digital-products.html">Products</a></li>
           <li><a href="skill.html">Skill</a></li>
           <li><a href="services.html">Services</a></li>
           <li><a href="experience.html">Experience</a></li>
@@ -742,9 +899,37 @@
   </div>
 </footer>
 
+<dialog id="sp-dialog" class="sp-dialog" aria-labelledby="sp-title">
+  <div class="sp-dialog-head"><h2 id="sp-title"><span data-i18n="svcp.quote">Ringkasan Jasa</span></h2><button type="button" class="sp-close" id="sp-close" aria-label="Tutup" data-i18n-attr="aria-label:svcp.close">&times;</button></div>
+  <div class="sp-dialog-body">
+    <div id="sp-items"></div>
+    <div class="sp-total"><span><span data-i18n="svcp.estimate">Estimasi awal</span></span><strong id="sp-total">Rp0</strong></div>
+    <label for="sp-name"><span data-i18n="svcp.name">Nama / perusahaan (opsional)</span></label><input id="sp-name" type="text" maxlength="100" autocomplete="name">
+    <label for="sp-brief"><span data-i18n="svcp.brief">Kebutuhan proyek (opsional)</span></label><textarea id="sp-brief" maxlength="600" rows="3"></textarea>
+    <div class="sp-protection" aria-labelledby="sp-payment-title">
+      <h3 id="sp-payment-title" data-i18n="svcp.paymentTitle">Rencana pembayaran</h3>
+      <div id="sp-stages" aria-live="polite"></div>
+      <p class="sp-terms" data-i18n="svcp.paymentNote">Simulasi dari estimasi awal, bukan tagihan. Jasa bulanan dibayar penuh di awal bulan sesuai penawaran final.</p>
+    </div>
+    <div class="sp-reference"><span data-i18n="svcp.reference">Referensi permintaan</span> <strong id="sp-ref">—</strong></div>
+    <details class="sp-policy" open><summary data-i18n="svcp.policyTitle">Ketentuan jasa & pembayaran</summary><ol>
+      <li data-i18n="svcp.policy1">Konsultasi awal dan estimasi harga gratis; penawaran final mencakup ruang lingkup, biaya, deadline, revisi, dan garansi jika disepakati.</li>
+      <li data-i18n="svcp.policy2">Pengerjaan dimulai setelah penawaran disetujui dan pembayaran tahap pertama terverifikasi.</li>
+      <li data-i18n="svcp.policy3">Permintaan di luar brief atau kuota revisi memerlukan persetujuan biaya dan jadwal tambahan.</li>
+      <li data-i18n="svcp.policy4">Preview disediakan untuk pemeriksaan. File final dan source code yang termasuk ruang lingkup diserahkan setelah pelunasan.</li>
+      <li data-i18n="svcp.policy5">Jika dibatalkan, biaya pekerjaan yang telah dilakukan dan biaya yang telah disepakati diperhitungkan terhadap DP; sisa yang tidak terpakai dikembalikan sesuai kesepakatan.</li>
+      <li data-i18n="svcp.policy6">Pengerjaan dapat ditangguhkan jika pembayaran melewati tenggat. Hak dan akses milik klien tidak akan dinonaktifkan sepihak.</li>
+    </ol></details>
+    <label class="sp-consent"><input type="checkbox" id="sp-agree"><span data-i18n="svcp.agree">Saya memahami ketentuan awal ini dan akan menyetujui penawaran final sebelum pembayaran.</span></label>
+    <p class="sp-terms"><span data-i18n="svcp.terms">Tidak ada pembayaran saat ini. BCA atau QRIS tersedia setelah penawaran disetujui. Biaya pihak ketiga, pajak, dan kebutuhan tambahan dibahas jika berlaku.</span></p>
+    <div class="sp-actions"><button type="button" id="sp-clear" class="sp-select"><span data-i18n="svcp.clear">Kosongkan</span></button><a id="sp-send" class="sp-primary" target="_blank" rel="noopener noreferrer" aria-disabled="true"><i class="fa-brands fa-whatsapp"></i> <span data-i18n="svcp.send">Minta Penawaran via WhatsApp</span></a></div>
+  </div>
+</dialog>
+
 <script src="assets/js/i18n-common.js"></script>
 <script src="assets/js/i18n-services.js"></script>
 <script src="assets/js/i18n.js"></script>
+<script src="assets/js/services-pricing.js?v=2"></script>
 <script src="assets/js/reading-progress.js"></script>
 <script src="assets/js/nav-toggle.js"></script>
 <script src="assets/js/fab-back-to-top-toc.js"></script>
