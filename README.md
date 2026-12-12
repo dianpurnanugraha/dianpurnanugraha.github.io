@@ -2,15 +2,21 @@
 
 Website portofolio statis bilingual (Indonesia / English) untuk menampilkan profil, pengalaman, layanan, keahlian, proyek, Insight, dan kontak profesional sebagai **E-commerce Operations & Business Operations Specialist**.
 
-**Website:** [dianpurnanugraha.my.id](https://dianpurnanugraha.my.id) · **Rilis paket:** V2.6.2
+**Website:** [dianpurnanugraha.my.id](https://dianpurnanugraha.my.id) · **Rilis paket:** V2.7.2
 
 ## Ringkasan
 
-- 22 proyek aktif dalam 6 kategori; 5 proyek sistem lama dikonsolidasikan menjadi 1 Flagship Project.
+- 23 proyek aktif dalam 6 kategori; 5 proyek sistem lama dikonsolidasikan menjadi 1 Flagship Project.
 - 10 artikel Insight.
 - 35 pilihan modul Google Sheets pada Live Demo native.
 - 6 modul Automation Showcase dengan cuplikan Google Apps Script.
 - Desain responsif, navigasi antarproyek, dan pilihan bahasa ID/EN.
+
+## Free Business Tools
+
+[Tools](tools.html) berisi enam aplikasi lokal dengan navigasi tab (satu aplikasi tampil pada satu waktu; input dan hasil dipertahankan saat berpindah tab dalam halaman): Profit Calculator, ROAS Simulator, Invoice/Delivery Note/Quotation (print/PDF), Inventory (localStorage + CSV), Data Converter (CSV/TSV UTF-8), Barcode Code 39 & QR Code ASCII (SVG). Tarif manual, hasil estimasi. XLSX harus dikonversi ke CSV dahulu. Tidak ada backend Tools; inventaris tidak sinkron antarperangkat. QR encoder MIT/Apache attribution: `assets/js/qr-encoder.js` dan `assets/js/QR-LICENSE.txt`.
+
+[Personal Portfolio & Business Tools](project-portfolio-development.html) mendokumentasikan pengembangan website dan aplikasi dengan template project standar (tantangan, proses, hasil, live demo, tag, navigasi, dan CTA).
 
 ## Flagship Projects
 
@@ -72,7 +78,8 @@ Lima URL lama tetap tersedia sebagai pengalihan ke Flagship Project:
 | [`services.html`](services.html) | Layanan profesional |
 | [`skill.html`](skill.html) | Kompetensi, skill, dan tools |
 | [`experience.html`](experience.html) | Riwayat pengalaman kerja |
-| [`project.html`](project.html) | Daftar 22 proyek dengan filter kategori |
+| [`project.html`](project.html) | Daftar 23 proyek dengan filter kategori |
+| [`tools.html`](tools.html) | Enam aplikasi bisnis interaktif |
 | [`insight.html`](insight.html) | Daftar artikel Insight |
 | [`contact.html`](contact.html) | Kontak dan tautan sosial media |
 
@@ -181,8 +188,10 @@ Migrasi dari repository sebelum Flagship Project: gunakan patch GitHub V2.5.10 (
 - WhatsApp: +62 812 9573 3476
 - LinkedIn: [dianpurnanugraha](https://www.linkedin.com/in/dianpurnanugraha/)
 
-_Dokumentasi diperbarui: 12 Desember 2026 · V2.6.2._
+_Dokumentasi diperbarui: 12 Desember 2026 · V2.7.2._
 
 ## Game & Software Development
 
 - [Crop to Crown: Rise to Riches](project-crop-to-crown.html)
+
+- [Personal Portfolio & Business Tools](project-portfolio-development.html)
