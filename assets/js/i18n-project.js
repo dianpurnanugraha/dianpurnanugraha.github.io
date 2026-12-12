@@ -1,6 +1,8 @@
 /* ===================== KAMUS HALAMAN: project.html ===================== */
 window.I18N_PAGE = {
   id: {
+    "web.title": "Personal Portfolio &amp; Business Tools",
+    "web.desc": "Website bilingual dan enam aplikasi bisnis interaktif berbasis browser.",
     '_title': 'Project — Dian Purna Nugraha, S.Kom.',
     '_metaDesc': 'Kumpulan proyek dan studi kasus Dian Purna Nugraha, S.Kom. di bidang e-commerce, branding, marketing, dan business operations.',
     '_ogTitle': 'Project — Dian Purna Nugraha, S.Kom.',
@@ -94,6 +96,8 @@ window.I18N_PAGE = {
     'connect.footerNote': 'Hasil Nyata &nbsp;•&nbsp; Detail Terjaga &nbsp;•&nbsp; Tepat Waktu'
   },
   en: {
+    "web.title": "Personal Portfolio &amp; Business Tools",
+    "web.desc": "Bilingual website and six interactive browser-based business applications.",
     '_title': 'Project — Dian Purna Nugraha, S.Kom.',
     '_metaDesc': 'A collection of projects and case studies by Dian Purna Nugraha, S.Kom. in e-commerce, branding, marketing, and business operations.',
     '_ogTitle': 'Project — Dian Purna Nugraha, S.Kom.',
