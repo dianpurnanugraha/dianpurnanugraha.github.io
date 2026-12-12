@@ -145,12 +145,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://dianpurnanugraha.my.id/project-finance-report.html</loc>
-    <lastmod>2026-09-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://dianpurnanugraha.my.id/project-flashsale.html</loc>
     <lastmod>2026-09-14</lastmod>
     <changefreq>monthly</changefreq>
@@ -158,18 +152,6 @@
   </url>
   <url>
     <loc>https://dianpurnanugraha.my.id/project-fotografi-produk.html</loc>
-    <lastmod>2026-09-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://dianpurnanugraha.my.id/project-inventory-management.html</loc>
-    <lastmod>2026-09-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://dianpurnanugraha.my.id/project-invoice-delivery-note.html</loc>
     <lastmod>2026-09-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -223,19 +205,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://dianpurnanugraha.my.id/project-sales-dashboard.html</loc>
-    <lastmod>2026-09-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://dianpurnanugraha.my.id/project-sales-performance.html</loc>
-    <lastmod>2026-09-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://dianpurnanugraha.my.id/project-sales-return-operations.html</loc>
     <lastmod>2026-09-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -258,4 +228,5 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url><loc>https://dianpurnanugraha.my.id/project-integrated-management.html</loc></url>
 </urlset>
