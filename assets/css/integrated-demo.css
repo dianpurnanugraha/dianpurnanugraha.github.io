@@ -10,3 +10,13 @@
 /* V2.5.7: use the shared project-detail layout; scope custom rules to flagship. */
 .ids{padding-bottom:0}.ids section:not(.wrap){margin:0}.ids .detail-meta-item span{display:block}.ids-arch-standard{margin-top:30px;margin-bottom:0}.ids .ids-demo,.ids .ids-automation{box-shadow:var(--card-shadow);min-width:0}.ids .ids-demo-top .ids-kicker,.ids .ids-automation>.ids-kicker{display:none}.ids .ids-demo-top h2,.ids #automation-title{font-size:20px;color:var(--navy)}.ids .ids-automation-card h3{color:var(--navy)}.ids .section[id]{scroll-margin-top:88px}.ids .ids-flow span{background:var(--blue-light);color:var(--navy-2)}.ids .result-card b{overflow-wrap:anywhere}.ids .ids-automation-grid{gap:18px}.ids .ids-automation-card{border-radius:14px;box-shadow:var(--card-shadow)}
 @media(max-width:780px){.ids .ids-demo,.ids .ids-automation{padding:12px}.ids .ids-sheet-controls select{min-width:0}.ids .ids-flow{flex-wrap:wrap}}
+
+/* V2.5.11: align the code toggle across each Automation Showcase row. */
+.ids .ids-automation-card{display:flex;flex-direction:column}
+.ids .ids-automation-card>details{margin-top:auto;min-width:0}
+@supports (grid-template-rows:subgrid){
+  @media(min-width:761px){
+    .ids .ids-automation-card{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;align-items:start}
+    .ids .ids-automation-card>details{margin-top:0}
+  }
+}
