@@ -140,3 +140,57 @@ window.I18N_PAGE = {
     "tabs.barcode": "Barcode & QR"
   }
 };
+
+/* V2.8.4 visual layout labels only. */
+Object.assign(window.I18N_PAGE.id, {
+  "unified.badge": "TOOLS GRATIS",
+  "unified.browse": "Pilih Tools",
+  "unified.help": "Butuh bantuan?",
+  "unified.faqTitle": "Pertanyaan yang <span>Sering Diajukan</span>",
+  "unified.faqDesc": "Informasi sebelum menggunakan aplikasi bisnis.",
+  "unified.ctaBadge": "SOLUSI UNTUK BISNIS",
+  "unified.ctaTitle": "Butuh <span>Solusi Khusus?</span>",
+  "unified.ctaDesc": "Temukan jasa freelance atau produk digital untuk kebutuhan bisnis yang lebih spesifik.",
+  "unified.services": "Lihat Jasa",
+  "unified.servicesDesc": "Solusi sesuai cakupan dan kebutuhan proyek Anda.",
+  "unified.contact": "Hubungi Saya",
+  "unified.contactDesc": "Diskusikan kebutuhan dan pertanyaan Anda.",
+  "unified.other": "Produk Digital",
+  "unified.otherDesc": "Template bisnis siap digunakan sesuai kebutuhan.",
+  "unified.ctaFooter": "Komunikasi jelas • Solusi praktis",
+  "unified.gridEyebrow": "APLIKASI BISNIS",
+  "unified.gridTitle": "Pilih <span>Tools Anda</span>",
+  "unified.gridDesc": "Pilih salah satu dari enam tools gratis berikut untuk mulai menggunakan aplikasi.",
+  "unified.q1": "Apakah Tools gratis?",
+  "unified.a1": "Ya, enam aplikasi dapat digunakan langsung di browser tanpa pembayaran.",
+  "unified.q2": "Apakah data disimpan di server?",
+  "unified.a2": "Tools memproses input di browser. Data inventaris disimpan pada perangkat ini dan tidak tersinkron antarperangkat.",
+  "unified.q3": "Apakah hasil simulasi sama dengan tagihan marketplace?",
+  "unified.a3": "Tidak. Tarif dan asumsi diisi manual; hasil merupakan estimasi."
+});
+Object.assign(window.I18N_PAGE.en, {
+  "unified.badge": "FREE BUSINESS TOOLS",
+  "unified.browse": "Explore tools",
+  "unified.help": "Need help?",
+  "unified.faqTitle": "Frequently asked <span>questions</span>",
+  "unified.faqDesc": "Information before using the business tools.",
+  "unified.ctaBadge": "BUSINESS SOLUTIONS",
+  "unified.ctaTitle": "Need a <span>Custom Solution?</span>",
+  "unified.ctaDesc": "Explore freelance services or digital products for more specific business needs.",
+  "unified.services": "Explore services",
+  "unified.servicesDesc": "Solutions tailored to your project scope and needs.",
+  "unified.contact": "Contact me",
+  "unified.contactDesc": "Discuss your requirements and questions.",
+  "unified.other": "Digital Products",
+  "unified.otherDesc": "Business templates for your needs.",
+  "unified.ctaFooter": "Clear communication • Practical solutions",
+  "unified.gridEyebrow": "BUSINESS APPLICATIONS",
+  "unified.gridTitle": "Choose <span>your tool</span>",
+  "unified.gridDesc": "Choose one of the six free tools below to get started.",
+  "unified.q1": "Are the tools free?",
+  "unified.a1": "Yes, all six applications can be used in the browser without payment.",
+  "unified.q2": "Is my data stored on a server?",
+  "unified.a2": "Inputs are processed in your browser. Inventory is stored on this device and is not synchronized across devices.",
+  "unified.q3": "Do simulations match marketplace bills?",
+  "unified.a3": "No. Rates and assumptions are entered manually; results are estimates."
+});
