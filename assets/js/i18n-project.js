@@ -7,7 +7,7 @@ window.I18N_PAGE = {
 
     'hero.badge': 'PORTOFOLIO SAYA',
     'hero.title': 'Proyek &amp; <span style="background:linear-gradient(90deg,#2F6FED,#5A9CFF);-webkit-background-clip:text;background-clip:text;color:transparent;">Portofolio</span>',
-    'hero.desc': 'Kumpulan proyek dan hasil kerja yang pernah saya kerjakan, mulai dari e-commerce, branding &amp; design, digital marketing, reporting &amp; data dan operations',
+    'hero.desc': 'Kumpulan proyek dan hasil kerja yang pernah saya kerjakan, mulai dari e-commerce, branding &amp; design, digital marketing, reporting &amp; data, operations, serta game development',
     'hero.stat1': 'Proyek Selesai',
     'hero.stat2': 'Platform Marketplace',
     'hero.stat3': 'Industri Ditangani',
@@ -24,6 +24,9 @@ window.I18N_PAGE = {
     'filter.reporting': 'Reporting &amp; Data',
     'filter.operations': 'Operations',
 
+    'ctc.title': 'Crop to Crown: Rise to Riches',
+    'ctc.desc': "Pengembangan game Roblox simulasi pertanian dan ekonomi multiplayer dengan enam profesi.",
+    'filter.development': 'Game &amp; Software Development',
     'cta.detail': 'Lihat Detail',
 
     'card1.title': 'Optimasi Toko Shopee &amp; TikTok Shop',
@@ -97,7 +100,7 @@ window.I18N_PAGE = {
 
     'hero.badge': 'MY PORTFOLIO',
     'hero.title': 'Projects &amp; <span style="background:linear-gradient(90deg,#2F6FED,#5A9CFF);-webkit-background-clip:text;background-clip:text;color:transparent;">Portfolio</span>',
-    'hero.desc': 'A collection of projects and work I have completed, spanning e-commerce, branding &amp; design, digital marketing, reporting &amp; data, and operations',
+    'hero.desc': 'A collection of projects and work I have completed, spanning e-commerce, branding &amp; design, digital marketing, reporting &amp; data, operations, and game development',
     'hero.stat1': 'Projects Completed',
     'hero.stat2': 'Marketplace Platforms',
     'hero.stat3': 'Industries Served',
@@ -114,6 +117,9 @@ window.I18N_PAGE = {
     'filter.reporting': 'Reporting &amp; Data',
     'filter.operations': 'Operations',
 
+    'ctc.title': 'Crop to Crown: Rise to Riches',
+    'ctc.desc': "Development of a multiplayer Roblox farming and economy simulator with six professions.",
+    'filter.development': 'Game &amp; Software Development',
     'cta.detail': 'View Details',
 
     'card1.title': 'Shopee &amp; TikTok Shop Store Optimization',

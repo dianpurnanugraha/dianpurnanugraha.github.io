@@ -66,7 +66,7 @@ window.I18N_PAGE = {
     "pcta.cvLink": "Unduh CV",
     "pcta.footer": "Hasil Nyata &nbsp;•&nbsp; Detail Terjaga &nbsp;•&nbsp; Tepat Waktu",
     "nav.prev": "Kampanye Voucher Toko Shopee",
-    "nav.next": "Optimasi Toko Shopee &amp; TikTok Shop"
+    "nav.next": "Crop to Crown: Rise to Riches"
   },
   "en": {
     "sys.intro": "One system for cross-marketplace sales, finance, inventory, advertising analytics, reconciliation and monthly close.",
@@ -135,6 +135,6 @@ window.I18N_PAGE = {
     "pcta.cvLink": "Download CV",
     "pcta.footer": "Real Results &nbsp;•&nbsp; Attention to Detail &nbsp;•&nbsp; On Time",
     "nav.prev": "Shopee Store Voucher Campaign",
-    "nav.next": "Shopee &amp; TikTok Shop Optimization"
+    "nav.next": "Crop to Crown: Rise to Riches"
   }
 };

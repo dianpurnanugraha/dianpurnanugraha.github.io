@@ -60,6 +60,8 @@ window.I18N_PAGE = {
     'proj.card2desc': 'Merancang kemasan produk untuk berbagai varian brand lintas industri di bawah beberapa merek berbeda.',
     'proj.card3title': 'Integrated E-Commerce &amp; Financial Management System',
     'proj.card3desc': 'Sistem terintegrasi untuk laporan keuangan, penjualan, stok, iklan, rekonsiliasi dan closing.',
+    'ctc.title': 'Crop to Crown: Rise to Riches',
+    'ctc.desc': "Pengembangan game Roblox simulasi pertanian dan ekonomi multiplayer dengan enam profesi.",
     'proj.detail': 'Lihat Detail',
     'proj.cta': 'Lihat Semua Project',
 
@@ -133,6 +135,8 @@ window.I18N_PAGE = {
     'proj.card2desc': 'Designed product packaging for various brand variants across industries under several different labels.',
     'proj.card3title': 'Integrated E-Commerce &amp; Financial Management System',
     'proj.card3desc': 'Integrated finance, sales, inventory, advertising, reconciliation and monthly closing system.',
+    'ctc.title': 'Crop to Crown: Rise to Riches',
+    'ctc.desc': "Development of a multiplayer Roblox farming and economy simulator with six professions.",
     'proj.detail': 'View Details',
     'proj.cta': 'View All Projects',
 
