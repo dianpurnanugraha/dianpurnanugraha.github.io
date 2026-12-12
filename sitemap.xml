@@ -229,4 +229,10 @@
     <priority>0.7</priority>
   </url>
   <url><loc>https://dianpurnanugraha.my.id/project-integrated-management.html</loc></url>
+  <url>
+    <loc>https://dianpurnanugraha.my.id/project-crop-to-crown.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
