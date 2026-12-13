@@ -1361,3 +1361,27 @@
   .navbar .nav-logo,.navbar .nav-right{flex-shrink:0}
 }
 @media(max-width:860px){.navbar .nav-links.open{max-height:calc(100dvh - 100px);overflow-y:auto;flex-wrap:nowrap}}
+
+/* V2.8.5.3 — Business disclosure navigation, desktop + mobile. */
+.navbar .nav-business{position:relative;list-style:none}
+.navbar .business-trigger{display:inline-flex;align-items:center;gap:5px;padding:0;border:0;background:transparent;font:inherit;font-size:14px;font-weight:600;line-height:inherit;color:var(--navy-2);cursor:pointer;white-space:nowrap}
+.navbar .business-trigger:hover,.navbar .business-trigger.active,.navbar .business-trigger[aria-expanded="true"]{color:var(--blue)}
+.navbar .business-trigger svg{flex:none;transition:transform .15s ease}
+.navbar .business-trigger[aria-expanded="true"] svg{transform:rotate(180deg)}
+.navbar .business-panel[hidden]{display:none!important}
+.navbar .business-panel{list-style:none;margin:0;padding:8px;min-width:245px;width:max-content;max-width:290px;background:#fff;border:1px solid var(--line,#e2e8f0);border-radius:12px;box-shadow:0 12px 32px rgba(15,42,77,.16);position:absolute;top:100%;left:50%;transform:translateX(-50%);z-index:1001;display:grid;gap:2px}
+.navbar .business-panel li{list-style:none;margin:0;padding:0;width:100%}
+.navbar .business-panel .business-link{display:flex;align-items:center;gap:12px;padding:10px 11px;border-radius:8px;white-space:normal;color:var(--navy-2);text-decoration:none}
+.navbar .business-link>i{width:22px;flex:none;text-align:center;color:var(--blue);font-size:16px}
+.navbar .business-copy{display:flex;flex-direction:column;gap:2px;min-width:0;line-height:1.35}
+.navbar .business-copy>small{font-size:11px;color:var(--navy-2);font-weight:400;opacity:.8}
+.navbar .business-panel .business-link:hover,.navbar .business-panel .business-link.active{background:var(--blue-light,#eaf0ff);color:var(--blue)}
+.navbar .business-trigger:focus-visible,.navbar .business-link:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(min-width:861px){.navbar .nav-links{align-items:center}.navbar .nav-business{display:flex;align-items:center}}
+@media(max-width:860px){
+  .navbar .business-trigger{width:100%;justify-content:space-between;padding:11px 12px;border-radius:8px;text-align:left}
+  .navbar .business-trigger.active,.navbar .business-trigger[aria-expanded="true"]{background:var(--blue-light,#eaf0ff)}
+  .navbar .business-panel{position:static;transform:none;width:auto;min-width:0;max-width:none;margin:4px 0 4px 12px;padding:3px 0 3px 7px;border:0;border-left:2px solid var(--blue-light,#eaf0ff);border-radius:0;box-shadow:none}
+  .navbar .business-panel .business-link{padding:9px 10px}
+}
+@media(prefers-reduced-motion:reduce){.navbar .business-trigger svg{transition:none}}
