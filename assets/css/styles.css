@@ -1352,3 +1352,12 @@
 @media (max-width:640px){
   .cc-item{ font-size:12.5px; padding:0 16px; }
 }
+
+/* V2.8.5.2: primary navigation only; same colors as existing links. */
+.navbar .nav-links a{white-space:nowrap}
+@media(min-width:861px){
+  .navbar .navbar-inner{gap:12px;flex-wrap:wrap}
+  .navbar .nav-links{gap:8px clamp(10px,1vw,15px);flex-wrap:wrap;justify-content:center;flex:1 1 0;min-width:0}
+  .navbar .nav-logo,.navbar .nav-right{flex-shrink:0}
+}
+@media(max-width:860px){.navbar .nav-links.open{max-height:calc(100dvh - 100px);overflow-y:auto;flex-wrap:nowrap}}
