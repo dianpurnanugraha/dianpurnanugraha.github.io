@@ -2,6 +2,10 @@
 /* Dipakai di semua halaman. Teks khusus tiap halaman ada di i18n-<page>.js */
 window.I18N_COMMON = {
   id: {
+    'primaryNav.business': 'Bisnis',
+    'primaryNav.servicesDesc': 'Jasa profesional & konsultasi',
+    'primaryNav.productsDesc': 'Template & sistem bisnis',
+    'primaryNav.shopDesc': 'Epicpicks Indonesia',
     'primaryNav.home': 'Beranda',
     'primaryNav.about': 'Tentang',
     'primaryNav.experience': 'Pengalaman',
@@ -33,6 +37,10 @@ window.I18N_COMMON = {
     'toc.hint': 'Tahan untuk daftar isi'
   },
   en: {
+    'primaryNav.business': 'Business',
+    'primaryNav.servicesDesc': 'Professional services & consulting',
+    'primaryNav.productsDesc': 'Templates & business systems',
+    'primaryNav.shopDesc': 'Epicpicks Indonesia',
     'primaryNav.home': 'Home',
     'primaryNav.about': 'About',
     'primaryNav.experience': 'Experience',
