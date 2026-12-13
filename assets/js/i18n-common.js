@@ -2,6 +2,17 @@
 /* Dipakai di semua halaman. Teks khusus tiap halaman ada di i18n-<page>.js */
 window.I18N_COMMON = {
   id: {
+    'primaryNav.home': 'Beranda',
+    'primaryNav.about': 'Tentang',
+    'primaryNav.experience': 'Pengalaman',
+    'primaryNav.skills': 'Keahlian',
+    'primaryNav.projects': 'Proyek',
+    'primaryNav.services': 'Layanan',
+    'primaryNav.tools': 'Alat',
+    'primaryNav.products': 'Produk Digital',
+    'primaryNav.shop': 'Toko Online',
+    'primaryNav.insights': 'Wawasan',
+    'primaryNav.contact': 'Kontak',
     'footer.bio': 'E-commerce Operations, Business Operations, Graphic Design, Digital Marketing, dan AI Productivity untuk membantu bisnis bekerja lebih efisien, berkembang, dan menciptakan nilai yang berkelanjutan.',
     'footer.nav': 'Navigasi',
     'footer.services': 'Layanan',
@@ -22,6 +33,17 @@ window.I18N_COMMON = {
     'toc.hint': 'Tahan untuk daftar isi'
   },
   en: {
+    'primaryNav.home': 'Home',
+    'primaryNav.about': 'About',
+    'primaryNav.experience': 'Experience',
+    'primaryNav.skills': 'Skills',
+    'primaryNav.projects': 'Projects',
+    'primaryNav.services': 'Services',
+    'primaryNav.tools': 'Tools',
+    'primaryNav.products': 'Digital Products',
+    'primaryNav.shop': 'Online Shop',
+    'primaryNav.insights': 'Insights',
+    'primaryNav.contact': 'Contact',
     'footer.bio': 'E-commerce Operations, Business Operations, Graphic Design, Digital Marketing, and AI Productivity to help businesses work more efficiently, grow, and create lasting value.',
     'footer.nav': 'Navigation',
     'footer.services': 'Services',
