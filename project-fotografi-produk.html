@@ -565,9 +565,14 @@
     slider.className = 'media-slider';
 
     var slidesHtml = product.images.map(function(img){
-      return '<div class="media-slide">' +
-               '<img src="' + img.src + '" alt="' + ui().photoAlt + ' ' + product.brand + ' ' + img.label + '" loading="lazy">' +
-             '</div>';
+      var slide = document.createElement('div');
+      slide.className = 'media-slide';
+      var photo = document.createElement('img');
+      photo.src = img.src;
+      photo.alt = ui().photoAlt + ' ' + product.brand + ' ' + img.label.replace(/&amp;/g,'&');
+      photo.loading = 'lazy';
+      slide.appendChild(photo);
+      return slide.outerHTML;
     }).join('');
 
     slider.innerHTML =
@@ -739,6 +744,79 @@
 
   renderCategoryFilter();
   renderPage(getPageFromURL(totalPages), false);
+
+  // Epicpicks is the public source of product photos and links. Keep the
+  // original collection as a fallback and preserve the existing card renderer.
+  var EPICPICKS = 'https://epicpicks-indonesia.pages.dev';
+  var originalProducts = PRODUCTS.slice();
+  var legacySlugs = [
+    ['acemaxs-350-g'], [], ['syifacare-albuzay'],
+    ['sari-kurma-angkak-darusyifa-280gr'], ['madu-gemuk-optima-biogold'], [],
+    ['c-bumin-bio-g-60-kapsul'], [], [], ['cuka-apel-syifacare-330-ml'],
+    ['dermathib-collagen'], [],
+    ['susu-etawafood-1000-gr','susu-etawafood-gula-aren-1000-gr','susu-etawafood-vanila-1000-gr','susu-etawafood-coklat-1000-gr','susu-etawafood-500-gr','susu-etawafood-gula-aren-500-gr','susu-etawafood-vanila-500-gr','susu-etawafood-coklat-500-gr'],
+    [], ['susu-kambing-etawa-nutri'], [], [], ['gamat-gold-g-75-kapsul']
+  ];
+  function portfolioCategory(p){
+    var n = p.name.toLowerCase(), c = p.category.toLowerCase();
+    if (/cuka|vinegar/.test(n)) return 'cuka apel';
+    if (/susu|etawafood|etawanutri|etawagrow|etawapro|etamilku/.test(n) || c === 'susu & minuman') return 'susu kambing';
+    if (/madu|honey/.test(n) || c === 'madu & produk lebah') return 'madu';
+    if (/minuman|kopi|teh/.test(c) || /jus|sirup/.test(n)) return 'minuman';
+    if (/perlengkapan pengemasan/.test(c)) return 'lainnya';
+    return 'suplemen';
+  }
+  function validPortfolioRow(p){
+    return p && typeof p.slug === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.slug) &&
+      typeof p.name === 'string' && p.name.trim() && typeof p.category === 'string' &&
+      Array.isArray(p.photos) && p.photos.length > 0 && p.photos.length <= 10 &&
+      p.photos.every(function(x){return typeof x === 'string' && /^img\/foto-produk\/[a-z0-9-]+\.webp$/.test(x);});
+  }
+  function mergePortfolio(data){
+    if (!data || data.version !== 1 || !Array.isArray(data.products) || data.products.length > 5000) throw Error('Invalid gallery feed');
+    var rows = data.products.filter(validPortfolioRow);
+    var bySlug = new Map();
+    rows.forEach(function(p){if(!bySlug.has(p.slug)) bySlug.set(p.slug,p);});
+    var used = new Set(), merged = [];
+    function makeCard(p, legacy){
+      used.add(p.slug);
+      var url = EPICPICKS + '/produk/' + p.slug + '/';
+      var anchor = typeof p.landingAnchor === 'string' && /^copy-[a-z]+$/.test(p.landingAnchor) ? '#' + p.landingAnchor : '';
+      return {
+        brand: legacy ? legacy.brand : 'Epicpicks',
+        category: legacy ? legacy.category : portfolioCategory(p),
+        name: p.name, nameEn: p.name,
+        marketplaceUrl: url, landingPageUrl: anchor ? url + anchor : '#',
+        images: p.photos.map(function(path,i){return {src:EPICPICKS+'/assets/'+path,label:'Photo '+(i+1)};})
+      };
+    }
+    originalProducts.forEach(function(old,i){
+      var matches = (legacySlugs[i] || []).map(function(slug){return bySlug.get(slug);}).filter(Boolean);
+      // Also allow unique exact brand matches for previously unmapped cards,
+      // but never guess a variant from a partial name.
+      if (!matches.length && !(legacySlugs[i]||[]).length){
+        var brand=old.brand.toLowerCase().replace(/[^a-z0-9]/g,'');
+        var candidates=rows.filter(function(p){return p.name.toLowerCase().replace(/[^a-z0-9]/g,'')===brand;});
+        if(candidates.length===1) matches=candidates;
+      }
+      if(matches.length) matches.forEach(function(p){if(!used.has(p.slug)) merged.push(makeCard(p,old));});
+      else merged.push(old);
+    });
+    bySlug.forEach(function(p){if(!used.has(p.slug)) merged.push(makeCard(p,null));});
+    if(merged.some(function(p){return p.category==='lainnya';}) && CATEGORIES.indexOf('lainnya')===-1){
+      CATEGORIES.push('lainnya');CATEGORY_LABELS.id.lainnya='Lainnya';CATEGORY_LABELS.en.lainnya='Other';
+    }
+    PRODUCTS=merged;
+    currentProducts=getFilteredProducts();
+    totalPages=Math.max(1,Math.ceil(currentProducts.length/ITEMS_PER_PAGE));
+    renderCategoryFilter();
+    renderPage(Math.max(1,Math.min(currentPage,totalPages)),false);
+  }
+  fetch(EPICPICKS+'/portfolio-gallery.json',{credentials:'omit',cache:'default'})
+    .then(function(response){if(!response.ok)throw Error('Gallery unavailable');return response.json();})
+    .then(mergePortfolio)
+    .catch(function(){/* Keep existing gallery usable if the shop is unavailable. */});
+
 
   // Render ulang kartu galeri (label kategori & teks UI) saat bahasa diganti.
   document.querySelectorAll('.lang-btn').forEach(function (btn) {
