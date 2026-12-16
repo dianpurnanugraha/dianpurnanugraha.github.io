@@ -44,6 +44,7 @@ document.addEventListener('DOMContentLoaded', function () {
       .then((res) => res.json())
       .then((data) => {
         if (data.success) {
+          window.portfolioAnalytics?.('generate_lead');
           showStatus(t('form.success', 'Pesan berhasil terkirim! Terima kasih, saya akan segera menghubungi Anda kembali.'), 'success');
           form.reset();
         } else {
