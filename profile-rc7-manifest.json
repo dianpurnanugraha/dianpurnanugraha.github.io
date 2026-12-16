@@ -1,0 +1,249 @@
+{
+  "assets/img/profile/profile.webp": {
+    "original_bytes": 213134,
+    "width": 1578,
+    "height": 805,
+    "variants": [
+      {
+        "path": "assets/img/profile-rc7/profile-480w-c52e721445b3.webp",
+        "width": 480,
+        "height": 245,
+        "bytes": 18196
+      },
+      {
+        "path": "assets/img/profile-rc7/profile-960w-c52e721445b3.webp",
+        "width": 960,
+        "height": 490,
+        "bytes": 54058
+      }
+    ]
+  },
+  "assets/img/profile/profile1.webp": {
+    "original_bytes": 252456,
+    "width": 1535,
+    "height": 1024,
+    "variants": [
+      {
+        "path": "assets/img/profile-rc7/profile1-480w-7285f71adcd9.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 21442
+      },
+      {
+        "path": "assets/img/profile-rc7/profile1-960w-7285f71adcd9.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 66506
+      }
+    ]
+  },
+  "assets/img/profile/profile10.webp": {
+    "original_bytes": 1527970,
+    "width": 929,
+    "height": 1692,
+    "variants": [
+      {
+        "path": "assets/img/profile-rc7/profile10-480w-71317b40d398.webp",
+        "width": 480,
+        "height": 874,
+        "bytes": 112226
+      },
+      {
+        "path": "assets/img/profile-rc7/profile10-929w-71317b40d398.webp",
+        "width": 929,
+        "height": 1692,
+        "bytes": 327320
+      }
+    ]
+  },
+  "assets/img/profile/profile11.webp": {
+    "original_bytes": 1488440,
+    "width": 921,
+    "height": 1707,
+    "variants": [
+      {
+        "path": "assets/img/profile-rc7/profile11-480w-69cb9d696aa9.webp",
+        "width": 480,
+        "height": 890,
+        "bytes": 113790
+      },
+      {
+        "path": "assets/img/profile-rc7/profile11-921w-69cb9d696aa9.webp",
+        "width": 921,
+        "height": 1707,
+        "bytes": 318176
+      }
+    ]
+  },
+  "assets/img/profile/profile12.webp": {
+    "original_bytes": 1559624,
+    "width": 904,
+    "height": 1739,
+    "variants": [
+      {
+        "path": "assets/img/profile-rc7/profile12-480w-5762aac1f12e.webp",
+        "width": 480,
+        "height": 923,
+        "bytes": 118240
+      },
+      {
+        "path": "assets/img/profile-rc7/profile12-904w-5762aac1f12e.webp",
+        "width": 904,
+        "height": 1739,
+        "bytes": 324146
+      }
+    ]
+  },
+  "assets/img/profile/profile2.webp": {
+    "original_bytes": 234716,
+    "width": 1774,
+    "height": 887,
+    "variants": [
+      {
+        "path": "assets/img/profile-rc7/profile2-480w-676e11195b3d.webp",
+        "width": 480,
+        "height": 240,
+        "bytes": 16608
+      },
+      {
+        "path": "assets/img/profile-rc7/profile2-960w-676e11195b3d.webp",
+        "width": 960,
+        "height": 480,
+        "bytes": 47666
+      }
+    ]
+  },
+  "assets/img/profile/profile3.webp": {
+    "original_bytes": 314108,
+    "width": 713,
+    "height": 1262,
+    "variants": [
+      {
+        "path": "assets/img/profile-rc7/profile3-480w-8e61c4609bd5.webp",
+        "width": 480,
+        "height": 850,
+        "bytes": 124742
+      },
+      {
+        "path": "assets/img/profile-rc7/profile3-713w-8e61c4609bd5.webp",
+        "width": 713,
+        "height": 1262,
+        "bytes": 239176
+      }
+    ]
+  },
+  "assets/img/profile/profile4.webp": {
+    "original_bytes": 204992,
+    "width": 705,
+    "height": 1301,
+    "variants": [
+      {
+        "path": "assets/img/profile-rc7/profile4-480w-d03510887998.webp",
+        "width": 480,
+        "height": 886,
+        "bytes": 90886
+      },
+      {
+        "path": "assets/img/profile-rc7/profile4-705w-d03510887998.webp",
+        "width": 705,
+        "height": 1301,
+        "bytes": 145882
+      }
+    ]
+  },
+  "assets/img/profile/profile5.webp": {
+    "original_bytes": 214946,
+    "width": 720,
+    "height": 1281,
+    "variants": [
+      {
+        "path": "assets/img/profile-rc7/profile5-480w-75afa5f10baf.webp",
+        "width": 480,
+        "height": 854,
+        "bytes": 92698
+      },
+      {
+        "path": "assets/img/profile-rc7/profile5-720w-75afa5f10baf.webp",
+        "width": 720,
+        "height": 1281,
+        "bytes": 156366
+      }
+    ]
+  },
+  "assets/img/profile/profile6.webp": {
+    "original_bytes": 240498,
+    "width": 734,
+    "height": 1350,
+    "variants": [
+      {
+        "path": "assets/img/profile-rc7/profile6-480w-655180a57d68.webp",
+        "width": 480,
+        "height": 883,
+        "bytes": 92850
+      },
+      {
+        "path": "assets/img/profile-rc7/profile6-734w-655180a57d68.webp",
+        "width": 734,
+        "height": 1350,
+        "bytes": 172202
+      }
+    ]
+  },
+  "assets/img/profile/profile7.webp": {
+    "original_bytes": 240518,
+    "width": 754,
+    "height": 1334,
+    "variants": [
+      {
+        "path": "assets/img/profile-rc7/profile7-480w-afbb31dde063.webp",
+        "width": 480,
+        "height": 849,
+        "bytes": 89510
+      },
+      {
+        "path": "assets/img/profile-rc7/profile7-754w-afbb31dde063.webp",
+        "width": 754,
+        "height": 1334,
+        "bytes": 175756
+      }
+    ]
+  },
+  "assets/img/profile/profile8.webp": {
+    "original_bytes": 214054,
+    "width": 688,
+    "height": 1350,
+    "variants": [
+      {
+        "path": "assets/img/profile-rc7/profile8-480w-4ae18b245613.webp",
+        "width": 480,
+        "height": 942,
+        "bytes": 93526
+      },
+      {
+        "path": "assets/img/profile-rc7/profile8-688w-4ae18b245613.webp",
+        "width": 688,
+        "height": 1350,
+        "bytes": 153396
+      }
+    ]
+  },
+  "assets/img/profile/profile9.webp": {
+    "original_bytes": 184282,
+    "width": 688,
+    "height": 1185,
+    "variants": [
+      {
+        "path": "assets/img/profile-rc7/profile9-480w-01c3a650a371.webp",
+        "width": 480,
+        "height": 827,
+        "bytes": 82102
+      },
+      {
+        "path": "assets/img/profile-rc7/profile9-688w-01c3a650a371.webp",
+        "width": 688,
+        "height": 1185,
+        "bytes": 141756
+      }
+    ]
+  }
+}
