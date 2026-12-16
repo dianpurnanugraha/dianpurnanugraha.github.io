@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "name": "Dian Purna Nugraha",
+  "kind": "public-portfolio-navigation",
+  "pages": [
+    {
+      "title": "Dian Purna Nugraha — Portofolio",
+      "url": "https://dianpurnanugraha.my.id/",
+      "category": "Profil dan layanan"
+    },
+    {
+      "title": "Project dan studi kasus",
+      "url": "https://dianpurnanugraha.my.id/project.html",
+      "category": "Profil dan layanan"
+    },
+    {
+      "title": "Insight dan artikel",
+      "url": "https://dianpurnanugraha.my.id/insight.html",
+      "category": "Profil dan layanan"
+    },
+    {
+      "title": "Keahlian",
+      "url": "https://dianpurnanugraha.my.id/skill.html",
+      "category": "Profil dan layanan"
+    },
+    {
+      "title": "Layanan",
+      "url": "https://dianpurnanugraha.my.id/services.html",
+      "category": "Profil dan layanan"
+    },
+    {
+      "title": "Pengalaman",
+      "url": "https://dianpurnanugraha.my.id/experience.html",
+      "category": "Profil dan layanan"
+    },
+    {
+      "title": "Tentang Dian Purna Nugraha",
+      "url": "https://dianpurnanugraha.my.id/about.html",
+      "category": "Profil dan layanan"
+    },
+    {
+      "title": "Kontak profesional",
+      "url": "https://dianpurnanugraha.my.id/contact.html",
+      "category": "Profil dan layanan"
+    },
+    {
+      "title": "Ai Produktivitas Operasional",
+      "url": "https://dianpurnanugraha.my.id/insight-ai-produktivitas-operasional.html",
+      "category": "Artikel"
+    },
+    {
+      "title": "Dashboard Data Keputusan",
+      "url": "https://dianpurnanugraha.my.id/insight-dashboard-data-keputusan.html",
+      "category": "Artikel"
+    },
+    {
+      "title": "Identitas Visual Multi Brand",
+      "url": "https://dianpurnanugraha.my.id/insight-identitas-visual-multi-brand.html",
+      "category": "Artikel"
+    },
+    {
+      "title": "Karier It Ke Ecommerce",
+      "url": "https://dianpurnanugraha.my.id/insight-karier-it-ke-ecommerce.html",
+      "category": "Artikel"
+    },
+    {
+      "title": "Shopee Tiktok Lessons",
+      "url": "https://dianpurnanugraha.my.id/insight-shopee-tiktok-lessons.html",
+      "category": "Artikel"
+    },
+    {
+      "title": "Sop Gudang Human Error",
+      "url": "https://dianpurnanugraha.my.id/insight-sop-gudang-human-error.html",
+      "category": "Artikel"
+    },
+    {
+      "title": "Retur Stok Cashflow",
+      "url": "https://dianpurnanugraha.my.id/insight-retur-stok-cashflow.html",
+      "category": "Artikel"
+    },
+    {
+      "title": "Funnel Traffic Penjualan",
+      "url": "https://dianpurnanugraha.my.id/insight-funnel-traffic-penjualan.html",
+      "category": "Artikel"
+    },
+    {
+      "title": "Voucher Promo Data",
+      "url": "https://dianpurnanugraha.my.id/insight-voucher-promo-data.html",
+      "category": "Artikel"
+    },
+    {
+      "title": "Konten Produk Multi Format",
+      "url": "https://dianpurnanugraha.my.id/insight-konten-produk-multi-format.html",
+      "category": "Artikel"
+    },
+    {
+      "title": "Ads Campaign",
+      "url": "https://dianpurnanugraha.my.id/project-ads-campaign.html",
+      "category": "Proyek"
+    },
+    {
+      "title": "Affiliate Shopee",
+      "url": "https://dianpurnanugraha.my.id/project-affiliate-shopee.html",
+      "category": "Proyek"
+    },
+    {
+      "title": "Brosur",
+      "url": "https://dianpurnanugraha.my.id/project-brosur.html",
+      "category": "Proyek"
+    },
+    {
+      "title": "Katalog",
+      "url": "https://dianpurnanugraha.my.id/project-katalog.html",
+      "category": "Proyek"
+    },
+    {
+      "title": "Discount Campaign",
+      "url": "https://dianpurnanugraha.my.id/project-discount-campaign.html",
+      "category": "Proyek"
+    },
+    {
+      "title": "Express Shipping",
+      "url": "https://dianpurnanugraha.my.id/project-express-shipping.html",
+      "category": "Proyek"
+    },
+    {
+      "title": "Flashsale",
+      "url": "https://dianpurnanugraha.my.id/project-flashsale.html",
+      "category": "Proyek"
+    },
+    {
+      "title": "Fotografi produk",
+      "url": "https://dianpurnanugraha.my.id/project-fotografi-produk.html",
+      "category": "Proyek"
+    },
+    {
+      "title": "Business System",
+      "url": "https://dianpurnanugraha.my.id/project-business-system.html",
+      "category": "Proyek"
+    },
+    {
+      "title": "Sop Workflow",
+      "url": "https://dianpurnanugraha.my.id/project-sop-workflow.html",
+      "category": "Proyek"
+    },
+    {
+      "title": "Live Video Content",
+      "url": "https://dianpurnanugraha.my.id/project-live-video-content.html",
+      "category": "Proyek"
+    },
+    {
+      "title": "Video Content",
+      "url": "https://dianpurnanugraha.my.id/project-video-content.html",
+      "category": "Proyek"
+    },
+    {
+      "title": "Logo Identitas",
+      "url": "https://dianpurnanugraha.my.id/project-logo-identitas.html",
+      "category": "Proyek"
+    },
+    {
+      "title": "Kaos Dtg",
+      "url": "https://dianpurnanugraha.my.id/project-kaos-dtg.html",
+      "category": "Proyek"
+    },
+    {
+      "title": "Packaging",
+      "url": "https://dianpurnanugraha.my.id/project-packaging.html",
+      "category": "Proyek"
+    },
+    {
+      "title": "Product Performance",
+      "url": "https://dianpurnanugraha.my.id/project-product-performance.html",
+      "category": "Proyek"
+    },
+    {
+      "title": "Sales Performance",
+      "url": "https://dianpurnanugraha.my.id/project-sales-performance.html",
+      "category": "Proyek"
+    },
+    {
+      "title": "Operasional Shopee dan TikTok Shop",
+      "url": "https://dianpurnanugraha.my.id/project-shopee-tiktok.html",
+      "category": "Proyek"
+    },
+    {
+      "title": "Store Voucher",
+      "url": "https://dianpurnanugraha.my.id/project-store-voucher.html",
+      "category": "Proyek"
+    },
+    {
+      "title": "Traffic Analysis",
+      "url": "https://dianpurnanugraha.my.id/project-traffic-analysis.html",
+      "category": "Proyek"
+    },
+    {
+      "title": "Integrated E-Commerce & Financial Management System",
+      "url": "https://dianpurnanugraha.my.id/project-integrated-management.html",
+      "category": "Proyek"
+    },
+    {
+      "title": "Crop to Crown: Rise to Riches",
+      "url": "https://dianpurnanugraha.my.id/project-crop-to-crown.html",
+      "category": "Proyek"
+    },
+    {
+      "title": "Tools",
+      "url": "https://dianpurnanugraha.my.id/tools.html",
+      "category": "Profil dan layanan"
+    },
+    {
+      "title": "Pengembangan website portofolio",
+      "url": "https://dianpurnanugraha.my.id/project-portfolio-development.html",
+      "category": "Proyek"
+    },
+    {
+      "title": "Produk digital",
+      "url": "https://dianpurnanugraha.my.id/digital-products.html",
+      "category": "Profil dan layanan"
+    }
+  ],
+  "note": "Indeks navigasi halaman publik. Tidak berisi data privat atau akses admin."
+}

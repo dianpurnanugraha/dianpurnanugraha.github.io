@@ -2,5 +2,8 @@
 User-agent: *
 Allow: /
 
+User-agent: OAI-SearchBot
+Allow: /
+
 Sitemap: https://dianpurnanugraha.my.id/sitemap.xml
 
