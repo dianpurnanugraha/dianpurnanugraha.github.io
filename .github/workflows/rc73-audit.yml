@@ -1,0 +1,19 @@
+name: RC7.3 browser accessibility audit
+on:
+  push:
+    branches: [rc73-accessibility-audit]
+    paths: ['.github/workflows/rc73-audit.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.58.2 axe-core@4.11.1
+      - run: npx playwright install chromium
+      - run: node rc73-audit.cjs
