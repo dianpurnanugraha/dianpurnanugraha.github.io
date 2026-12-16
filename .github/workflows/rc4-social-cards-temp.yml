@@ -1,0 +1,26 @@
+name: RC4 temporary social card generator
+on:
+  push:
+    branches: [rc4-social-cards-build]
+permissions:
+  contents: write
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0
+      - run: python scripts/generate_portfolio_social_rc4.py
+      - name: Commit generated cards to temporary branch only
+        run: |
+          test "$(git branch --show-current)" = "rc4-social-cards-build"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- '*.html' assets/social/
+          git diff --cached --quiet && exit 0
+          git commit -m 'RC4: generate 1200x630 portfolio social previews'
+          git push origin HEAD:rc4-social-cards-build
