@@ -56,8 +56,8 @@
   .btn-solid:hover{background:var(--navy-2);}
   .btn-outline{border-color:var(--line);color:var(--navy);background:#fff;}
   .btn-outline:hover{border-color:var(--blue);color:var(--blue);}
-  .btn-whatsapp{background:#25D366;color:#fff;}
-  .btn-whatsapp:hover{background:#1ebe5d;}
+  .btn-whatsapp{background:#087b41;color:#fff;}
+  .btn-whatsapp:hover{background:#066c39;}
   .stats-row{display:grid;grid-template-columns:repeat(4,auto);gap:28px;}
   .stat{text-align:center;}
   .stat b{display:block;font-size:22px;color:var(--navy);font-family:'Poppins',sans-serif;}
@@ -1385,3 +1385,6 @@
   .navbar .business-panel .business-link{padding:9px 10px}
 }
 @media(prefers-reduced-motion:reduce){.navbar .business-trigger svg{transition:none}}
+
+/* RC7.1 keyboard access */
+.rc71-skip-link{position:absolute;left:12px;top:8px;z-index:10001;padding:12px 16px;border:2px solid #0f2a4d;border-radius:8px;color:#0f2a4d;background:#fff;transform:translateY(-200%)}.rc71-skip-link:focus{transform:none;outline:3px solid #2f6fed;outline-offset:2px}
