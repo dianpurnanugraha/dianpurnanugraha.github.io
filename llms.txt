@@ -36,7 +36,7 @@
 - [Store Voucher](https://dianpurnanugraha.my.id/project-store-voucher.html)
 - [Traffic Analysis](https://dianpurnanugraha.my.id/project-traffic-analysis.html)
 - [Integrated E-Commerce & Financial Management System](https://dianpurnanugraha.my.id/project-integrated-management.html)
-- [Crop to Crown: Rise to Riches](https://dianpurnanugraha.my.id/project-crop-to-crown.html)
+- [Crop to Crown: Rise to Riches](https://dianpurnanugraha.my.id/project-crop-to-crown.html): Roblox multiplayer farming and economy simulator (CTC), independent development by Dian Purna Nugraha; six professions, production, trading, world exploration and alpha roadmap. [Official Roblox game page](https://www.roblox.com/id/games/94307591518687/Crop-to-Crown-Rise-to-Riches).
 - [Pengembangan website portofolio](https://dianpurnanugraha.my.id/project-portfolio-development.html)
 
 ## Artikel

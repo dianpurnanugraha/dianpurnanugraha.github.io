@@ -2,7 +2,7 @@ window.I18N_PAGE = {
   "id": {
     "hero.title": "Crop to Crown: Rise to Riches",
     "back.link": "Kembali ke Semua Project",
-    "hero.desc": "Game simulasi pertanian dan ekonomi multiplayer dengan enam profesi, produksi, perdagangan, dan eksplorasi dunia.",
+    "hero.desc": "Crop to Crown: Rise to Riches (CTC) adalah game Roblox simulasi pertanian dan ekonomi multiplayer dalam tahap alpha, dikembangkan oleh Dian Purna Nugraha. Jelajahi enam profesi, produksi, perdagangan antarpemain dan eksplorasi dunia.",
     "meta.platform": "Platform",
     "meta.platform.value": "Roblox",
     "meta.role": "Peran",
@@ -82,14 +82,14 @@ window.I18N_PAGE = {
     "pcta.cvDesc": "Unduh CV saya untuk informasi lebih lengkap tentang pengalaman dan keterampilan saya.",
     "pcta.cvLink": "Unduh CV",
     "pcta.footer": "Hasil Nyata &nbsp;•&nbsp; Detail Terjaga &nbsp;•&nbsp; Tepat Waktu",
-    "_title": "Crop to Crown: Rise to Riches — Dian Purna Nugraha",
-    "_metaDesc": "Dokumentasi pengembangan game simulasi pertanian dan ekonomi multiplayer di Roblox.",
-    "_ogTitle": "Crop to Crown: Rise to Riches"
+    "_title": "Crop to Crown: Rise to Riches | Roblox Farming Simulator",
+    "_metaDesc": "Crop to Crown: Rise to Riches adalah game Roblox simulasi pertanian dan ekonomi multiplayer. Kenali enam profesi, perdagangan, dan roadmap pengembangannya.",
+    "_ogTitle": "Crop to Crown: Rise to Riches | Roblox Farming Simulator"
   },
   "en": {
     "hero.title": "Crop to Crown: Rise to Riches",
     "back.link": "Back to All Projects",
-    "hero.desc": "A multiplayer farming and economy simulator featuring six professions, production, trading, and world exploration.",
+    "hero.desc": "Crop to Crown: Rise to Riches (CTC) is an alpha-stage Roblox multiplayer farming and economy simulator developed by Dian Purna Nugraha. Explore six professions, production, player trading and world exploration.",
     "meta.platform": "Platform",
     "meta.platform.value": "Roblox",
     "meta.role": "Role",
@@ -169,8 +169,8 @@ window.I18N_PAGE = {
     "pcta.cvDesc": "Download my CV for more details on my experience and skills.",
     "pcta.cvLink": "Download CV",
     "pcta.footer": "Real Results &nbsp;•&nbsp; Attention to Detail &nbsp;•&nbsp; On Time",
-    "_title": "Crop to Crown: Rise to Riches — Dian Purna Nugraha",
-    "_metaDesc": "Development case study of a multiplayer farming and economy simulator on Roblox.",
-    "_ogTitle": "Crop to Crown: Rise to Riches"
+    "_title": "Crop to Crown: Rise to Riches | Roblox Farming Simulator",
+    "_metaDesc": "Explore Crop to Crown: Rise to Riches, a Roblox multiplayer farming and economy simulator. Discover six professions, trading systems and the development roadmap.",
+    "_ogTitle": "Crop to Crown: Rise to Riches | Roblox Farming Simulator"
   }
 };

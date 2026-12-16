@@ -201,7 +201,38 @@
     {
       "title": "Crop to Crown: Rise to Riches",
       "url": "https://dianpurnanugraha.my.id/project-crop-to-crown.html",
-      "category": "Proyek"
+      "category": "Proyek",
+      "description": "Crop to Crown: Rise to Riches adalah game Roblox simulasi pertanian dan ekonomi multiplayer. Kenali enam profesi, perdagangan, dan roadmap pengembangannya.",
+      "description_en": "Explore Crop to Crown: Rise to Riches, a Roblox multiplayer farming and economy simulator. Discover six professions, trading systems and the development roadmap.",
+      "alternateNames": [
+        "CTC",
+        "Crop to Crown"
+      ],
+      "platform": "Roblox",
+      "status": "Alpha / Pengembangan",
+      "officialGameUrl": "https://www.roblox.com/id/games/94307591518687/Crop-to-Crown-Rise-to-Riches",
+      "topics": [
+        "Roblox",
+        "Farming Simulator",
+        "Economy Simulator",
+        "Multiplayer Simulation",
+        "Crop Farmer",
+        "Animal Farmer",
+        "Fisherman",
+        "Chef",
+        "Pharmacist",
+        "General Worker",
+        "Player Marketplace",
+        "Roblox Studio",
+        "Luau"
+      ],
+      "sections": [
+        "https://dianpurnanugraha.my.id/project-crop-to-crown.html#toc-professions",
+        "https://dianpurnanugraha.my.id/project-crop-to-crown.html#toc-systems",
+        "https://dianpurnanugraha.my.id/project-crop-to-crown.html#toc-code",
+        "https://dianpurnanugraha.my.id/project-crop-to-crown.html#toc-roadmap",
+        "https://dianpurnanugraha.my.id/project-crop-to-crown.html#toc-showcase"
+      ]
     },
     {
       "title": "Tools",
