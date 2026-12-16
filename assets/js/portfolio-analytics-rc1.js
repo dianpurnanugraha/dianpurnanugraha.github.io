@@ -9,7 +9,7 @@
   let choice = '', loaded = false, enabled = false;
   try { choice = localStorage.getItem(key) || ''; } catch {}
   const eventNames = new Set(['page_view','project_view','service_view','digital_product_view','digital_product_select','digital_checkout_start','whatsapp_click','cv_download','demo_open','demo_module_select','shop_click','marketplace_click','generate_lead']);
-  const fields = new Set(['project_id','product_id','module_id','platform','source_page','destination_type']);
+  const fields = new Set(['project_id','product_id','module_id','platform','store_id','source_page','destination_type']);
   function track(name, params = {}) {
     if (!enabled || !eventNames.has(name)) return;
     const safe = {};
@@ -50,12 +50,13 @@
     if (el.tagName !== 'A') return;
     let u; try { u = new URL(el.href,location.href); } catch { return; }
     const host = u.hostname.toLowerCase();
+    const marketplaceParams = {source_page:source,store_id:el.dataset.marketplaceStore};
     if (host === 'wa.me' || host === 'api.whatsapp.com' || host === 'web.whatsapp.com') track('whatsapp_click',{source_page:source});
     else if (u.origin === location.origin && /\/resume\/[^/]+\.pdf$/i.test(u.pathname)) track('cv_download',{source_page:source});
     else if (host === 'epicpicksindonesia.my.id' || host === 'www.epicpicksindonesia.my.id') track('shop_click',{source_page:source});
-    else if (host === 'shopee.co.id' || host.endsWith('.shopee.co.id') || host === 'shope.ee') track('marketplace_click',{platform:'shopee',source_page:source});
-    else if (host === 'blibli.com' || host.endsWith('.blibli.com')) track('marketplace_click',{platform:'blibli',source_page:source});
-    else if (host === 'shop.tiktok.com' || host.endsWith('.shop.tiktok.com') || (host.endsWith('tiktok.com') && /\/shop\//.test(u.pathname))) track('marketplace_click',{platform:'tiktok',source_page:source});
+    else if (host === 'shopee.co.id' || host.endsWith('.shopee.co.id') || host === 'shope.ee') track('marketplace_click',{platform:'shopee',...marketplaceParams});
+    else if (host === 'blibli.com' || host.endsWith('.blibli.com')) track('marketplace_click',{platform:'blibli',...marketplaceParams});
+    else if (host === 'shop.tiktok.com' || host.endsWith('.shop.tiktok.com') || ((host === 'tiktok.com' || host.endsWith('.tiktok.com')) && el.dataset.marketplacePlatform === 'tiktok' && (['vt.tiktok.com','vm.tiktok.com'].includes(host) || /\/(?:shop|product|view|@)/i.test(u.pathname)))) track('marketplace_click',{platform:'tiktok',...marketplaceParams});
     else if (el.id === 'ids-sheet-open' || (host === 'docs.google.com' && u.pathname.startsWith('/spreadsheets/'))) track('demo_open',{source_page:source,destination_type:'spreadsheet'});
     else if (host === 'www.roblox.com' || host === 'play.roblox.com') track('demo_open',{source_page:source,destination_type:'game'});
     else if (u.origin === location.origin && u.hash === '#system-demo') track('demo_open',{source_page:source,destination_type:'embedded'});
