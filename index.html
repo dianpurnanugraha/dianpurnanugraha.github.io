@@ -16,7 +16,7 @@
 
 <link rel="stylesheet" href="assets/vendor/rc71/fonts-icons.css">
 
-<link rel="stylesheet" href="assets/css/styles.css?v=rc71">
+<link rel="stylesheet" href="assets/css/styles.css?v=rc73">
 <link rel="canonical" href="https://dianpurnanugraha.my.id/">
 
 <script type="application/ld+json">
@@ -221,7 +221,7 @@
 </nav>
 
 <!-- ===================== CORE COMPETENCIES TICKER ===================== -->
-<div class="cc-ticker" aria-label="Core competencies">
+<div class="cc-ticker" role="region" aria-label="Core competencies">
   <span class="cc-label">CORE COMPETENCIES</span>
   <div class="cc-track-wrap">
     <div class="cc-track" id="ccTrack">
@@ -247,7 +247,7 @@
     if(!track) return;
     var html = items.map(function(t){ return '<span class="cc-item"><span class="dot"></span>' + t + '</span>'; }).join('');
     // digandakan 2x supaya loop translateX(-50%) mulus tanpa jeda
-    track.innerHTML = html + html;
+    track.innerHTML = html + html.replace(/class="cc-item"/g, 'class="cc-item" aria-hidden="true"');
   })();
 </script>
 
@@ -503,7 +503,7 @@
     <div class="quote-pill">
       <div class="icon-circle"><i class="fa-regular fa-star"></i></div>
       <div>
-        <h4 data-i18n="journey.quoteTitle">Selalu Belajar, Selalu Bertumbuh</h4>
+        <h3 data-i18n="journey.quoteTitle">Selalu Belajar, Selalu Bertumbuh</h3>
         <p data-i18n="journey.quoteDesc">Berkomitmen pada peningkatan berkelanjutan dan memberikan nilai lebih melalui inovasi, dedikasi, serta semangat untuk mencapai keunggulan operasional.</p>
       </div>
     </div>
@@ -530,7 +530,7 @@
           <i class="fa-solid fa-cart-shopping"></i>
         </div>
         <div class="project-body">
-          <h4 data-i18n="proj.card1title">Optimasi Toko Shopee &amp; TikTok Shop</h4>
+          <h3 data-i18n="proj.card1title">Optimasi Toko Shopee &amp; TikTok Shop</h3>
           <p data-i18n="proj.card1desc">Menata ulang listing produk, promo, dan performa toko lintas marketplace untuk meningkatkan penjualan.</p>
           <a href="project-shopee-tiktok.html" class="project-link"><span data-i18n="proj.detail">Lihat Detail</span> <i class="fa-solid fa-arrow-right"></i></a>
         </div>
@@ -542,7 +542,7 @@
           <i class="fa-solid fa-tag"></i>
         </div>
         <div class="project-body">
-          <h4 data-i18n="proj.card2title">Desain Kemasan &amp; Branding Multi-Brand</h4>
+          <h3 data-i18n="proj.card2title">Desain Kemasan &amp; Branding Multi-Brand</h3>
           <p data-i18n="proj.card2desc">Merancang kemasan produk untuk berbagai varian brand lintas industri di bawah beberapa merek berbeda.</p>
           <a href="project-packaging.html" class="project-link"><span data-i18n="proj.detail">Lihat Detail</span> <i class="fa-solid fa-arrow-right"></i></a>
         </div>
@@ -554,12 +554,12 @@
           <i class="fa-solid fa-chart-column"></i>
         </div>
         <div class="project-body">
-          <h4 data-i18n="proj.card3title">Integrated E-Commerce &amp; Financial Management System</h4>
+          <h3 data-i18n="proj.card3title">Integrated E-Commerce &amp; Financial Management System</h3>
           <p data-i18n="proj.card3desc">Sistem terintegrasi untuk keuangan, penjualan, persediaan, iklan dan closing dengan demo interaktif.</p>
           <a href="project-integrated-management.html" class="project-link"><span data-i18n="proj.detail">Lihat Detail</span> <i class="fa-solid fa-arrow-right"></i></a>
         </div>
       </div>
-    <div class="project-card"><div class="project-thumb" style="background:linear-gradient(135deg,#0f2a4d,#16865c);"><span class="project-tag">Featured · Game Development</span><i class="fa-solid fa-gamepad"></i></div><div class="project-body"><h4 data-i18n="ctc.title">Crop to Crown: Rise to Riches</h4><p data-i18n="ctc.desc">Pengembangan game Roblox simulasi pertanian dan ekonomi multiplayer dengan enam profesi.</p><div class="project-tags"><span>Roblox Studio</span><span>Luau</span><span>Game Development</span></div><a class="project-link" href="project-crop-to-crown.html"><span data-i18n="proj.detail">Lihat Detail</span> <i class="fa-solid fa-arrow-right"></i></a></div></div>
+    <div class="project-card"><div class="project-thumb" style="background:linear-gradient(135deg,#0f2a4d,#16865c);"><span class="project-tag">Featured · Game Development</span><i class="fa-solid fa-gamepad"></i></div><div class="project-body"><h3 data-i18n="ctc.title">Crop to Crown: Rise to Riches</h3><p data-i18n="ctc.desc">Pengembangan game Roblox simulasi pertanian dan ekonomi multiplayer dengan enam profesi.</p><div class="project-tags"><span>Roblox Studio</span><span>Luau</span><span>Game Development</span></div><a class="project-link" href="project-crop-to-crown.html"><span data-i18n="proj.detail">Lihat Detail</span> <i class="fa-solid fa-arrow-right"></i></a></div></div>
 </div>
 
     <div class="sec-cta-center">
@@ -587,13 +587,13 @@
         <div class="connect-cards">
           <div class="connect-card cc-blue">
             <div class="cc-icon"><i class="fa-solid fa-user"></i></div>
-            <h4 data-i18n="connect.hireTitle">Rekrut Saya</h4>
+            <h3 data-i18n="connect.hireTitle">Rekrut Saya</h3>
             <p data-i18n="connect.hireDesc">Saya siap bergabung dan memberikan kontribusi terbaik untuk Anda.</p>
             <a href="contact.html"><span data-i18n="connect.hireLink">Rekrut Saya Sekarang</span> <i class="fa-solid fa-arrow-right"></i></a>
           </div>
           <div class="connect-card cc-green">
             <div class="cc-icon"><i class="fa-solid fa-file-arrow-down"></i></div>
-            <h4 data-i18n="cta.downloadCv">Unduh CV</h4>
+            <h3 data-i18n="cta.downloadCv">Unduh CV</h3>
             <p data-i18n="connect.cvDesc">Unduh CV saya untuk informasi lebih lengkap tentang pengalaman dan keterampilan saya.</p>
             <a href="assets/files/resume/Dian-Purna-Nugraha_Resume.pdf" download><span data-i18n="cta.downloadCv">Unduh CV</span> <i class="fa-solid fa-download"></i></a>
           </div>
