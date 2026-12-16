@@ -151,3 +151,7 @@ window.I18N_PAGE = {
     'connect.footer': 'Professional &nbsp;•&nbsp; Solution-driven &nbsp;•&nbsp; Ready to Collaborate'
   }
 };
+
+/* RC8 portfolio assistant labels */
+Object.assign(window.I18N_PAGE.id, {"pa8.title":"Asisten Portofolio","pa8.desc":"Temukan layanan, proyek, produk digital dan alat bisnis dari informasi publik portofolio. Pencarian lokal, tanpa API AI atau pengiriman pertanyaan.","pa8.label":"Apa yang ingin Anda temukan?","pa8.placeholder":"Contoh: laporan Shopee, Roblox, harga jasa","pa8.search":"Cari","pa8.services":"Layanan &amp; harga","pa8.products":"Produk digital","pa8.demo":"Live demo","pa8.contact":"Hubungi saya"});
+Object.assign(window.I18N_PAGE.en, {"pa8.title":"Portfolio Assistant","pa8.desc":"Find services, projects, digital products and business tools using public portfolio information. Local search, without an AI API or submitting your questions.","pa8.label":"What would you like to find?","pa8.placeholder":"E.g. Shopee reports, Roblox, service pricing","pa8.search":"Search","pa8.services":"Services &amp; pricing","pa8.products":"Digital products","pa8.demo":"Live demo","pa8.contact":"Contact me"});
