@@ -16,6 +16,29 @@
  function element(tag,txt,cls){const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e}
  function render(stores){
   const en=document.documentElement.lang.startsWith('en');
+  if(location.pathname.endsWith('/project-marketplace.html')){
+   const wrap=element('div',null,'wrap mp-showcase');
+   const heading=element('div',null,'sec-head');
+   heading.append(element('div',en?'MY ONLINE STORES':'TOKO ONLINE SAYA','eyebrow-line'),element('h2',en?'Explore My Stores':'Jelajahi Toko Saya'),element('p',en?'Visit my storefronts directly on your preferred marketplace.':'Kunjungi langsung toko saya di platform marketplace pilihan Anda.'));
+   wrap.append(heading);
+   const grid=element('div',null,'mp-grid');
+   const themes={shopee:['#ee4d2d','fa-solid fa-bag-shopping'],tiktok:['#18181b','fa-brands fa-tiktok'],blibli:['#0096db','fa-solid fa-basket-shopping']};
+   for(const [platform,label] of Object.entries(platforms)){
+    const group=stores.filter(s=>s.platform===platform);if(!group.length)continue;
+    const card=element('section',null,'mp-card');card.style.setProperty('--mp-accent',themes[platform][0]);
+    const head=element('div',null,'mp-head'),icon=element('i',null,themes[platform][1]);icon.setAttribute('aria-hidden','true');
+    head.append(icon,element('h3',label));card.append(head);
+    const body=element('div',null,'mp-body');
+    for(const s of group){const a=element('a',null,'mp-store');a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';a.dataset.marketplaceStore=s.id;a.dataset.marketplacePlatform=s.platform;
+     const mark=element('i',null,'fa-solid fa-store'),copy=element('div',null,'mp-copy');copy.append(element('strong',s.name),element('small',en?'Visit store':'Kunjungi toko'));a.append(mark,copy,element('i',null,'fa-solid fa-arrow-up-right-from-square'));body.append(a)}
+    card.append(body);grid.append(card);
+   }
+   wrap.append(grid);
+   const cta=element('div',null,'mp-cta'),copy=element('div');copy.append(element('small',en?'OFFICIAL WEBSITE':'WEBSITE RESMI'),element('h3','Epicpicks Indonesia'),element('p',en?'Explore our online catalog and marketplace directory.':'Jelajahi katalog online dan direktori marketplace kami.'));
+   const buttons=element('div',null,'mp-actions');
+   for(const [url,label] of [['https://epicpicksindonesia.my.id/',en?'Visit website':'Kunjungi website'],['https://epicpicksindonesia.my.id/marketplace/',en?'Marketplace directory':'Direktori marketplace']]){const a=element('a',label,'mp-button');a.href=url;a.target='_blank';a.rel='noopener noreferrer';buttons.append(a)}
+   cta.append(copy,buttons);wrap.append(cta);slot.replaceChildren(wrap);slot.hidden=false;return;
+  }
   const wrap=element('div',null,'wrap'),heading=element('div',null,'sec-head');
   heading.append(element('h2',en?'Marketplace network':'Jaringan toko marketplace'),element('p',en?'Explore the public shops connected to Epicpicks Indonesia.':'Kunjungi toko marketplace yang terhubung dengan Epicpicks Indonesia.'));
   wrap.append(heading);
