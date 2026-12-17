@@ -969,7 +969,8 @@
   <div class="sp-dialog-body">
     <div id="sp-items"></div>
     <div class="sp-total"><span><span data-i18n="svcp.estimate">Estimasi awal</span></span><strong id="sp-total">Rp0</strong></div>
-    
+    <label for="sp-name"><span data-i18n="svcp.name">Nama / perusahaan (opsional)</span></label><input id="sp-name" type="text" maxlength="100" autocomplete="name">
+    <label for="sp-brief"><span data-i18n="svcp.brief">Kebutuhan proyek (opsional)</span></label><textarea id="sp-brief" maxlength="600" rows="3"></textarea>
     <div class="sp-protection" aria-labelledby="sp-payment-title">
       <h3 id="sp-payment-title" data-i18n="svcp.paymentTitle">Rencana pembayaran</h3>
       <div id="sp-stages" aria-live="polite"></div>
@@ -986,16 +987,16 @@
     </ol></details>
     <label class="sp-consent"><input type="checkbox" id="sp-agree"><span data-i18n="svcp.agree">Saya memahami ketentuan awal ini dan akan menyetujui penawaran final sebelum pembayaran.</span></label>
     <p class="sp-terms"><span data-i18n="svcp.terms">Tidak ada pembayaran saat ini. BCA atau QRIS tersedia setelah penawaran disetujui. Biaya pihak ketiga, pajak, dan kebutuhan tambahan dibahas jika berlaku.</span></p>
-    <div class="sp-actions"><button type="button" id="sp-clear" class="sp-select"><span data-i18n="svcp.clear">Kosongkan</span></button><a id="sp-send" class="sp-primary" target="_blank" rel="noopener noreferrer" aria-disabled="true"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="svcp.send">Ajukan penawaran</span></a></div>
+    <div class="sp-actions"><button type="button" id="sp-clear" class="sp-select"><span data-i18n="svcp.clear">Kosongkan</span></button><a id="sp-send" class="sp-primary" target="_blank" rel="noopener noreferrer" aria-disabled="true"><i class="fa-brands fa-whatsapp"></i> <span data-i18n="svcp.send">Minta Penawaran via WhatsApp</span></a></div>
   </div>
 </dialog>
 
 <script src="assets/js/i18n-common.js?v=2853"></script>
-<script src="assets/js/i18n-services.js?v=18"></script>
+<script src="assets/js/i18n-services.js"></script>
 <script src="assets/js/i18n.js?v=rc71"></script>
-<script src="assets/js/portfolio-catalog-rc18.js?v=18"></script><script src="assets/js/services-pricing.js?v=18"></script>
+<script src="assets/js/services-pricing.js?v=2"></script>
 <script src="assets/js/reading-progress.js"></script>
 <script src="assets/js/nav-toggle.js"></script><script src="assets/js/business-nav.js?v=2853"></script>
 <script src="assets/js/fab-back-to-top-toc.js"></script>
-</body>
+<script src="assets/js/portfolio-public-rc17.js?v=17.1" defer></script></body>
 </html>

@@ -13,13 +13,13 @@ const PORTFOLIO_PUBLIC_GATEWAY_RC17 = "https://script.google.com/macros/s/AKfycb
   const definitions={
     'services.html':{anchor:'#toc-layanan',heading:'Ajukan layanan atau konsultasi',copy:'Kirim kebutuhan proyek dan usulan jadwal. Admin akan meninjau permintaan Anda.',actions:[['service','Ajukan layanan'],['booking','Booking konsultasi'],['portal','Client Portal']]},
     'digital-products.html':{anchor:'#toc-grid-section',heading:'Pemesanan melalui formulir online',copy:'Lihat katalog pemesanan terhubung. Hanya produk yang sudah diaktifkan admin tersedia; checkout yang sudah ada tetap dapat digunakan.',actions:[['digital','Pesan produk digital']]},
-    'contact.html':{anchor:'#toc-form',heading:'Permintaan layanan & akses klien',copy:'Ajukan proyek, pesan produk digital, booking konsultasi, atau lihat status proyek.',actions:[['service','Ajukan layanan'],['digital','Pesan produk digital'],['booking','Booking konsultasi'],['portal','Client Portal']]}
+    'contact.html':{anchor:'#toc-form',heading:'Permintaan layanan & akses klien',copy:'Hubungi saya untuk proyek baru, konsultasi, atau lihat status proyek yang sudah berjalan.',actions:[['service','Ajukan layanan'],['booking','Booking konsultasi'],['portal','Client Portal']]}
   };
-  if(page!=='contact.html')return;const def=definitions[page];if(!def)return;
+  const def=definitions[page];if(!def)return;
   const translations={
     'services.html':{heading:'Request a service or consultation',copy:'Send your project requirements and preferred time. Your request will be reviewed.'},
     'digital-products.html':{heading:'Connected online ordering',copy:'Browse the connected catalog. Only products activated by the administrator are available; the existing checkout remains available.'},
-    'contact.html':{heading:'Service requests & client access',copy:'Request a project, order digital products, book a consultation, or check your project status.'}
+    'contact.html':{heading:'Service requests & client access',copy:'Request a project or consultation, or check your existing project status.'}
   };
   const englishActions={service:'Request a service',booking:'Book a consultation',portal:'Client Portal',digital:'Order digital products'};
   const isEnglish=()=>document.documentElement.lang.toLowerCase().startsWith('en');
