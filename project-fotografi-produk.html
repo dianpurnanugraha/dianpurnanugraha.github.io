@@ -438,104 +438,8 @@
      category untuk filter, brand untuk tag, dan name untuk caption.
      ================================================================ */
   /* Ganti nilai "#" pada kedua URL di setiap produk saat tautannya sudah tersedia. */
-  var PRODUCTS = [
-    { brand: "Acemaxs", category: "minuman", name: "Jus Herbal - Kulit Manggis", nameEn: "Mangosteen Peel - Herbal Juice", landingPageUrl: "#", marketplaceUrl: "#", images: [
-        { label: "Front &amp; Back View", src: "assets/img/foto-produk/project-foto-produk-acemaxs-depan.webp" },
-        { label: "Right Side View", src: "assets/img/foto-produk/project-foto-produk-acemaxs-samping-kanan.webp" },
-        { label: "Left Side View", src: "assets/img/foto-produk/project-foto-produk-acemaxs-samping-kiri.webp" }
-    ]},
-    { brand: "Albuminos", category: "suplemen", name: "Ekstrak - Ikan Gabus", nameEn: "Channa Striata - Extract", landingPageUrl: "#", marketplaceUrl: "#", images: [
-        { label: "Front View", src: "assets/img/foto-produk/project-foto-produk-albuminos-depan.webp" },
-        { label: "Right Side View", src: "assets/img/foto-produk/project-foto-produk-albuminos-samping-kanan.webp" },
-        { label: "Left Side View", src: "assets/img/foto-produk/project-foto-produk-albuminos-samping-kiri.webp" }
-    ]},
-    { brand: "Albuzay", category: "suplemen", name: "Minyak - Ikan Gabus", nameEn: "Channa Striata - Oleum", landingPageUrl: "#", marketplaceUrl: "#", images: [
-        { label: "Front View", src: "assets/img/foto-produk/project-foto-produk-albuzay-depan.webp" },
-        { label: "Right Side View", src: "assets/img/foto-produk/project-foto-produk-albuzay-samping-kanan.webp" },
-        { label: "Left Side View", src: "assets/img/foto-produk/project-foto-produk-albuzay-samping-kiri.webp" },
-        { label: "Back View", src: "assets/img/foto-produk/project-foto-produk-albuzay-belakang.webp" }
-    ]},
-    { brand: "Darusyifa", category: "madu", name: "Madu - Sari Kurma Angkak", nameEn: "Date Extract & Red Yeast Rice - Honey", landingPageUrl: "#", marketplaceUrl: "#", images: [
-        { label: "Front &amp; Back View", src: "assets/img/foto-produk/project-foto-produk-angkak-darusyifa-280-depan.webp" },
-        { label: "Right Side View", src: "assets/img/foto-produk/project-foto-produk-angkak-darusyifa-280-samping-kanan.webp" },
-        { label: "Left Side View", src: "assets/img/foto-produk/project-foto-produk-angkak-darusyifa-280-samping-kiri.webp" }
-    ]},
-    { brand: "Bio-Gold Gemuk Optima", category: "madu", name: "Madu - Gemuk", nameEn: "Weight Gain - Honey", landingPageUrl: "#", marketplaceUrl: "#", images: [
-        { label: "Front &amp; Back View", src: "assets/img/foto-produk/project-foto-produk-gemuk-optima-depan.webp" },
-        { label: "Right Side View", src: "assets/img/foto-produk/project-foto-produk-gemuk-optima-samping-kanan.webp" },
-        { label: "Left Side View", src: "assets/img/foto-produk/project-foto-produk-gemuk-optima-samping-kiri.webp" }
-    ]},
-    { brand: "Parucare", category: "madu", name: "Madu - Paru-paru", nameEn: "Lungs - Honey", landingPageUrl: "#", marketplaceUrl: "#", images: [
-        { label: "Front &amp; Back View", src: "assets/img/foto-produk/project-foto-produk-parucare-depan.webp" },
-        { label: "Right Side View", src: "assets/img/foto-produk/project-foto-produk-parucare-samping-kanan.webp" },
-        { label: "Left Side View", src: "assets/img/foto-produk/project-foto-produk-parucare-samping-kiri.webp" }
-    ]},
-    { brand: "Bio G C-bumin", category: "suplemen", name: "Ekstrak - Ikan Gabus", nameEn: "Channa Striata - Extract", landingPageUrl: "#", marketplaceUrl: "#", images: [
-        { label: "Front &amp; Back View", src: "assets/img/foto-produk/project-foto-produk-cbumin-depan.webp" },
-        { label: "Right Side View", src: "assets/img/foto-produk/project-foto-produk-cbumin-samping-kanan.webp" },
-        { label: "Left Side View", src: "assets/img/foto-produk/project-foto-produk-cbumin-samping-kiri.webp" }
-    ]},
-    { brand: "Channagacare", category: "suplemen", name: "Ekstrak - Ikan Gabus", nameEn: "Channa Striata - Extract", landingPageUrl: "#", marketplaceUrl: "#", images: [
-        { label: "Front View", src: "assets/img/foto-produk/project-foto-produk-channagacare-depan.webp" },
-        { label: "Right Side View", src: "assets/img/foto-produk/project-foto-produk-channagacare-samping-kanan.webp" },
-        { label: "Left Side View", src: "assets/img/foto-produk/project-foto-produk-channagacare-samping-kiri.webp" }
-    ]},
-    { brand: "Royal Sultan", category: "cuka apel", name: "Cuka - Apel", nameEn: "Apple Cider - Vinegar", landingPageUrl: "#", marketplaceUrl: "#", images: [
-        { label: "Front View", src: "assets/img/foto-produk/project-foto-produk-royal-sultan-depan.webp" },
-        { label: "Right Side View", src: "assets/img/foto-produk/project-foto-produk-royal-sultan-samping-kanan.webp" },
-        { label: "Left Side View", src: "assets/img/foto-produk/project-foto-produk-royal-sultan-samping-kiri.webp" }
-    ]},
-    { brand: "Syifacare", category: "cuka apel", name: "Cuka - Apel", nameEn: "Apple Cider - Vinegar", landingPageUrl: "#", marketplaceUrl: "#", images: [
-        { label: "Front View", src: "assets/img/foto-produk/project-foto-produk-cuka-syifacare-depan.webp" },
-        { label: "Back View", src: "assets/img/foto-produk/project-foto-produk-cuka-syifacare-belakang.webp" }
-    ]},
-    { brand: "Dermathib", category: "susu kambing", name: "Susu - Kolagen", nameEn: "Collagen - Milk", landingPageUrl: "#", marketplaceUrl: "#", images: [
-        { label: "Front View", src: "assets/img/foto-produk/project-foto-produk-dermathib-collagen-depan.webp" },
-        { label: "Back View", src: "assets/img/foto-produk/project-foto-produk-dermathib-collagen-belakang.webp" }
-    ]},
-    { brand: "Etamilku", category: "susu kambing", name: "Susu - Kambing Etawa", nameEn: "Etawa Goat - Milk", landingPageUrl: "#", marketplaceUrl: "#", images: [
-        { label: "Front &amp; Back View", src: "assets/img/foto-produk/project-foto-produk-etamilku-depan.webp" },
-        { label: "Right Side View", src: "assets/img/foto-produk/project-foto-produk-etamilku-samping-kanan.webp" },
-        { label: "Left Side View", src: "assets/img/foto-produk/project-foto-produk-etamilku-samping-kiri.webp" }
-    ]},
-    { brand: "Etawafood", category: "susu kambing", name: "Susu - Kambing Etawa", nameEn: "Etawa Goat - Milk", landingPageUrl: "#", marketplaceUrl: "#", images: [
-        { label: "Front &amp; back View", src: "assets/img/foto-produk/project-foto-produk-etawafood-ori-1000-depan.webp" },
-	{ label: "Front &amp; back View", src: "assets/img/foto-produk/project-foto-produk-etawafood-aren-1000-depan.webp" },
-	{ label: "Front &amp; back View", src: "assets/img/foto-produk/project-foto-produk-etawafood-vanila-1000-depan.webp" },
-	{ label: "Front &amp; back View", src: "assets/img/foto-produk/project-foto-produk-etawafood-coklat-1000-depan.webp" },
-        { label: "Front &amp; back View", src: "assets/img/foto-produk/project-foto-produk-etawafood-ori-500-depan.webp" },
-	{ label: "Front &amp; back View", src: "assets/img/foto-produk/project-foto-produk-etawafood-aren-500-depan.webp" },
-	{ label: "Front &amp; back View", src: "assets/img/foto-produk/project-foto-produk-etawafood-vanila-500-depan.webp" },
-	{ label: "Front &amp; back View", src: "assets/img/foto-produk/project-foto-produk-etawafood-coklat-500-depan.webp" }
-    ]},
- { brand: "Etawagrow", category: "susu kambing", name: "Susu - Kambing Etawa", nameEn: "Etawa Goat - Milk", landingPageUrl: "#", marketplaceUrl: "#", images: [
-        { label: "Front &amp; Right Side View", src: "assets/img/foto-produk/project-foto-produk-etawagrow-depan-samping-kanan.webp" },
-        { label: "Front &amp; Left Side View", src: "assets/img/foto-produk/project-foto-produk-etawagrow-depan-samping-kiri.webp" }
-    ]},
-	{ brand: "Etawanutri", category: "susu kambing", name: "Susu - Kambing Etawa", nameEn: "Etawa Goat - Milk", landingPageUrl: "#", marketplaceUrl: "#", images: [
-        { label: "Front &amp; Back View", src: "assets/img/foto-produk/project-foto-produk-etawanutri-depan-belakang.webp" },
-        { label: "Right Side &amp; Left Side View", src: "assets/img/foto-produk/project-foto-produk-etawanutri-samping-kiri-kanan.webp" }
-    ]},
-	{ brand: "Etawapro", category: "susu kambing", name: "Susu - Kambing Etawa", nameEn: "Etawa Goat - Milk", landingPageUrl: "#", marketplaceUrl: "#", images: [
-        { label: "Front &amp; Right Side View", src: "assets/img/foto-produk/project-foto-produk-etawapro-box-depan-samping-kanan.webp" },
-        { label: "Front &amp; Left Side View", src: "assets/img/foto-produk/project-foto-produk-etawapro-box-depan-samping-kiri.webp" },
-	{ label: "Front &amp; Back Side View", src: "assets/img/foto-produk/project-foto-produk-etawapro-sachet-depan.webp" },
-	{ label: "Right Side View", src: "assets/img/foto-produk/project-foto-produk-etawapro-sachet-samping-kanan.webp" },
-	{ label: "Left Side View", src: "assets/img/foto-produk/project-foto-produk-etawapro-sachet-samping-kiri.webp" }
-    ]},
-	{ brand: "Extrafit", category: "suplemen", name: "Minyak - Habbatussauda", nameEn: "Black Seed - Oil", landingPageUrl: "#", marketplaceUrl: "#", images: [
-        { label: "Front View", src: "assets/img/foto-produk/project-foto-produk-extrafit-depan.webp" },
-        { label: "Right Side View", src: "assets/img/foto-produk/project-foto-produk-extrafit-samping-kiri.webp" },
-	{ label: "Left Side View", src: "assets/img/foto-produk/project-foto-produk-extrafit-samping-kanan.webp" }
-    ]},
-	{ brand: "Bio-Gold", category: "suplemen", name: "Ekstrak - Gamat", nameEn: "Sea Cucumber - Extract", landingPageUrl: "#", marketplaceUrl: "#", images: [
-        { label: "Front View", src: "assets/img/foto-produk/project-foto-produk-gamat-kapsul-depan.webp" },
-	{ label: "Back View", src: "assets/img/foto-produk/project-foto-produk-gamat-kapsul-belakang.webp" },
-        { label: "Right Side View", src: "assets/img/foto-produk/project-foto-produk-gamat-kapsul-samping-kanan.webp" },
-	{ label: "Left Side View", src: "assets/img/foto-produk/project-foto-produk-gamat-kapsul-samping-kiri.webp" }
-    ]}
-
-  ];
+  var PRODUCTS = [];
+  var galleryState = 'loading';
 
   var ITEMS_PER_PAGE = 8; // atur sesuai selera (misal 6, 8, atau 12)
 
@@ -571,7 +475,7 @@
   var infoEl           = document.getElementById('galleryPageInfo');
   var currentCategory  = 'all';
   var currentProducts  = PRODUCTS;
-  var totalPages       = Math.ceil(currentProducts.length / ITEMS_PER_PAGE);
+  var totalPages       = Math.max(1, Math.ceil(currentProducts.length / ITEMS_PER_PAGE));
   var currentPage = 1;
 
   function getFilteredProducts(){
@@ -790,6 +694,14 @@
     currentPage = page;
     setPageInURL(page);
     grid.innerHTML = '';
+    if (!currentProducts.length) {
+      var message = document.createElement('p');
+      message.textContent = getLang() === 'en' ? (galleryState === 'loading' ? 'Loading product gallery…' : galleryState === 'error' ? 'Gallery temporarily unavailable. Visit Epicpicks Indonesia.' : 'No products available.') : (galleryState === 'loading' ? 'Memuat galeri produk…' : galleryState === 'error' ? 'Galeri sementara tidak tersedia. Kunjungi Epicpicks Indonesia.' : 'Belum ada produk.');
+      if (galleryState === 'error') {
+        var link = document.createElement('a'); link.href = 'https://epicpicksindonesia.my.id/'; link.textContent = ' Epicpicks Indonesia'; message.appendChild(link);
+      }
+      grid.appendChild(message);
+    }
 
     var start = (page - 1) * ITEMS_PER_PAGE;
     currentProducts.slice(start, start + ITEMS_PER_PAGE).forEach(function(product){
@@ -805,8 +717,7 @@
   renderCategoryFilter();
   renderPage(getPageFromURL(totalPages), false);
 
-  // The published store catalogue is authoritative; retain the old gallery
-  // only as a fallback when the feed cannot be loaded.
+  // The published store catalogue is the sole gallery source.
   var EPICPICKS = 'https://epicpicksindonesia.my.id';
   var requestedPage = initialPortfolioPage;
   function validPortfolioRow(p){
@@ -824,6 +735,7 @@
     var actualCategories=Array.from(new Set(rows.map(function(p){return p.category;})));
     var ordered=Array.isArray(data.categories)?data.categories.filter(function(c){return actualCategories.includes(c);}):[];
     CATEGORIES=['all'].concat(Array.from(new Set(ordered.concat(actualCategories))));
+    galleryState = 'ready';
     PRODUCTS=rows.map(function(p){
       var url=EPICPICKS+'/produk/'+p.slug+'/';
       var anchor=typeof p.landingAnchor==='string' && /^copy-[a-z]+$/.test(p.landingAnchor)?'#'+p.landingAnchor:'#product-information';
@@ -840,7 +752,7 @@
   fetch(EPICPICKS+'/portfolio-gallery.json',{credentials:'omit',cache:'no-cache'})
     .then(function(response){if(!response.ok)throw Error('Gallery unavailable');return response.json();})
     .then(mergePortfolio)
-    .catch(function(){/* Keep original photography gallery usable if unavailable. */});
+    .catch(function(){galleryState = 'error'; renderPage(1, false);});
 
   // Render ulang kartu galeri (label kategori & teks UI) saat bahasa diganti.
   document.querySelectorAll('.lang-btn').forEach(function (btn) {
