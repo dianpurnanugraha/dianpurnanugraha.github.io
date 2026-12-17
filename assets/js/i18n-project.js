@@ -191,3 +191,6 @@ window.I18N_PAGE = {
     'connect.footerNote': 'Real Results &nbsp;•&nbsp; Attention to Detail &nbsp;•&nbsp; On Time'
   }
 };
+
+window.I18N_PAGE.id['marketplace.desc']='Jaringan toko marketplace yang saya miliki dan kelola di Shopee, TikTok Shop, dan Blibli.';
+window.I18N_PAGE.en['marketplace.desc']='Marketplace stores I own and manage on Shopee, TikTok Shop and Blibli.';
