@@ -1,4 +1,4 @@
-/* RC18.3 — Match digital support card placement with service ordering. */
+/* RC18.4 — Consistent ordering of support cards below both catalog controls. */
 const PORTFOLIO_PUBLIC_GATEWAY_RC17 = "https://script.google.com/macros/s/AKfycbz2tnu6gDUt_Adaa4F6jsjxGg6BbXGt40uV5T9IKmhdS_pLyKAhofh-P4jtHnH_iyy1/exec";
 (() => {
   'use strict';
@@ -15,13 +15,13 @@ const PORTFOLIO_PUBLIC_GATEWAY_RC17 = "https://script.google.com/macros/s/AKfycb
   const services={href:'services.html#toc-layanan',id:'Pesan Jasa',en:'Request a Service'};
   const pages={
     'digital-products.html':{
-      anchor:'#toc-grid-section .dp-cart-slot',before:true,id:'portfolio-quick-actions-rc181',
+      anchor:'#toc-grid-section .filter-group',id:'portfolio-quick-actions-rc181',
       title:{en:'Custom products & client access',id:'Produk custom & akses klien'},
       copy:{en:'Request a custom product, book a consultation, or check your project status.',id:'Ajukan produk custom, booking konsultasi, atau pantau progres proyek Anda.'},
       links:[customProduct,booking,portal]
     },
     'services.html':{
-      anchor:'#toc-layanan .sec-head',id:'portfolio-quick-actions-rc181',
+      anchor:'#toc-layanan .filter-group',id:'portfolio-quick-actions-rc181',
       title:{en:'Custom services & client access',id:'Jasa custom & akses klien'},
       copy:{en:'Request a custom service, book a consultation, or check your project status.',id:'Ajukan jasa custom, booking konsultasi, atau pantau progres proyek Anda.'},
       links:[customService,booking,portal]
@@ -66,7 +66,7 @@ const PORTFOLIO_PUBLIC_GATEWAY_RC17 = "https://script.google.com/macros/s/AKfycb
     @media(max-width:520px){.pp17-access-card{padding:16px;margin:0 0 18px}.pp17-access-card.pp17-contact-card{margin:12px 10px}.pp17-access-card .pp17-actions a{flex:1 1 auto;padding:10px 12px}}
   `;
   document.head.appendChild(css);
-  if(config.contact){(anchor.closest('section')||anchor).before(section);}else if(config.before){anchor.before(section);}else{anchor.after(section);}
+  if(config.contact){(anchor.closest('section')||anchor).before(section);}else{anchor.after(section);}
   function refresh(){
     const lang=isEnglish()?'en':'id';
     title.textContent=config.title[lang];copy.textContent=config.copy[lang];

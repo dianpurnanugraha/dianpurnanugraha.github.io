@@ -11,3 +11,13 @@
 
 /* RC2: payment protection, services only. */
 .sp-protection,.sp-policy{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#f8fafc}.sp-protection h3{font-size:14px;margin:0 0 9px}.sp-stage{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:5px 0}.sp-stage strong{white-space:nowrap}.sp-reference{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;font-size:12px;color:var(--muted)}.sp-reference strong{color:var(--navy);overflow-wrap:anywhere}.sp-policy summary{cursor:pointer;font-size:13px;font-weight:700}.sp-policy ol{padding-left:20px;margin:10px 0 0;font-size:12px;line-height:1.65;color:var(--muted)}.sp-policy li+li{margin-top:5px}.sp-dialog .sp-consent{display:flex;align-items:flex-start;gap:9px;line-height:1.5}.sp-dialog .sp-consent input{width:18px;height:18px;flex:0 0 18px;margin:2px 0 0;accent-color:var(--navy)}
+
+/* RC18.4: same sticky category and search controls as Digital Products. */
+#toc-layanan{scroll-margin-top:100px}
+#toc-layanan .sp-search{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:9px 14px;margin:14px auto 22px;max-width:440px;background:#fff;color:var(--blue)}
+#toc-layanan .sp-search input{border:0;background:transparent;min-width:0;flex:1;font:inherit;color:var(--navy);outline-offset:4px}
+#toc-layanan .svc-category[hidden],#toc-layanan .svc-card[hidden],#toc-layanan #sp-empty[hidden]{display:none!important}
+#toc-layanan #sp-empty{color:var(--muted);font-size:13px;line-height:1.65;text-align:center;margin:24px 0 0}
+#toc-layanan:has(#sp-toolbar.sp-has-selection) .filter-group{position:relative;top:auto;z-index:auto}
+#toc-layanan .svc-category:not([hidden]){margin-top:0!important}
+#toc-layanan .svc-category:not([hidden]) ~ .svc-category:not([hidden]){margin-top:50px!important}

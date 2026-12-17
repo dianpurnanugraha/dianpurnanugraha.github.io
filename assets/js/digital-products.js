@@ -1,7 +1,4 @@
 window.portfolioRC18.ready.then(ok=>{if(!ok)return;
-(function(){'use strict';const page=document.querySelector('.dp-page');if(!page)return;const cards=[...page.querySelectorAll('.dp-card')],buttons=[...page.querySelectorAll('[data-filter]')],search=page.querySelector('#dp-search'),empty=page.querySelector('#dp-empty');let category='all';function apply(){const q=search.value.toLowerCase().trim();let count=0;cards.forEach(c=>{const match=(category==='all'||c.dataset.category===category)&&c.textContent.toLowerCase().includes(q);c.hidden=!match;if(match)count++;});empty.hidden=count!==0;}buttons.forEach(b=>b.addEventListener('click',()=>{category=b.dataset.filter;buttons.forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b));});apply();}));search.addEventListener('input',apply);document.querySelectorAll('.lang-btn').forEach(b=>b.addEventListener('click',()=>queueMicrotask(apply)));page.querySelectorAll('[data-dialog]').forEach(b=>b.addEventListener('click',()=>{const d=document.getElementById(b.dataset.dialog);if(d&&typeof d.showModal==='function')d.showModal();}));apply();})();
-
-
 (function(){'use strict';
 const prices=Object.fromEntries(window.portfolioRC18.items.filter(x=>x.kind==="DIGITAL").map(x=>[x.sku,x.price])),selected=new Set();
 const page=document.querySelector('.dp-page');if(!page)return;
