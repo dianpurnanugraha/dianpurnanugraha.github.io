@@ -26,7 +26,7 @@
    for(const [platform,label] of Object.entries(platforms)){
     const group=stores.filter(s=>s.platform===platform);if(!group.length)continue;
     const card=element('section',null,'mp-card');card.style.setProperty('--mp-accent',themes[platform][0]);
-    const head=element('div',null,'mp-head'),icon=element('i',null,themes[platform][1]);icon.setAttribute('aria-hidden','true');
+    const head=element('div',null,'mp-head'),icon=element('img',null,'mp-platform-logo');icon.src='assets/icon/'+platform+'.webp';icon.alt=label;icon.width=44;icon.height=44;icon.style.cssText='width:44px;height:44px;object-fit:contain;background:white;border-radius:10px;padding:5px;box-sizing:border-box';
     head.append(icon,element('h3',label));card.append(head);
     const body=element('div',null,'mp-body');
     for(const s of group){const a=element('a',null,'mp-store');a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';a.dataset.marketplaceStore=s.id;a.dataset.marketplacePlatform=s.platform;
