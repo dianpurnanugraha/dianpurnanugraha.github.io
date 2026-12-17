@@ -29,7 +29,7 @@
     links.append(section);
    }
   }else{
-   const a=element('a',en?'View marketplace directory':'Lihat direktori marketplace','btn btn-outline');a.href='project-fotografi-produk.html#marketplace-network-rc3';links.append(a);
+   const a=element('a',en?'Explore Marketplace Network':'Jelajahi jaringan marketplace','btn btn-outline');a.href='project-marketplace.html';links.append(a);
   }
   const main=element('a',en?'Visit Epicpicks Indonesia':'Kunjungi Epicpicks Indonesia','btn btn-outline');main.href='https://epicpicksindonesia.my.id/marketplace/';main.target='_blank';main.rel='noopener noreferrer';links.append(main);
   wrap.append(links);slot.replaceChildren(wrap);slot.hidden=false;
@@ -37,5 +37,5 @@
  fetch('https://epicpicksindonesia.my.id/marketplace-stores.json',{credentials:'omit',cache:'no-cache',signal:AbortSignal.timeout(10000)})
  .then(r=>{if(!r.ok)throw Error('feed');return r.json()})
  .then(data=>{if(data?.version!==1||!Array.isArray(data.stores))return;const seen=new Set(),stores=data.stores.slice(0,100).map(validate).filter(s=>s&&!seen.has(s.id)&&seen.add(s.id));if(!stores.length)return;render(stores);new MutationObserver(()=>render(stores)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})})
- .catch(()=>{slot.hidden=true});
+ .catch(()=>{if(slot.dataset.mode!=='full')slot.hidden=true});
 })();
