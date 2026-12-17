@@ -1,5 +1,4 @@
-/* RC18.1 — Contextual support links; the public gateway is shared.
- * Catalog pages retain their existing carts and never get a second catalog. */
+/* RC18.2 — Consistent support cards; Contact points to the existing catalogs. */
 const PORTFOLIO_PUBLIC_GATEWAY_RC17 = "https://script.google.com/macros/s/AKfycbz2tnu6gDUt_Adaa4F6jsjxGg6BbXGt40uV5T9IKmhdS_pLyKAhofh-P4jtHnH_iyy1/exec";
 (() => {
   'use strict';
@@ -8,60 +7,74 @@ const PORTFOLIO_PUBLIC_GATEWAY_RC17 = "https://script.google.com/macros/s/AKfycb
   const segment=location.pathname.replace(/\/$/,'').split('/').pop()||'index.html';
   const page=segment.endsWith('.html')?segment:segment+'.html';
   const isEnglish=()=>document.documentElement.lang.toLowerCase().startsWith('en');
-  const customProduct={mode:'service',id:'Ajukan produk custom',en:'Request Custom Product'};
-  const customService={mode:'service',id:'Ajukan jasa custom',en:'Request Custom Service'};
-  const booking={mode:'booking',id:'Booking konsultasi',en:'Book a Consultation'};
+  const customProduct={mode:'service',id:'Ajukan Produk Custom',en:'Request Custom Product'};
+  const customService={mode:'service',id:'Ajukan Jasa Custom',en:'Request Custom Service'};
+  const booking={mode:'booking',id:'Booking Konsultasi',en:'Book a Consultation'};
   const portal={mode:'portal',id:'Client Portal',en:'Client Portal'};
-  const digital={mode:'digital',id:'Pesan produk digital',en:'Order Digital Products'};
-  const customBoth={mode:'service',id:'Ajukan produk / jasa custom',en:'Request Custom Product / Service'};
-  function makeLinks(container,defs){
-    return defs.map(def=>{
-      const a=document.createElement('a');
-      a.target='_blank';a.rel='noopener noreferrer';container.appendChild(a);
-      return {a,def};
-    });
-  }
-  function refreshLinks(links){
-    const en=isEnglish();
-    for(const {a,def} of links){
-      const url=new URL(endpoint);url.searchParams.set('mode',def.mode);url.searchParams.set('lang',en?'en':'id');
-      a.href=url.href;a.textContent=en?def.en:def.id;
+  const digital={href:'digital-products.html#toc-grid-section',id:'Pesan Produk Digital',en:'Order Digital Products'};
+  const services={href:'services.html#toc-layanan',id:'Pesan Jasa',en:'Request a Service'};
+  const pages={
+    'digital-products.html':{
+      anchor:'#toc-grid-section .sec-head',id:'portfolio-quick-actions-rc181',
+      title:{en:'Custom products & client access',id:'Produk custom & akses klien'},
+      copy:{en:'Request a custom product, book a consultation, or check your project status.',id:'Ajukan produk custom, booking konsultasi, atau pantau progres proyek Anda.'},
+      links:[customProduct,booking,portal]
+    },
+    'services.html':{
+      anchor:'#toc-layanan .sec-head',id:'portfolio-quick-actions-rc181',
+      title:{en:'Custom services & client access',id:'Jasa custom & akses klien'},
+      copy:{en:'Request a custom service, book a consultation, or check your project status.',id:'Ajukan jasa custom, booking konsultasi, atau pantau progres proyek Anda.'},
+      links:[customService,booking,portal]
+    },
+    'contact.html':{
+      anchor:'#toc-form',id:'portfolio-public-rc17',contact:true,
+      title:{en:'Service requests & client access',id:'Permintaan layanan & akses klien'},
+      copy:{en:'Choose an available service or digital product, book a consultation, or check your project status.',id:'Pilih jasa atau produk digital yang tersedia, booking konsultasi, atau pantau progres proyek Anda.'},
+      links:[services,digital,booking,portal]
     }
-  }
-  function observe(update){
-    update();
-    new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-  }
-  const supportPages={
-    'digital-products.html':{anchor:'#toc-grid-section .sec-head',links:[customProduct,booking,portal]},
-    'services.html':{anchor:'#toc-layanan .sec-head',links:[customService,booking,portal]}
   };
-  const support=supportPages[page];
-  if(support){
-    const anchor=document.querySelector(support.anchor);
-    if(!anchor||document.getElementById('portfolio-quick-actions-rc181'))return;
-    const actions=document.createElement('div');
-    actions.id='portfolio-quick-actions-rc181';actions.setAttribute('role','group');
-    const links=makeLinks(actions,support.links);
-    const css=document.createElement('style');css.textContent='#portfolio-quick-actions-rc181{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 20px}#portfolio-quick-actions-rc181 a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 14px;border:1px solid #c4d1e2;background:#fff;color:#17365d;border-radius:7px;font-size:13px;font-weight:600;line-height:1.3;text-decoration:none;box-sizing:border-box}#portfolio-quick-actions-rc181 a:first-child{background:#f1f6fc;border-color:#a8bdd6}#portfolio-quick-actions-rc181 a:hover{background:#e9f1fa;border-color:#17365d}#portfolio-quick-actions-rc181 a:focus-visible{outline:3px solid #427ad0;outline-offset:2px}@media(max-width:560px){#portfolio-quick-actions-rc181{gap:6px;margin-bottom:16px}#portfolio-quick-actions-rc181 a{flex:1 1 auto;text-align:center;padding:9px 10px}}';
-    document.head.appendChild(css);anchor.after(actions);
-    observe(()=>{actions.setAttribute('aria-label',isEnglish()?'Custom requests and client access':'Permintaan khusus dan akses klien');refreshLinks(links);});
-    return;
-  }
-  if(page!=='contact.html')return;
-  const anchor=document.querySelector('#toc-form');if(!anchor||document.getElementById('portfolio-public-rc17'))return;
-  const section=document.createElement('section');section.id='portfolio-public-rc17';section.setAttribute('aria-labelledby','portfolio-public-rc17-title');
-  const title=document.createElement('h2');title.id='portfolio-public-rc17-title';
+  const config=pages[page];
+  if(!config)return;
+  const anchor=document.querySelector(config.anchor);
+  if(!anchor||document.getElementById(config.id))return;
+  const section=document.createElement('section');section.id=config.id;
+  section.className='pp17-access-card'+(config.contact?' pp17-contact-card':'');
+  section.setAttribute('aria-labelledby',config.id+'-title');
+  const title=document.createElement('h2');title.id=config.id+'-title';
   const copy=document.createElement('p');
   const actions=document.createElement('div');actions.className='pp17-actions';
-  const links=makeLinks(actions,[customBoth,digital,booking,portal]);
-  section.append(title,copy,actions);
-  const css=document.createElement('style');css.textContent='#portfolio-public-rc17{max-width:1120px;margin:18px auto;padding:20px 24px;border:1px solid #c4d1e2;border-radius:14px;background:#f1f6fc;color:#17365d;}#portfolio-public-rc17 h2{font-size:20px;margin:0 0 6px;color:#17365d}#portfolio-public-rc17 p{font-size:14px;color:#425870;margin:0 0 14px;line-height:1.5}#portfolio-public-rc17 .pp17-actions{display:flex;gap:8px;flex-wrap:wrap}#portfolio-public-rc17 .pp17-actions a{display:inline-flex;align-items:center;padding:10px 14px;min-height:42px;border:1px solid #17365d;background:#fff;color:#17365d;font-weight:600;border-radius:7px;text-decoration:none}#portfolio-public-rc17 .pp17-actions a:first-child{background:#17365d;color:#fff}#portfolio-public-rc17 .pp17-actions a:focus-visible{outline:3px solid #427ad0;outline-offset:3px}@media(max-width:1180px){#portfolio-public-rc17{margin:16px 18px}}@media(max-width:520px){#portfolio-public-rc17{padding:16px;margin:12px 10px}#portfolio-public-rc17 .pp17-actions a{flex:1;justify-content:center;text-align:center}}';
-  document.head.appendChild(css);(anchor.closest('section')||anchor).before(section);
-  observe(()=>{
-    const en=isEnglish();
-    title.textContent=en?'Service requests & client access':'Permintaan layanan & akses klien';
-    copy.textContent=en?'Request a custom product or service, order digital products, book a consultation, or check your project status.':'Ajukan produk atau jasa khusus, pesan produk digital, booking konsultasi, atau lihat status proyek.';
-    refreshLinks(links);
+  const links=config.links.map(def=>{
+    const a=document.createElement('a');
+    if(def.href){a.href=def.href;}else{a.target='_blank';a.rel='noopener noreferrer';}
+    actions.appendChild(a);
+    return {a,def};
   });
+  section.append(title,copy,actions);
+  const css=document.createElement('style');
+  css.textContent=`
+    .pp17-access-card{box-sizing:border-box;margin:0 0 24px;padding:20px 24px;border:1px solid #c4d1e2;border-radius:14px;background:#f1f6fc;color:#17365d;text-align:left}
+    .pp17-access-card.pp17-contact-card{max-width:1120px;margin:18px auto}
+    .pp17-access-card h2{font-size:20px;margin:0 0 6px;color:#17365d;line-height:1.35;font-weight:700}
+    .pp17-access-card p{font-size:14px;color:#425870;margin:0 0 14px;line-height:1.5}
+    .pp17-access-card .pp17-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-start;align-items:stretch}
+    .pp17-access-card .pp17-actions a{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;min-height:42px;border:1px solid #17365d;background:#fff;color:#17365d;font-size:14px;font-weight:600;line-height:1.35;border-radius:7px;text-decoration:none;text-align:center}
+    .pp17-access-card .pp17-actions a:first-child{background:#17365d;color:#fff}
+    .pp17-access-card .pp17-actions a:hover{background:#e4edf8}
+    .pp17-access-card .pp17-actions a:first-child:hover{background:#244d79}
+    .pp17-access-card .pp17-actions a:focus-visible{outline:3px solid #427ad0;outline-offset:3px}
+    @media(max-width:1180px){.pp17-access-card.pp17-contact-card{margin:16px 18px}}
+    @media(max-width:520px){.pp17-access-card{padding:16px;margin:0 0 18px}.pp17-access-card.pp17-contact-card{margin:12px 10px}.pp17-access-card .pp17-actions a{flex:1 1 auto;padding:10px 12px}}
+  `;
+  document.head.appendChild(css);
+  if(config.contact){(anchor.closest('section')||anchor).before(section);}else{anchor.after(section);}
+  function refresh(){
+    const lang=isEnglish()?'en':'id';
+    title.textContent=config.title[lang];copy.textContent=config.copy[lang];
+    for(const {a,def} of links){
+      if(!def.href){const url=new URL(endpoint);url.searchParams.set('mode',def.mode);url.searchParams.set('lang',lang);a.href=url.href;}
+      a.textContent=def[lang];
+    }
+  }
+  refresh();
+  new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
