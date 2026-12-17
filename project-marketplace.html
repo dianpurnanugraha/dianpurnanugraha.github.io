@@ -87,7 +87,30 @@
 </script>
 
 <style>
-.mp-showcase{padding-top:12px}.mp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}.mp-card{border:1px solid #e1e7ef;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 8px 24px #0f2a4d0c}.mp-head{display:flex;align-items:center;gap:12px;padding:22px;color:#fff;background:var(--mp-accent)}.mp-head i{font-size:25px}.mp-head h3{margin:0;color:#fff;font-size:19px}.mp-body{padding:12px;display:grid;gap:9px}.mp-store{display:flex;align-items:center;gap:10px;padding:13px 10px;border:1px solid #e6ebf1;border-radius:10px;color:#0f2a4d;text-decoration:none;transition:background .2s,border-color .2s}.mp-store:hover,.mp-store:focus-visible{border-color:var(--mp-accent);background:#f8fafc}.mp-store>i:first-child{color:var(--mp-accent);font-size:18px}.mp-store>i:last-child{font-size:12px;color:#64748b;margin-left:auto}.mp-copy{min-width:0;display:grid;gap:4px}.mp-copy strong{font-size:13px;overflow-wrap:anywhere}.mp-copy small{font-size:11px;color:#64748b}.mp-cta{margin-top:28px;padding:26px 30px;background:#0f2a4d;border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;color:white}.mp-cta small{font-size:10px;letter-spacing:1.5px;color:#a9c8ef}.mp-cta h3{color:white;margin:5px 0;font-size:22px}.mp-cta p{color:#dbe7f6;margin:0;font-size:13px}.mp-actions{display:flex;gap:10px;flex-wrap:wrap}.mp-button{display:inline-flex;align-items:center;justify-content:center;padding:11px 16px;border:1px solid #8ca5c4;border-radius:8px;color:white;font-size:12px;font-weight:600;text-decoration:none}.mp-button:first-child{background:white;color:#0f2a4d;border-color:white}.mp-button:hover{opacity:.85}@media(max-width:800px){.mp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){.mp-grid{grid-template-columns:1fr}.mp-cta{padding:22px}.mp-actions{width:100%}.mp-button{flex:1}}
+/* Marketplace directory: same visual tokens as the other project details. */
+#marketplace-network-rc3 .mp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+#marketplace-network-rc3 .mp-card{min-width:0;background:#fff;border:1px solid var(--line);border-top:4px solid var(--mp-accent);border-radius:14px;box-shadow:var(--card-shadow);overflow:hidden;display:flex;flex-direction:column}
+#marketplace-network-rc3 .mp-head{display:flex;align-items:center;gap:14px;padding:20px;border-bottom:1px solid var(--line)}
+#marketplace-network-rc3 .mp-platform-logo{width:50px;height:50px;flex-shrink:0;object-fit:contain;border-radius:10px}
+#marketplace-network-rc3 .mp-head h3{font-size:18px;line-height:1.3;color:var(--navy);margin:0 0 4px}
+#marketplace-network-rc3 .mp-count{display:block;font-size:12px;color:var(--muted);font-weight:500}
+#marketplace-network-rc3 .mp-body{display:grid;align-content:start;gap:10px;padding:16px;flex:1}
+#marketplace-network-rc3 .mp-store{display:flex;align-items:center;min-height:64px;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fafbfd;color:var(--navy);transition:border-color .2s,background .2s}
+#marketplace-network-rc3 .mp-store:hover,#marketplace-network-rc3 .mp-store:focus-visible{border-color:var(--mp-accent);background:#fff}
+#marketplace-network-rc3 .mp-store:focus-visible,#marketplace-network-rc3 .mp-button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+#marketplace-network-rc3 .mp-store>i:first-child{color:var(--mp-accent);font-size:18px}
+#marketplace-network-rc3 .mp-store>i:last-child{margin-left:auto;font-size:12px;color:var(--muted)}
+#marketplace-network-rc3 .mp-copy{min-width:0;display:grid;gap:4px}
+#marketplace-network-rc3 .mp-copy strong{font-size:13.5px;overflow-wrap:anywhere}
+#marketplace-network-rc3 .mp-copy small{font-size:12px;color:var(--muted)}
+#marketplace-network-rc3 .mp-cta{margin-top:24px;padding:24px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--card-shadow);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+#marketplace-network-rc3 .mp-cta small{font-size:10.5px;font-weight:700;letter-spacing:.5px;color:var(--blue)}
+#marketplace-network-rc3 .mp-cta h3{font-size:20px;color:var(--navy);margin:5px 0}
+#marketplace-network-rc3 .mp-cta p{font-size:13px;color:var(--muted);margin:0;line-height:1.6}
+#marketplace-network-rc3 .mp-actions{display:flex;gap:10px;flex-wrap:wrap}
+#marketplace-network-rc3 .mp-button{justify-content:center;white-space:normal;text-align:center}
+@media(max-width:980px){#marketplace-network-rc3 .mp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){#marketplace-network-rc3 .mp-grid{grid-template-columns:1fr}#marketplace-network-rc3 .mp-cta{padding:20px}#marketplace-network-rc3 .mp-actions{width:100%;display:grid;grid-template-columns:1fr}#marketplace-network-rc3 .mp-button{width:100%}}
 </style>
 </head>
 <body>
@@ -183,10 +206,54 @@
   </div>
 </section>
 
-<section class="section" id="marketplace-network-rc3" data-mode="full"><div class="wrap"><p><a href="https://epicpicksindonesia.my.id/marketplace/">Epicpicks Indonesia — Marketplace Directory</a></p></div></section>
+
+<!-- ===================== META INFO ===================== -->
+<section class="wrap">
+  <div class="detail-meta-grid">
+    <div class="detail-meta-item"><span data-i18n="meta.scope">Lingkup</span><b data-i18n="meta.scopeVal">Operasional E-commerce</b></div>
+    <div class="detail-meta-item"><span data-i18n="meta.role">Peran</span><b data-i18n="meta.roleVal">Pemilik &amp; Pengelola Toko</b></div>
+    <div class="detail-meta-item"><span data-i18n="meta.type">Jenis Proyek</span><b data-i18n="meta.typeVal">Bisnis Mandiri</b></div>
+    <div class="detail-meta-item"><span>Platform</span><b>Shopee, TikTok Shop &amp; Blibli</b></div>
+  </div>
+</section>
+
+<!-- ===================== PROJECT OVERVIEW ===================== -->
+<section class="section" id="toc-marketplace-overview" data-toc="Gambaran Proyek" data-i18n-attr="data-toc:overview.title">
+  <div class="wrap">
+    <div class="detail-block">
+      <h3><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> <span data-i18n="overview.title">Gambaran Proyek</span></h3>
+      <p data-i18n="overview.desc">Marketplace Network menghubungkan toko-toko yang saya kelola pada beberapa platform dengan website Epicpicks Indonesia dalam satu direktori. Setiap tautan mengarahkan pengunjung ke etalase toko yang bersangkutan.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MARKETPLACE DIRECTORY ===================== -->
+<section class="section tools-section" id="marketplace-network-rc3" data-mode="full" data-toc="Jaringan Toko" data-i18n-attr="data-toc:directory.toc">
+  <div class="wrap mp-showcase">
+    <div class="sec-head">
+      <div class="eyebrow-line" data-i18n="directory.eyebrow">TOKO ONLINE SAYA</div>
+      <h2 data-i18n="directory.title">Jelajahi <span>Toko Saya</span></h2>
+      <p data-i18n="directory.desc">Kunjungi langsung toko saya di platform marketplace pilihan Anda.</p>
+    </div>
+    <div class="mp-cta">
+      <div>
+        <small data-i18n="website.label">WEBSITE RESMI</small>
+        <h3>Epicpicks Indonesia</h3>
+        <p data-i18n="website.desc">Jelajahi katalog online dan direktori marketplace kami.</p>
+      </div>
+      <div class="mp-actions">
+        <a href="https://epicpicksindonesia.my.id/" target="_blank" rel="noopener noreferrer" class="btn btn-solid mp-button" data-i18n="website.visit">Kunjungi website</a>
+        <a href="https://epicpicksindonesia.my.id/marketplace/" target="_blank" rel="noopener noreferrer" class="btn btn-outline mp-button" data-i18n="website.directory">Direktori marketplace</a>
+      </div>
+    </div>
+  </div>
+</section>
 <!-- ===================== PREV / NEXT ===================== -->
 <section class="wrap" style="padding-bottom:30px;">
-  <div class="project-nav-row"><a href="project-store-voucher.html" class="project-nav-link"><i class="fa-solid fa-arrow-left"></i> <span data-i18n="nav.prev">Kampanye Voucher Toko Shopee</span></a><a href="project-integrated-management.html#dashboard" class="project-nav-link next"><span data-i18n="nav.next">Dashboard Operasional &amp; Analisis Data Multi-Channel</span> <i class="fa-solid fa-arrow-right"></i></a></div>
+  <div class="project-nav-row">
+    <a href="project-store-voucher.html" class="project-nav-link"><i class="fa-solid fa-arrow-left"></i> <span data-i18n="nav.prev">Kampanye Voucher Toko Shopee</span></a>
+    <a href="project-integrated-management.html" class="project-nav-link next"><span data-i18n="nav.next">Integrated E-Commerce &amp; Financial Management System</span> <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
 </section>
 
 <!-- ===================== READY TO WORK TOGETHER ===================== -->
@@ -291,12 +358,12 @@
 </footer>
 
 <script src="assets/js/i18n-common.js?v=2853"></script>
-<script src="assets/js/i18n-project-marketplace.js"></script>
-<script src="assets/js/i18n.js"></script>
+<script src="assets/js/i18n-project-marketplace.js?v=20261217-4"></script>
+<script src="assets/js/i18n.js?v=20261217-4"></script>
 <script src="assets/js/reading-progress.js"></script>
 <script src="assets/js/nav-toggle.js"></script><script src="assets/js/business-nav.js?v=2853"></script>
 <script src="assets/js/fab-back-to-top-toc.js"></script>
 
-<script defer src="assets/js/marketplace-network-rc3.js?v=20261217-3"></script>
+<script defer src="assets/js/marketplace-network-rc3.js?v=20261217-4"></script>
 </body>
 </html>
