@@ -33,3 +33,6 @@
 .dp-page .dp-cart-dialog #dp-back-cart{background:#fff;color:var(--navy);border-color:var(--line)}
 .dp-page .dp-cart-dialog #dp-copy-summary:not(:disabled){background:var(--navy);color:#fff}
 @media(max-width:480px){.dp-page .dp-cart-dialog .dp-actions :is(#dp-back-cart,#dp-copy-summary){flex:0 0 auto;width:100%}}
+
+/* RC18.5 — Ordering information, styled identically to service guidance. */
+.dp-page .dp-intro{display:flex;gap:12px;align-items:flex-start;background:#f5f8fc;border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--navy);font-size:13px;margin:0 0 16px}.dp-page .dp-intro p{margin:0}.dp-page .dp-intro i{margin-top:4px}
