@@ -1,6 +1,8 @@
 /* ===================== KAMUS HALAMAN: project.html ===================== */
 window.I18N_PAGE = {
   id: {
+    'booth.title': 'Desain Grafis Meja Promosi',
+    'booth.desc': 'Koleksi desain flat meja promosi dan media display.',
     "web.title": "Personal Portfolio &amp; Business Tools",
     "web.desc": "Website bilingual dan enam aplikasi bisnis interaktif berbasis browser.",
     '_title': 'Project — Dian Purna Nugraha, S.Kom.',
@@ -96,6 +98,8 @@ window.I18N_PAGE = {
     'connect.footerNote': 'Hasil Nyata &nbsp;•&nbsp; Detail Terjaga &nbsp;•&nbsp; Tepat Waktu'
   },
   en: {
+    'booth.title': 'Promotional Booth &amp; Display Design',
+    'booth.desc': 'Flat graphic designs for promotional booths and displays.',
     "web.title": "Personal Portfolio &amp; Business Tools",
     "web.desc": "Bilingual website and six interactive browser-based business applications.",
     '_title': 'Project — Dian Purna Nugraha, S.Kom.',
