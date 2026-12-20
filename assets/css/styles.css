@@ -1396,3 +1396,10 @@
 #main-content .project-body h3{font-family:inherit;font-size:15px;color:var(--navy);font-weight:700;margin:1.33em 0 8px;line-height:1.35;}
 #main-content .connect-card h3{font-family:inherit;font-size:14px;font-weight:700;margin:1.33em 0 4px;}
 #main-content .connect-card.cc-green a{background:#087b41;}
+
+/* Project hero contrast: retain original gradient tokens */
+.detail-hero:not([style*="#0f2a4d,#16865c"]):not([style*="#0f2a4d,#2f6fed"]):not([style*="#334155,#64748b"]):not([style*="#9f1239,#e11d48"]) {
+  box-shadow: inset 0 0 0 2000px rgba(0,0,0,.55);
+}
+.detail-hero p { color:#fff; }
+.detail-hero .project-tag { background:#fff; color:var(--navy); }
