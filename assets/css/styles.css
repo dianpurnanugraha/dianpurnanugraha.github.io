@@ -1401,3 +1401,15 @@
 /* Original project gradients: no contrast overlay or text effects. */
 .detail-hero {box-shadow:none;color:#fff;}
 .detail-hero h1,.detail-hero p {color:#fff;text-shadow:none;-webkit-text-stroke:0;}
+
+/* Refine subtle gradients only; shared by cards and detail heroes. */
+:is(.project-thumb,.detail-hero)[style*="#2f6fed,#5a9cff" i]{background:linear-gradient(135deg,#2563eb,#38bdf8) !important;}
+:is(.project-thumb,.detail-hero)[style*="#0f9d58,#22c55e" i]{background:linear-gradient(135deg,#0d9488,#4ade80) !important;}
+:is(.project-thumb,.detail-hero)[style*="#0d9488,#2dd4bf" i]{background:linear-gradient(135deg,#0891b2,#2dd4bf) !important;}
+:is(.project-thumb,.detail-hero)[style*="#9f1239,#e11d48" i]{background:linear-gradient(135deg,#be185d,#fb7185) !important;}
+:is(.project-thumb,.detail-hero)[style*="#059669,#10b981" i]{background:linear-gradient(135deg,#059669,#2dd4bf) !important;}
+:is(.project-thumb,.detail-hero)[style*="#4d7c0f,#84cc16" i]{background:linear-gradient(135deg,#4d7c0f,#a3e635) !important;}
+:is(.project-thumb,.detail-hero)[style*="#d97706,#f59e0b" i]{background:linear-gradient(135deg,#ea580c,#facc15) !important;}
+:is(.project-thumb,.detail-hero)[style*="#0a66c2,#5a9cff" i]{background:linear-gradient(135deg,#0369a1,#60a5fa) !important;}
+:is(.project-thumb,.detail-hero)[style*="#4f46e5,#6366f1" i]{background:linear-gradient(135deg,#4f46e5,#a78bfa) !important;}
+:is(.project-thumb,.detail-hero)[style*="#334155,#64748b" i]{background:linear-gradient(135deg,#334155,#94a3b8) !important;}
