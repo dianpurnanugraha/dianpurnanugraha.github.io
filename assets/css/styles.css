@@ -1400,7 +1400,7 @@
 
 /* Shared project palettes: identical diagonal gradients for cards and detail heroes. */
 .detail-hero {box-shadow:none;color:#fff;}
-.detail-hero h1,.detail-hero p {color:#fff;text-shadow:0 1px 3px #000b,0 0 5px #0007;}
+.detail-hero h1,.detail-hero p {color:#fff;text-shadow:none;}
 .detail-hero .project-tag {background:#fff;color:var(--navy);}
 :is(.project-thumb,.detail-hero)[style*="#f97316,#fbbf24" i]{background:linear-gradient(135deg,#9a3412 0%,#9a3412 30%,#fbbf24 100%) !important;}
 :is(.project-thumb,.detail-hero)[style*="#0f2a4d,#16865c" i]{background:linear-gradient(135deg,#0f2a4d 0%,#0f2a4d 30%,#16865c 100%) !important;}
