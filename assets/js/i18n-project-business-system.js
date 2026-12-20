@@ -52,8 +52,8 @@ window.I18N_PAGE = {
     "connect.hireLink": "Rekrut Saya Sekarang",
     "connect.downloadCv": "Unduh CV",
     "result.promise": "<i class=\"fa-solid fa-circle-check\"></i> Hasil Nyata &nbsp;•&nbsp; Detail Terjaga &nbsp;•&nbsp; Tepat Waktu",
-    "nav.prev": "Invoice &amp; Surat Jalan Otomatis",
-    "nav.next": "Optimasi Toko Shopee &amp; TikTok Shop"
+    "nav.prev": "Penyusunan SOP &amp; Workflow Gudang",
+    "nav.next": "Crop to Crown: Rise to Riches"
   },
   "en": {
     "_title": "HCI Partner Business System &amp; Membership Documentation — Dian Purna Nugraha, S.Kom.",
@@ -107,7 +107,7 @@ window.I18N_PAGE = {
     "connect.hireLink": "Hire Me Now",
     "connect.downloadCv": "Download CV",
     "result.promise": "<i class=\"fa-solid fa-circle-check\"></i> Real Results &nbsp;•&nbsp; Attention to Detail &nbsp;•&nbsp; On Time",
-    "nav.prev": "Automated Invoices &amp; Delivery Notes",
-    "nav.next": "Shopee &amp; TikTok Shop Store Optimization"
+    "nav.prev": "Warehouse SOP &amp; Workflow Development",
+    "nav.next": "Crop to Crown: Rise to Riches"
   }
 };
