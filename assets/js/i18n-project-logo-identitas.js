@@ -42,7 +42,7 @@ window.I18N_PAGE = {
     'gallery.title': 'Galeri <span>Logo &amp; Identitas</span>',
     'gallery.pageInfo': 'Halaman {page} dari {total} — {count} logo total',
 
-    'nav.prev': 'Performa Program Pengiriman Kilat Shopee',
+    'nav.prev': 'Marketplace Network',
     'nav.next': 'Desain Artwork Kaos &amp; Mockup DTG',
 
     'connect.badge': 'Lihat Hasil Kerja Saya',
@@ -98,7 +98,7 @@ window.I18N_PAGE = {
     'gallery.title': 'Logo &amp; Identity <span>Gallery</span>',
     'gallery.pageInfo': 'Page {page} of {total} — {count} logos total',
 
-    'nav.prev': 'Shopee Express Shipping Program Performance',
+    'nav.prev': 'Marketplace Network',
     'nav.next': 'T-Shirt Artwork &amp; DTG Mockup Design',
 
     'connect.badge': 'See My Work',
