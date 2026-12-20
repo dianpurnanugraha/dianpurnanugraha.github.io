@@ -737,9 +737,8 @@
     galleryState = 'ready';
     PRODUCTS=rows.map(function(p){
       var url=EPICPICKS+'/produk/'+p.slug+'/';
-      var anchor=typeof p.landingAnchor==='string' && /^copy-[a-z]+$/.test(p.landingAnchor)?'#'+p.landingAnchor:'#product-information';
       return {brand:p.category,category:p.category,name:p.name,nameEn:p.name,
-        marketplaceUrl:url,landingPageUrl:url+anchor,
+        marketplaceUrl:url,landingPageUrl:EPICPICKS+'/lp/'+p.slug+'/',
         images:p.photos.map(function(path,i){return {src:EPICPICKS+'/assets/'+path,label:'Photo '+(i+1)};})};
     });
     if(!CATEGORIES.includes(currentCategory))currentCategory='all';
