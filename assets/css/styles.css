@@ -1397,9 +1397,39 @@
 #main-content .connect-card h3{font-family:inherit;font-size:14px;font-weight:700;margin:1.33em 0 4px;}
 #main-content .connect-card.cc-green a{background:#087b41;}
 
-/* Project hero contrast: retain original gradient tokens */
-.detail-hero:not([style*="#0f2a4d,#16865c"]):not([style*="#0f2a4d,#2f6fed"]):not([style*="#334155,#64748b"]):not([style*="#9f1239,#e11d48"]) {
-  box-shadow: inset 0 0 0 2000px rgba(0,0,0,.55);
-}
-.detail-hero p { color:#fff; }
+/* Project hero: preserve the exact card gradient, without a dark overlay. */
+.detail-hero { box-shadow:none; color:#fff; }
+.detail-hero h1,.detail-hero p { color:inherit; text-shadow:0 1px 3px rgba(0,0,0,.65); }
 .detail-hero .project-tag { background:#fff; color:var(--navy); }
+.detail-hero[style*="#f97316,#fbbf24" i],
+.detail-hero[style*="#0f9d58,#22c55e" i],
+.detail-hero[style*="#ea580c,#fb923c" i],
+.detail-hero[style*="#0891b2,#22d3ee" i],
+.detail-hero[style*="#0d9488,#2dd4bf" i],
+.detail-hero[style*="#059669,#10b981" i],
+.detail-hero[style*="#d97706,#f59e0b" i],
+.detail-hero[style*="#2F6FED,#5A9CFF" i],
+.detail-hero[style*="#dc2626,#f97316" i],
+.detail-hero[style*="#0A66C2,#5A9CFF" i],
+.detail-hero[style*="#0f766e,#2dd4bf" i],
+.detail-hero[style*="#4d7c0f,#84cc16" i],
+.detail-hero[style*="#db2777,#f43f5e" i],
+.detail-hero[style*="#0ea5e9,#2563eb" i] {
+  color:#0f172a;
+}
+.detail-hero[style*="#f97316,#fbbf24" i] :is(h1,p),
+.detail-hero[style*="#0f9d58,#22c55e" i] :is(h1,p),
+.detail-hero[style*="#ea580c,#fb923c" i] :is(h1,p),
+.detail-hero[style*="#0891b2,#22d3ee" i] :is(h1,p),
+.detail-hero[style*="#0d9488,#2dd4bf" i] :is(h1,p),
+.detail-hero[style*="#059669,#10b981" i] :is(h1,p),
+.detail-hero[style*="#d97706,#f59e0b" i] :is(h1,p),
+.detail-hero[style*="#2F6FED,#5A9CFF" i] :is(h1,p),
+.detail-hero[style*="#dc2626,#f97316" i] :is(h1,p),
+.detail-hero[style*="#0A66C2,#5A9CFF" i] :is(h1,p),
+.detail-hero[style*="#0f766e,#2dd4bf" i] :is(h1,p),
+.detail-hero[style*="#4d7c0f,#84cc16" i] :is(h1,p),
+.detail-hero[style*="#db2777,#f43f5e" i] :is(h1,p),
+.detail-hero[style*="#0ea5e9,#2563eb" i] :is(h1,p) {
+  text-shadow:0 1px 2px rgba(255,255,255,.5);
+}
