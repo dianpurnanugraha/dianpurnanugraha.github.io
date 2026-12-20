@@ -3,6 +3,17 @@
   'use strict';
   const id = 'G-6PWSXNL59S', key = 'portfolio-analytics-consent-v1';
   const path = location.pathname, page = path.split('/').pop() || 'index.html';
+  // GTM public portfolio only; never load on token-bearing or private routes.
+  const publicRoute = /^\/(?:index\.html|about\.html|contact\.html|digital-products\.html|experience\.html|insight(?:-[a-z0-9-]+)?\.html|project(?:-[a-z0-9-]+)?\.html|services\.html|skill\.html|tools\.html)?$/.test(path);
+  if(publicRoute && !location.search && !location.hash){
+    window.dataLayer=window.dataLayer||[];
+    window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};
+    window.gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+    const gtm=document.createElement('script');
+    gtm.async=true;gtm.src='https://www.googletagmanager.com/gtm.js?id=GTM-PHB92PMN';
+    document.head.append(gtm);
+  }
   const locationSafe = location.origin + path;
   let referrerSafe = '';
   try { if (document.referrer) referrerSafe = new URL(document.referrer).origin; } catch {}
@@ -27,7 +38,7 @@
       loaded = true;
       window.dataLayer = window.dataLayer || [];
       window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
-      window.gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+      window.gtag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
       window.gtag('js',new Date());
       window.gtag('config',id,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:locationSafe,page_referrer:referrerSafe});
       const tag = document.createElement('script');
@@ -80,7 +91,7 @@
       choice=v; try{localStorage.setItem(key,v);}catch{}
       panel.hidden=true;settings.setAttribute('aria-expanded','false');
       if(v==='yes')activate();
-      else {enabled=false;window['ga-disable-'+id]=true;if(loaded)window.gtag('consent','update',{analytics_storage:'denied'});}
+      else {enabled=false;window['ga-disable-'+id]=true;if(typeof window.gtag==='function')window.gtag('consent','update',{analytics_storage:'denied'});}
     }
     yes.onclick=()=>select('yes');no.onclick=()=>select('no');
     if(choice==='yes')activate();
