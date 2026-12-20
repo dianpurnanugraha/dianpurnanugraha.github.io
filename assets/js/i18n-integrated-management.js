@@ -65,8 +65,8 @@ window.I18N_PAGE = {
     "pcta.cvDesc": "Unduh CV saya untuk informasi lebih lengkap tentang pengalaman dan keterampilan saya.",
     "pcta.cvLink": "Unduh CV",
     "pcta.footer": "Hasil Nyata &nbsp;•&nbsp; Detail Terjaga &nbsp;•&nbsp; Tepat Waktu",
-    "nav.prev": "Marketplace Network",
-    "nav.next": "Crop to Crown: Rise to Riches"
+    "nav.prev": "Kampanye Voucher Toko Shopee",
+    "nav.next": "Analisis Performa Penjualan Shopee"
   },
   "en": {
     "sys.intro": "One system for cross-marketplace sales, finance, inventory, advertising analytics, reconciliation and monthly close.",
@@ -134,7 +134,7 @@ window.I18N_PAGE = {
     "pcta.cvDesc": "Download my CV for more details on my experience and skills.",
     "pcta.cvLink": "Download CV",
     "pcta.footer": "Real Results &nbsp;•&nbsp; Attention to Detail &nbsp;•&nbsp; On Time",
-    "nav.prev": "Marketplace Network",
-    "nav.next": "Crop to Crown: Rise to Riches"
+    "nav.prev": "Shopee Store Voucher Campaign",
+    "nav.next": "Shopee Sales Performance Analysis"
   }
 };
