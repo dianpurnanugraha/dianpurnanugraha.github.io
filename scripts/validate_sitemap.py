@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 import re
+from html.parser import HTMLParser
 import sys
 import xml.etree.ElementTree as ET
 
@@ -18,23 +19,31 @@ NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 ET.register_namespace("", NS)
 
 
+class PageMetadata(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.canonicals = []
+        self.noindex = False
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "link" and "canonical" in (attrs.get("rel") or "").lower().split():
+            self.canonicals.append(attrs.get("href"))
+        if tag == "meta" and (attrs.get("name") or "").lower() in {"robots", "googlebot"}:
+            directives = re.split(r"[,\s]+", (attrs.get("content") or "").lower())
+            self.noindex |= any(x in directives for x in ("noindex", "none"))
+
+
 def eligible_pages(root: Path) -> list[tuple[str, Path]]:
     result = []
     for page in sorted(root.glob("*.html")):
-        html = page.read_text(encoding="utf-8")
-        if re.search(r'<meta[^>]+name="robots"[^>]+content="[^"]*noindex', html, re.I):
+        if page.is_symlink() or not re.fullmatch(r"(?:index|about|contact|digital-products|experience|services|skill|tools|project(?:-[a-z0-9-]+)?|insight(?:-[a-z0-9-]+)?)\.html", page.name):
             continue
+        metadata = PageMetadata()
+        metadata.feed(page.read_text(encoding="utf-8"))
         expected = BASE if page.name == "index.html" else BASE + page.name
-        tags = re.findall(r"<link\b[^>]*>", html, re.I)
-        canonical = None
-        for tag in tags:
-            rel = re.search(r'rel="([^"]+)"', tag, re.I)
-            href = re.search(r'href="([^"]+)"', tag, re.I)
-            if rel and href and "canonical" in rel.group(1).lower().split():
-                canonical = href.group(1)
-                break
-        if canonical != expected:
-            print(f"SKIP {page.name}: canonical {canonical!r} != {expected!r}", file=sys.stderr)
+        if metadata.noindex or metadata.canonicals != [expected]:
+            print(f"SKIP {page.name}: noindex or canonical mismatch", file=sys.stderr)
             continue
         result.append((expected, page))
     return result
@@ -72,7 +81,13 @@ def main() -> int:
     existing = (root / "sitemap.xml").read_text(encoding="utf-8")
     def urls(xml: str) -> set[str]:
         tree = ET.fromstring(xml)
-        return {el.text for el in tree.findall(f"{{{NS}}}url/{{{NS}}}loc") if el.text}
+        if tree.tag != f"{{{NS}}}urlset":
+            raise ValueError("Invalid sitemap root")
+        entries = tree.findall(f"{{{NS}}}url")
+        values = [el.findtext(f"{{{NS}}}loc") for el in entries]
+        if any(not v for v in values) or len(values) != len(set(values)):
+            raise ValueError("Missing or duplicate sitemap URL")
+        return set(values)
     found, expected = urls(existing), urls(generated)
     if args.check:
         if found != expected:
