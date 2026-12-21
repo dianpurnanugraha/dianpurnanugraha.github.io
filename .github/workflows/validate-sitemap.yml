@@ -1,0 +1,51 @@
+name: Validate public sitemap
+
+on:
+  pull_request:
+    paths:
+      - "sitemap.xml"
+      - "*.html"
+      - "scripts/validate_sitemap.py"
+      - ".github/workflows/validate-sitemap.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sitemap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate canonical public pages in sitemap
+        run: python scripts/validate_sitemap.py --check
+
+      - name: Simulate sitemap additions, removals and exclusions
+        run: |
+          python - <<'PY'
+          import sys
+          from pathlib import Path
+          from tempfile import TemporaryDirectory
+          import xml.etree.ElementTree as ET
+          sys.path.insert(0, "scripts")
+          from validate_sitemap import BASE, NS, render
+          with TemporaryDirectory() as directory:
+              root = Path(directory)
+              (root / "sitemap.xml").write_text(f'<urlset xmlns="{NS}"/>')
+              def page(name, extra=""):
+                  (root / name).write_text(f"<link href='{BASE}{name}' rel='canonical'>" + extra)
+              def urls():
+                  return [x.text for x in ET.fromstring(render(root)).findall(f"{{{NS}}}url/{{{NS}}}loc")]
+              page("project-test.html")
+              assert urls() == [BASE + "project-test.html"]
+              page("insight-test.html")
+              page("admin.html")
+              page("project-private.html", "<meta content='NOINDEX, follow' name='Googlebot'>")
+              assert set(urls()) == {BASE + "project-test.html", BASE + "insight-test.html"}
+              (root / "project-test.html").unlink()
+              assert urls() == [BASE + "insight-test.html"]
+              print("PASS: additions, removals, private path and noindex exclusions")
+          PY
