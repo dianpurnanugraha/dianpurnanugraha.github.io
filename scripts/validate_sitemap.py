@@ -12,7 +12,6 @@ from pathlib import Path
 import re
 import sys
 import xml.etree.ElementTree as ET
-from urllib.parse import urlparse
 
 BASE = "https://dianpurnanugraha.my.id/"
 NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -23,14 +22,14 @@ def eligible_pages(root: Path) -> list[tuple[str, Path]]:
     result = []
     for page in sorted(root.glob("*.html")):
         html = page.read_text(encoding="utf-8")
-        if re.search(r'<meta\\s+[^>]*name=["\\\']robots["\\\'][^>]*content=["\\\'][^"\\\']*noindex', html, re.I):
+        if re.search(r'<meta\s+[^>]*name=["\\']robots["\\'][^>]*content=["\\'][^"\\']*noindex', html, re.I):
             continue
         expected = BASE if page.name == "index.html" else BASE + page.name
-        tags = re.findall(r"<link\\b[^>]*>", html, re.I)
+        tags = re.findall(r"<link\b[^>]*>", html, re.I)
         canonical = None
         for tag in tags:
-            rel = re.search(r'\\brel\\s*=\\s*["\\\']([^"\\\']+)["\\\']', tag, re.I)
-            href = re.search(r'\\bhref\\s*=\\s*["\\\']([^"\\\']+)["\\\']', tag, re.I)
+            rel = re.search(r'\brel\s*=\s*["\\']([^"\\']+)["\\']', tag, re.I)
+            href = re.search(r'\bhref\s*=\s*["\\']([^"\\']+)["\\']', tag, re.I)
             if rel and href and "canonical" in rel.group(1).lower().split():
                 canonical = href.group(1)
                 break
