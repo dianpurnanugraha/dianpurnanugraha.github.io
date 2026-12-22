@@ -30,6 +30,8 @@ for src in sorted(SOURCE.glob("*.webp")):
 html = HTML.read_text(encoding="utf-8")
 pattern = re.compile(r'(<img\s+class="tool-ico-img"\s+src=")assets/icon/([^"]+\.webp)(")')
 html, count = pattern.subn(r'\1assets/icon/optimized/\2\3', html)
+if count == 0:
+    count = len(re.findall(r'src="assets/icon/optimized/[^"]+\.webp"', html))
 if count != len(converted):
     raise SystemExit(f"Safety check failed: optimized {len(converted)} files but matched {count} HTML references.")
 HTML.write_text(html, encoding="utf-8")
