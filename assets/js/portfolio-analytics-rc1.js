@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const id = 'G-6PWSXNL59S', key = 'portfolio-analytics-consent-v1';
-  const path = location.pathname, page = path.split('/').pop() || 'index.html';
+  const path = location.pathname, page = path.replace(/\/$/,'').split('/').pop().replace(/\.html$/,'') || 'index';
   const locationSafe = location.origin + path;
   let referrerSafe = '';
   try { if (document.referrer) referrerSafe = new URL(document.referrer).origin; } catch {}
@@ -38,8 +38,8 @@
     }
     track('page_view');
     if (page.startsWith('project-')) track('project_view',{project_id:page.slice(8,-5)});
-    if (page === 'services.html') track('service_view');
-    if (page === 'digital-products.html') track('digital_product_view');
+    if (page === 'services') track('service_view');
+    if (page === 'digital-products') track('digital_product_view');
   }
   const source = page.replace(/\.html$/,'');
   document.addEventListener('click', e => {

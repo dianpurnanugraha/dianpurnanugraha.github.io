@@ -9,7 +9,7 @@
   const r=await fetch('/ai-discovery.json',{credentials:'omit',cache:'no-cache',signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error('Public index unavailable');
   const d=await r.json();if(d.version!==1||!Array.isArray(d.pages))throw Error('Invalid public index');
   const q=typeof input?.query==='string'?input.query.trim().slice(0,120).toLowerCase():'';
-  const rows=d.pages.filter(x=>x&&typeof x.title==='string'&&typeof x.category==='string'&&typeof x.url==='string'&&x.url.startsWith(base+'/')&&/^\/(?:[a-z0-9-]+\.html)?$/.test(new URL(x.url).pathname)&&!/[?#]/.test(x.url)).filter(x=>q.split(/\s+/).filter(Boolean).every(t=>(x.title+' '+x.category).toLowerCase().includes(t)));
+  const rows=d.pages.filter(x=>x&&typeof x.title==='string'&&typeof x.category==='string'&&typeof x.url==='string'&&x.url.startsWith(base+'/')&&/^\/(?:[a-z0-9-]+(?:\.html)?)?$/.test(new URL(x.url).pathname)&&!/[?#]/.test(x.url)).filter(x=>q.split(/\s+/).filter(Boolean).every(t=>(x.title+' '+x.category).toLowerCase().includes(t)));
   return {content:[{type:'text',text:JSON.stringify({matches:rows.slice(0,20),total:rows.length})}]};
  },annotations:{readOnlyHint:true}};
  try{Promise.resolve(ctx.registerTool(tool)).catch(()=>{});}catch{}
