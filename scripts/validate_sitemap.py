@@ -41,7 +41,7 @@ def eligible_pages(root: Path) -> list[tuple[str, Path]]:
             continue
         metadata = PageMetadata()
         metadata.feed(page.read_text(encoding="utf-8"))
-        expected = BASE if page.name == "index.html" else BASE + page.name
+        expected = BASE if page.name == "index.html" else BASE + page.stem
         if metadata.noindex or metadata.canonicals != [expected]:
             print(f"SKIP {page.name}: noindex or canonical mismatch", file=sys.stderr)
             continue

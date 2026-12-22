@@ -48,7 +48,7 @@ window.I18N_PAGE = {
     'tk2': 'Jadikan proses pesanan sebagai checkpoint: proses, pickup, cetak label, konfirmasi, dan kirim.',
     'tk3': 'Baca iklan, promo, komisi, COGS, dan margin dalam satu rangkaian, bukan dari satu metrik.',
     'tk4': 'Gunakan tool omnichannel untuk mempercepat data yang sudah konsisten, bukan untuk menutupi sumber data yang keliru.',
-    'closing': 'Kelima pelajaran ini berasal dari trial and error langsung di dashboard Shopee Seller Center, TikTok Shop Seller Center, dan workflow operasional harian. Kalau kamu ingin melihat contoh praktiknya, lihat halaman <a href="project-shopee-tiktok.html">Optimasi Toko Shopee &amp; TikTok Shop</a>, <a href="project-sop-workflow.html">SOP &amp; Workflow Gudang</a>, <a href="project-ads-campaign.html">Kampanye Iklan Shopee Ads</a>, <a href="project-flashsale.html">Manajemen Flash Sale Shopee</a>, atau <a href="project-sales-dashboard.html">Dashboard Penjualan Multi-Channel</a>.',
+    'closing': 'Kelima pelajaran ini berasal dari trial and error langsung di dashboard Shopee Seller Center, TikTok Shop Seller Center, dan workflow operasional harian. Kalau kamu ingin melihat contoh praktiknya, lihat halaman <a href="/project-shopee-tiktok">Optimasi Toko Shopee &amp; TikTok Shop</a>, <a href="/project-sop-workflow">SOP &amp; Workflow Gudang</a>, <a href="/project-ads-campaign">Kampanye Iklan Shopee Ads</a>, <a href="/project-flashsale">Manajemen Flash Sale Shopee</a>, atau <a href="/project-integrated-management">Dashboard Penjualan Multi-Channel</a>.',
   },
   en: {
     '_title': '5 Lessons from Managing a Shopee & TikTok Shop Store Across Marketplaces — Dian Purna Nugraha, S.Kom.',
@@ -98,6 +98,6 @@ window.I18N_PAGE = {
     'tk2': 'Treat order processing as checkpoints: process, pickup, print labels, confirm, and ship.',
     'tk3': 'Read ads, promotions, commissions, COGS, and margin as one chain rather than isolated metrics.',
     'tk4': 'Use an omnichannel tool to accelerate consistent data, not to hide an incorrect source.',
-    'closing': 'These five lessons come from direct trial and error inside the Shopee Seller Center, TikTok Shop Seller Center, and daily operational workflows. To see the practical examples, visit <a href="project-shopee-tiktok.html">Shopee &amp; TikTok Shop Store Optimization</a>, <a href="project-sop-workflow.html">Warehouse SOP &amp; Workflow</a>, <a href="project-ads-campaign.html">Shopee Ads Campaign</a>, <a href="project-flashsale.html">Shopee Flash Sale Management</a>, or <a href="project-sales-dashboard.html">Multi-Channel Sales Dashboard</a>.',
+    'closing': 'These five lessons come from direct trial and error inside the Shopee Seller Center, TikTok Shop Seller Center, and daily operational workflows. To see the practical examples, visit <a href="/project-shopee-tiktok">Shopee &amp; TikTok Shop Store Optimization</a>, <a href="/project-sop-workflow">Warehouse SOP &amp; Workflow</a>, <a href="/project-ads-campaign">Shopee Ads Campaign</a>, <a href="/project-flashsale">Shopee Flash Sale Management</a>, or <a href="/project-integrated-management">Multi-Channel Sales Dashboard</a>.',
   }
 };

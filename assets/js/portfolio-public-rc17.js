@@ -11,8 +11,8 @@ const PORTFOLIO_PUBLIC_GATEWAY_RC17 = "https://script.google.com/macros/s/AKfycb
   const customService={mode:'service',id:'Ajukan Jasa Custom',en:'Request Custom Service'};
   const booking={mode:'booking',id:'Booking Konsultasi',en:'Book a Consultation'};
   const portal={mode:'portal',id:'Client Portal',en:'Client Portal'};
-  const digital={href:'digital-products.html#toc-grid-section',id:'Pesan Produk Digital',en:'Order Digital Products'};
-  const services={href:'services.html#toc-layanan',id:'Pesan Jasa',en:'Request a Service'};
+  const digital={href:'/digital-products#toc-grid-section',id:'Pesan Produk Digital',en:'Order Digital Products'};
+  const services={href:'/services#toc-layanan',id:'Pesan Jasa',en:'Request a Service'};
   const pages={
     'digital-products.html':{
       anchor:'#toc-grid-section .filter-group',id:'portfolio-quick-actions-rc181',

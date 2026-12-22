@@ -44,7 +44,7 @@ window.I18N_PAGE = {
     'tk2': 'Pisahkan informasi produk yang harus konsisten dari elemen visual yang boleh beradaptasi.',
     'tk3': 'Samakan nama, varian, warna, dan informasi utama di kemasan, materi cetak/display, katalog, dan foto produk.',
     'tk4': 'Simpan panduan warna, tipografi, logo, dan layout agar aset berikutnya tetap satu sistem.',
-    'closing': 'Contoh penerapannya dapat dilihat pada <a href="project-logo-identitas.html">Desain Logo &amp; Identitas Visual</a>, <a href="project-packaging.html">Desain Kemasan &amp; Branding Multi-Brand</a>, <a href="project-brosur.html">Desain Materi Promosi Cetak &amp; Display</a>, <a href="project-katalog.html">Desain Katalog Produk Multi-Brand</a>, dan <a href="project-fotografi-produk.html">Fotografi &amp; Editing Produk</a>.',
+    'closing': 'Contoh penerapannya dapat dilihat pada <a href="/project-logo-identitas">Desain Logo &amp; Identitas Visual</a>, <a href="/project-packaging">Desain Kemasan &amp; Branding Multi-Brand</a>, <a href="/project-brosur">Desain Materi Promosi Cetak &amp; Display</a>, <a href="/project-katalog">Desain Katalog Produk Multi-Brand</a>, dan <a href="/project-fotografi-produk">Fotografi &amp; Editing Produk</a>.',
   },
   en: {
     '_title': 'Building a Consistent Visual Identity Across Multiple Brands — Dian Purna Nugraha, S.Kom.',
@@ -90,6 +90,6 @@ window.I18N_PAGE = {
     'tk2': 'Separate product information that must stay consistent from visual elements that can adapt.',
     'tk3': 'Keep names, variants, colors, and key information aligned across packaging, print/display materials, catalogs, and product photos.',
     'tk4': 'Save color, typography, logo, and layout guidance so future assets stay within one system.',
-    'closing': 'Examples can be seen in the <a href="project-logo-identitas.html">Logo &amp; Visual Identity Design</a>, <a href="project-packaging.html">Multi-Brand Packaging &amp; Branding Design</a>, <a href="project-brosur.html">Print Promotional &amp; Display Material Design</a>, <a href="project-katalog.html">Multi-Brand Product Catalog Design</a>, and <a href="project-fotografi-produk.html">Product Photography &amp; Editing</a> case studies.',
+    'closing': 'Examples can be seen in the <a href="/project-logo-identitas">Logo &amp; Visual Identity Design</a>, <a href="/project-packaging">Multi-Brand Packaging &amp; Branding Design</a>, <a href="/project-brosur">Print Promotional &amp; Display Material Design</a>, <a href="/project-katalog">Multi-Brand Product Catalog Design</a>, and <a href="/project-fotografi-produk">Product Photography &amp; Editing</a> case studies.',
   }
 };

@@ -16,7 +16,7 @@
  function element(tag,txt,cls){const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e}
  function render(stores){
   const en=document.documentElement.lang.startsWith('en');
-  if(location.pathname.endsWith('/project-marketplace.html')){
+  if(/\/project-marketplace(?:\.html)?\/?$/.test(location.pathname)){
    const wrap=element('div',null,'wrap mp-showcase');
    const heading=element('div',null,'sec-head');
    const title=element('h2',en?'Explore ':'Jelajahi ');
@@ -56,7 +56,7 @@
     links.append(section);
    }
   }else{
-   const a=element('a',en?'Explore Marketplace Network':'Jelajahi jaringan marketplace','btn btn-outline');a.href='project-marketplace.html';links.append(a);
+   const a=element('a',en?'Explore Marketplace Network':'Jelajahi jaringan marketplace','btn btn-outline');a.href='/project-marketplace';links.append(a);
   }
   const main=element('a',en?'Visit Epicpicks Indonesia':'Kunjungi Epicpicks Indonesia','btn btn-outline');main.href='https://epicpicksindonesia.my.id/marketplace/';main.target='_blank';main.rel='noopener noreferrer';links.append(main);
   wrap.append(links);slot.replaceChildren(wrap);slot.hidden=false;

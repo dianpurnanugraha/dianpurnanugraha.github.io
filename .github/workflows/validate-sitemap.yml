@@ -36,16 +36,16 @@ jobs:
               root = Path(directory)
               (root / "sitemap.xml").write_text(f'<urlset xmlns="{NS}"/>')
               def page(name, extra=""):
-                  (root / name).write_text(f"<link href='{BASE}{name}' rel='canonical'>" + extra)
+                  (root / name).write_text(f"<link href='{BASE}{name[:-5]}' rel='canonical'>" + extra)
               def urls():
                   return [x.text for x in ET.fromstring(render(root)).findall(f"{{{NS}}}url/{{{NS}}}loc")]
               page("project-test.html")
-              assert urls() == [BASE + "project-test.html"]
+              assert urls() == [BASE + "project-test"]
               page("insight-test.html")
               page("admin.html")
               page("project-private.html", "<meta content='NOINDEX, follow' name='Googlebot'>")
-              assert set(urls()) == {BASE + "project-test.html", BASE + "insight-test.html"}
+              assert set(urls()) == {BASE + "project-test", BASE + "insight-test"}
               (root / "project-test.html").unlink()
-              assert urls() == [BASE + "insight-test.html"]
+              assert urls() == [BASE + "insight-test"]
               print("PASS: additions, removals, private path and noindex exclusions")
           PY

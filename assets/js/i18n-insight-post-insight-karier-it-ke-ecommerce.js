@@ -46,7 +46,7 @@ window.I18N_PAGE = {
     'tk2': 'Pengalaman menjalankan bisnis sendiri membantu membaca dampak keputusan terhadap stok, biaya, pelanggan, dan cashflow.',
     'tk3': 'Kemampuan teknis, visual, dan bisnis membuat saya dapat melihat masalah dari sisi sistem sekaligus eksekusi.',
     'tk4': 'Peran yang terus berkembang tetap membutuhkan fondasi yang sama: belajar, mendokumentasikan, dan memperbaiki proses.',
-    'closing': 'Linimasa lengkap pengalaman dan tanggung jawabnya tersedia di halaman <a href="experience.html">Experience</a>. Ringkasan kompetensi dan cara kerja saya dapat dilihat di halaman <a href="about.html">About</a>, sementara penerapannya terlihat pada project e-commerce, reporting, desain, dan workflow di halaman <a href="project.html">Project</a>.',
+    'closing': 'Linimasa lengkap pengalaman dan tanggung jawabnya tersedia di halaman <a href="/experience">Experience</a>. Ringkasan kompetensi dan cara kerja saya dapat dilihat di halaman <a href="/about">About</a>, sementara penerapannya terlihat pada project e-commerce, reporting, desain, dan workflow di halaman <a href="/project">Project</a>.',
   },
   en: {
     '_title': 'From IT Support to E-commerce Operations: A 10+ Year Career Journey — Dian Purna Nugraha, S.Kom.',
@@ -94,6 +94,6 @@ window.I18N_PAGE = {
     'tk2': 'Running a business helps you understand how decisions affect inventory, costs, customers, and cash flow.',
     'tk3': 'Technical, visual, and business skills together let me see a problem from both system and execution angles.',
     'tk4': 'A role can keep evolving while relying on the same foundation: learn, document, and improve the process.',
-    'closing': 'The complete timeline of roles and responsibilities is on the <a href="experience.html">Experience</a> page. My competencies and working approach are summarized on <a href="about.html">About</a>, while the application is visible across the e-commerce, reporting, design, and workflow case studies on <a href="project.html">Projects</a>.',
+    'closing': 'The complete timeline of roles and responsibilities is on the <a href="/experience">Experience</a> page. My competencies and working approach are summarized on <a href="/about">About</a>, while the application is visible across the e-commerce, reporting, design, and workflow case studies on <a href="/project">Projects</a>.',
   }
 };

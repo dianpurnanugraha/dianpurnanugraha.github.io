@@ -43,7 +43,7 @@ window.I18N_PAGE = {
     "tk2": "Pisahkan retur berdasarkan jalur stok dan perlakuan modalnya.",
     "tk3": "Simpan log impor serta jejak transaksi supaya setiap selisih dapat ditelusuri.",
     "tk4": "Pastikan retur masuk kembali ke laporan stok, penjualan, dan keuangan melalui rekonsiliasi.",
-    "closing": "Penerapan alur ini dapat dilihat pada studi kasus <a href=\"project-sales-return-operations.html\">Sistem Operasional Penjualan &amp; Retur Multi-Channel</a>, lalu dikaitkan dengan <a href=\"project-inventory-management.html\">Manajemen Stok, Pembelian &amp; Persediaan</a> dan <a href=\"project-finance-report.html\">Laporan Keuangan &amp; Rekap Otomatis</a>."
+    "closing": "Penerapan alur ini dapat dilihat pada studi kasus <a href=\"/project-integrated-management\">Sistem Operasional Penjualan &amp; Retur Multi-Channel</a>, lalu dikaitkan dengan <a href=\"/project-integrated-management\">Manajemen Stok, Pembelian &amp; Persediaan</a> dan <a href=\"/project-integrated-management\">Laporan Keuangan &amp; Rekap Otomatis</a>."
   },
   en: {
     "_title": "Marketplace Returns: Connecting Inventory, Cash Flow, and Operations — Dian Purna Nugraha, S.Kom.",
@@ -88,6 +88,6 @@ window.I18N_PAGE = {
     "tk2": "Separate returns by inventory path and capital treatment.",
     "tk3": "Keep import logs and transaction trails so every discrepancy can be traced.",
     "tk4": "Make sure returns flow back into inventory, sales, and financial reports through reconciliation.",
-    "closing": "This workflow is visible in the <a href=\"project-sales-return-operations.html\">Multi-Channel Sales &amp; Return Operations System</a> case study, alongside <a href=\"project-inventory-management.html\">Stock, Purchasing &amp; Inventory Management</a> and <a href=\"project-finance-report.html\">Financial Report &amp; Automated Recap</a>."
+    "closing": "This workflow is visible in the <a href=\"/project-integrated-management\">Multi-Channel Sales &amp; Return Operations System</a> case study, alongside <a href=\"/project-integrated-management\">Stock, Purchasing &amp; Inventory Management</a> and <a href=\"/project-integrated-management\">Financial Report &amp; Automated Recap</a>."
   }
 };
