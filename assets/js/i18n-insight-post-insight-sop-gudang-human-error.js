@@ -44,7 +44,7 @@ window.I18N_PAGE = {
     'tk2': 'Pisahkan sumber data dan tanggung jawab di setiap serah-terima proses.',
     'tk3': 'Otomatisasi pekerjaan berulang, tetapi tetap sediakan checkpoint validasi.',
     'tk4': 'Uji alur dengan pengecualian seperti batal, gagal kirim, retur, dan selisih data.',
-    'closing': 'Contoh penerapannya dapat dilihat pada <a href="project-sop-workflow.html">Penyusunan SOP &amp; Workflow Gudang</a>, <a href="project-shopee-tiktok.html">Optimasi Toko Shopee &amp; TikTok Shop</a>, <a href="project-inventory-management.html">Manajemen Stok, Pembelian &amp; Persediaan</a>, <a href="project-sales-return-operations.html">Sistem Operasional Penjualan &amp; Retur Multi-Channel</a>, dan <a href="project-finance-report.html">Laporan Keuangan &amp; Rekap Otomatis</a>.',
+    'closing': 'Contoh penerapannya dapat dilihat pada <a href="/project-sop-workflow">Penyusunan SOP &amp; Workflow Gudang</a>, <a href="/project-shopee-tiktok">Optimasi Toko Shopee &amp; TikTok Shop</a>, <a href="/project-integrated-management">Manajemen Stok, Pembelian &amp; Persediaan</a>, <a href="/project-integrated-management">Sistem Operasional Penjualan &amp; Retur Multi-Channel</a>, dan <a href="/project-integrated-management">Laporan Keuangan &amp; Rekap Otomatis</a>.',
   },
   en: {
     '_title': 'Building Warehouse SOPs & Workflows That Actually Cut Human Error — Dian Purna Nugraha, S.Kom.',
@@ -90,6 +90,6 @@ window.I18N_PAGE = {
     'tk2': 'Separate data sources and responsibilities at every process handoff.',
     'tk3': 'Automate repeated work, but keep a validation checkpoint.',
     'tk4': 'Test the flow with exceptions such as cancellations, failed shipments, returns, and data mismatches.',
-    'closing': 'Examples can be seen in the <a href="project-sop-workflow.html">Warehouse SOP &amp; Workflow Development</a>, <a href="project-shopee-tiktok.html">Shopee &amp; TikTok Shop Store Optimization</a>, <a href="project-inventory-management.html">Inventory, Purchasing &amp; Stock Management</a>, <a href="project-sales-return-operations.html">Multi-Channel Sales &amp; Returns Operations System</a>, and <a href="project-finance-report.html">Financial Reports &amp; Automated Recaps</a> case studies.',
+    'closing': 'Examples can be seen in the <a href="/project-sop-workflow">Warehouse SOP &amp; Workflow Development</a>, <a href="/project-shopee-tiktok">Shopee &amp; TikTok Shop Store Optimization</a>, <a href="/project-integrated-management">Inventory, Purchasing &amp; Stock Management</a>, <a href="/project-integrated-management">Multi-Channel Sales &amp; Returns Operations System</a>, and <a href="/project-integrated-management">Financial Reports &amp; Automated Recaps</a> case studies.',
   }
 };

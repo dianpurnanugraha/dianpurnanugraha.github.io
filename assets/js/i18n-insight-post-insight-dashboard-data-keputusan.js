@@ -43,7 +43,7 @@ window.I18N_PAGE = {
     'tk2': 'Periksa stok, pemenuhan, retur, biaya, dan arus kas sebelum mengejar pertumbuhan.',
     'tk3': 'Pisahkan omzet, HPP, biaya marketplace, laba, dan biaya bersama per channel.',
     'tk4': 'Ubah setiap anomali menjadi temuan dengan status dan tindakan yang jelas.',
-    'closing': 'Penerapannya dapat dilihat pada <a href="project-sales-dashboard.html">Dashboard Operasional &amp; Analisis Data Multi-Channel</a>, <a href="project-finance-report.html">Laporan Keuangan &amp; Rekap Otomatis</a>, <a href="project-inventory-management.html">Manajemen Stok, Pembelian &amp; Persediaan</a>, dan <a href="project-sales-return-operations.html">Sistem Operasional Penjualan &amp; Retur Multi-Channel</a>.',
+    'closing': 'Penerapannya dapat dilihat pada <a href="/project-integrated-management">Dashboard Operasional &amp; Analisis Data Multi-Channel</a>, <a href="/project-integrated-management">Laporan Keuangan &amp; Rekap Otomatis</a>, <a href="/project-integrated-management">Manajemen Stok, Pembelian &amp; Persediaan</a>, dan <a href="/project-integrated-management">Sistem Operasional Penjualan &amp; Retur Multi-Channel</a>.',
   },
   en: {
     '_title': 'How to Read a Multi-Marketplace Sales Dashboard So Data Becomes Decisions — Dian Purna Nugraha, S.Kom.',
@@ -88,6 +88,6 @@ window.I18N_PAGE = {
     'tk2': 'Check inventory, fulfillment, returns, costs, and cash flow before chasing growth.',
     'tk3': 'Separate revenue, COGS, marketplace fees, profit, and shared costs by channel.',
     'tk4': 'Turn every anomaly into a finding with a clear status and action.',
-    'closing': 'See the implementation in the <a href="project-sales-dashboard.html">Multi-Channel Operations Dashboard &amp; Data Analysis</a>, <a href="project-finance-report.html">Financial Reports &amp; Automated Recaps</a>, <a href="project-inventory-management.html">Inventory, Purchasing &amp; Stock Management</a>, and <a href="project-sales-return-operations.html">Multi-Channel Sales &amp; Returns Operations System</a> case studies.',
+    'closing': 'See the implementation in the <a href="/project-integrated-management">Multi-Channel Operations Dashboard &amp; Data Analysis</a>, <a href="/project-integrated-management">Financial Reports &amp; Automated Recaps</a>, <a href="/project-integrated-management">Inventory, Purchasing &amp; Stock Management</a>, and <a href="/project-integrated-management">Multi-Channel Sales &amp; Returns Operations System</a> case studies.',
   }
 };

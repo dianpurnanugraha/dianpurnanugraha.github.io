@@ -43,7 +43,7 @@ window.I18N_PAGE = {
     'tk2': 'Gunakan AI untuk eksplorasi, struktur, dan ringkasan—bukan sebagai sumber angka final.',
     'tk3': 'Lakukan pemeriksaan manual untuk data, privasi, klaim, dan kualitas bilingual.',
     'tk4': 'Pertahankan keputusan kreatif dan bisnis pada manusia yang memahami konteksnya.',
-    'closing': 'Penerapan workflow dan dokumentasi yang menjadi konteks insight ini dapat dilihat pada <a href="project-sop-workflow.html">Penyusunan SOP &amp; Workflow Gudang</a>, <a href="project-shopee-tiktok.html">Optimasi Toko Shopee &amp; TikTok Shop</a>, dan <a href="project-video-content.html">Produksi Konten Reels &amp; Video</a>.',
+    'closing': 'Penerapan workflow dan dokumentasi yang menjadi konteks insight ini dapat dilihat pada <a href="/project-sop-workflow">Penyusunan SOP &amp; Workflow Gudang</a>, <a href="/project-shopee-tiktok">Optimasi Toko Shopee &amp; TikTok Shop</a>, dan <a href="/project-video-content">Produksi Konten Reels &amp; Video</a>.',
   },
   en: {
     '_title': 'Using AI for Everyday Business Operations Productivity — Dian Purna Nugraha, S.Kom.',
@@ -88,6 +88,6 @@ window.I18N_PAGE = {
     'tk2': 'Use AI for exploration, structure, and summaries—not as the final source of figures.',
     'tk3': 'Manually review data, privacy, claims, and bilingual quality.',
     'tk4': 'Keep creative and business decisions with the human who understands the context.',
-    'closing': 'The workflows and documentation behind this insight can be seen in <a href="project-sop-workflow.html">Warehouse SOP &amp; Workflow Development</a>, <a href="project-shopee-tiktok.html">Shopee &amp; TikTok Shop Store Optimization</a>, and <a href="project-video-content.html">Reels &amp; Video Content Production</a>.',
+    'closing': 'The workflows and documentation behind this insight can be seen in <a href="/project-sop-workflow">Warehouse SOP &amp; Workflow Development</a>, <a href="/project-shopee-tiktok">Shopee &amp; TikTok Shop Store Optimization</a>, and <a href="/project-video-content">Reels &amp; Video Content Production</a>.',
   }
 };
