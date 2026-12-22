@@ -1,0 +1,52 @@
+name: Validate portfolio performance assets
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "assets/icon/**"
+      - "scripts/optimize_tool_icons.py"
+      - ".github/workflows/validate-performance-assets.yml"
+  workflow_dispatch:
+    inputs:
+      target_branch:
+        description: Branch to validate
+        required: true
+        default: performance-v2.0.6.8
+        type: string
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout pull request or selected branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.target_branch || github.event.pull_request.head.ref || github.ref }}
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Pillow
+        run: python -m pip install Pillow
+      - name: Run image optimization safety checks
+        run: python scripts/optimize_tool_icons.py
+      - name: Verify optimized files and references
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          root = Path(".")
+          originals = list((root / "assets/icon").glob("*.webp"))
+          optimized = list((root / "assets/icon/optimized").glob("*.webp"))
+          html = (root / "index.html").read_text(encoding="utf-8")
+          refs = re.findall(r'src="assets/icon/optimized/([^"]+\\.webp)"', html)
+          assert len(originals) == 30, f"Expected 30 original icons, got {len(originals)}"
+          assert len(optimized) == 30, f"Expected 30 optimized icons, got {len(optimized)}"
+          assert len(refs) == 30, f"Expected 30 optimized HTML references, got {len(refs)}"
+          assert set(refs) == {p.name for p in optimized}, "HTML references and optimized files do not match"
+          print(f"PASS: {len(originals)} originals preserved; {len(optimized)} optimized files; {len(refs)} references.")
+          print(f"Optimized total: {sum(p.stat().st_size for p in optimized):,} bytes")
+          print(f"Original total: {sum(p.stat().st_size for p in originals):,} bytes")
+          PY
