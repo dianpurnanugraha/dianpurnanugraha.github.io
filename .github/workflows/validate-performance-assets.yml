@@ -41,7 +41,7 @@ jobs:
           originals = list((root / "assets/icon").glob("*.webp"))
           optimized = list((root / "assets/icon/optimized").glob("*.webp"))
           html = (root / "index.html").read_text(encoding="utf-8")
-          refs = re.findall(r'src="assets/icon/optimized/([^"]+\\.webp)"', html)
+          refs = [name for name in re.findall(r'src="assets/icon/optimized/([^"]+)"', html) if name.endswith(".webp")]
           assert len(originals) == 30, f"Expected 30 original icons, got {len(originals)}"
           assert len(optimized) == 30, f"Expected 30 optimized icons, got {len(optimized)}"
           assert len(refs) == 30, f"Expected 30 optimized HTML references, got {len(refs)}"
