@@ -1,0 +1,21 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Dian Purna Nugraha",
+    "identifier": "https://dianpurnanugraha.my.id/"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:dianpurnanugraha.my.id:public-portfolio-navigation:json",
+      "displayName": "Dian Purna Nugraha — Public Portfolio Navigation",
+      "type": "application/json",
+      "url": "https://dianpurnanugraha.my.id/ai-discovery.json",
+      "description": "Read-only JSON index of publicly available portfolio pages, projects, articles, skills, experience and services. No private data, admin access or write operations.",
+      "representativeQueries": [
+        "Proyek dan studi kasus apa saja yang tersedia di portofolio Dian Purna Nugraha?",
+        "Di mana informasi keahlian, pengalaman, dan layanan profesional Dian Purna Nugraha?",
+        "Where can I find the public portfolio articles and project pages?"
+      ]
+    }
+  ]
+}
