@@ -2,49 +2,49 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://dianpurnanugraha.my.id/</loc>
-    <lastmod>2026-09-10</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://dianpurnanugraha.my.id/project</loc>
-    <lastmod>2026-09-29</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://dianpurnanugraha.my.id/insight</loc>
-    <lastmod>2026-09-14</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://dianpurnanugraha.my.id/skill</loc>
-    <lastmod>2026-09-10</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://dianpurnanugraha.my.id/services</loc>
-    <lastmod>2026-09-10</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://dianpurnanugraha.my.id/experience</loc>
-    <lastmod>2026-09-10</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://dianpurnanugraha.my.id/about</loc>
-    <lastmod>2026-09-10</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dianpurnanugraha.my.id/contact</loc>
-    <lastmod>2026-09-10</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -80,7 +80,7 @@
   </url>
   <url>
     <loc>https://dianpurnanugraha.my.id/insight-sop-gudang-human-error</loc>
-    <lastmod>2026-09-14</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -146,7 +146,7 @@
   </url>
   <url>
     <loc>https://dianpurnanugraha.my.id/project-flashsale</loc>
-    <lastmod>2026-09-14</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -164,7 +164,7 @@
   </url>
   <url>
     <loc>https://dianpurnanugraha.my.id/project-sop-workflow</loc>
-    <lastmod>2026-09-14</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -176,19 +176,19 @@
   </url>
   <url>
     <loc>https://dianpurnanugraha.my.id/project-video-content</loc>
-    <lastmod>2026-09-12</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dianpurnanugraha.my.id/project-logo-identitas</loc>
-    <lastmod>2026-09-29</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dianpurnanugraha.my.id/project-kaos-dtg</loc>
-    <lastmod>2026-09-29</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -212,7 +212,7 @@
   </url>
   <url>
     <loc>https://dianpurnanugraha.my.id/project-shopee-tiktok</loc>
-    <lastmod>2026-09-14</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -231,15 +231,20 @@
   <url><loc>https://dianpurnanugraha.my.id/project-integrated-management</loc></url>
   <url>
     <loc>https://dianpurnanugraha.my.id/project-meja-promosi</loc>
-  </url>
+  <lastmod>2026-12-22</lastmod>
+    </url>
   <url>
     <loc>https://dianpurnanugraha.my.id/project-crop-to-crown</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
-  <url><loc>https://dianpurnanugraha.my.id/tools</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://dianpurnanugraha.my.id/project-portfolio-development</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://dianpurnanugraha.my.id/digital-products</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://dianpurnanugraha.my.id/project-marketplace</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://dianpurnanugraha.my.id/tools</loc><lastmod>2026-12-22</lastmod>
+    </url>
+  <url><loc>https://dianpurnanugraha.my.id/project-portfolio-development</loc><lastmod>2026-12-22</lastmod>
+    </url>
+  <url><loc>https://dianpurnanugraha.my.id/digital-products</loc><lastmod>2026-12-22</lastmod>
+    </url>
+  <url><loc>https://dianpurnanugraha.my.id/project-marketplace</loc><lastmod>2026-12-22</lastmod>
+    </url>
 </urlset>
