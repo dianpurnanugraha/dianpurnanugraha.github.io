@@ -143,7 +143,7 @@ Lima URL lama tetap tersedia sebagai pengalihan ke Flagship Project:
 
 ## Artikel Insight
 
-- [`insight-etika-bisnis-tata-kelola-kesejahteraan.html`](insight-etika-bisnis-tata-kelola-kesejahteraan.html) — Refleksi etika bisnis, tata kelola, transparansi dan kesejahteraan kerja (ID/EN).
+- [`insight-etika-bisnis-tata-kelola-kesejahteraan.html`](insight-etika-bisnis-tata-kelola-kesejahteraan.html) — Kajian panjang etika bisnis, tata kelola, transparansi, kesejahteraan kerja, 18 pembahasan, serta simulasi HPP dan kalkulator bagi hasil (ID/EN).
 
 - [`insight-funnel-traffic-penjualan.html`](insight-funnel-traffic-penjualan.html)
 - [`insight-voucher-promo-data.html`](insight-voucher-promo-data.html)
