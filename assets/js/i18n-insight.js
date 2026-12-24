@@ -1,6 +1,12 @@
 /* ===================== KAMUS HALAMAN: insight.html ===================== */
 window.I18N_PAGE = {
   id: {
+    'post11.category': "Operations",
+    'post11.title': "Ketika Keuntungan Bisnis Tumbuh, tetapi Kesejahteraan Karyawan Tertinggal",
+    'post11.desc': "Refleksi tata kelola bisnis tentang upah, HPP, cashback pemasok, bagi hasil, konflik kepentingan, target, biaya operasional, serta penghormatan terhadap karyawan.",
+    'post11.date': "24 Des 2026",
+    'post11.readtime': "17 min baca",
+
     '_title': 'Insight — Dian Purna Nugraha, S.Kom.',
     '_metaDesc': 'Insight praktis berbasis project aktif Dian Purna Nugraha, S.Kom. tentang e-commerce, branding & design, digital marketing, reporting & data, dan business operations.',
     '_ogTitle': 'Insight — Dian Purna Nugraha, S.Kom.',
@@ -81,6 +87,12 @@ window.I18N_PAGE = {
     'connect.footerNote': 'Berbasis Pengalaman &nbsp;•&nbsp; Praktis &nbsp;•&nbsp; Terus Diperbarui'
   },
   en: {
+    'post11.category': "Operations",
+    'post11.title': "When Business Profits Grow but Employee Well-Being Falls Behind",
+    'post11.desc': "A governance reflection on wages, supplier rebates, profit sharing, conflicts of interest, targets, operating costs, and respect for employees.",
+    'post11.date': "Dec 24, 2026",
+    'post11.readtime': "17 min read",
+
     '_title': 'Insight — Dian Purna Nugraha, S.Kom.',
     '_metaDesc': 'Practical insights based on Dian Purna Nugraha, S.Kom.’s active projects across e-commerce, branding & design, digital marketing, reporting & data, and business operations.',
     '_ogTitle': 'Insight — Dian Purna Nugraha, S.Kom.',
