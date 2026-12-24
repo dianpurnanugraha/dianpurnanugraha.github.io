@@ -7,7 +7,7 @@ Website portofolio statis bilingual (Indonesia / English) untuk menampilkan prof
 ## Ringkasan
 
 - 25 proyek aktif dalam 6 kategori, dengan 25 gradasi identitas proyek yang unik.
-- 10 artikel Insight.
+- 11 artikel Insight.
 - 35 pilihan modul Google Sheets pada Live Demo native.
 - 6 modul Automation Showcase dengan cuplikan Google Apps Script.
 - Desain responsif, navigasi antarproyek, dan pilihan bahasa ID/EN.
@@ -142,6 +142,8 @@ Lima URL lama tetap tersedia sebagai pengalihan ke Flagship Project:
 - [Personal Portfolio & Business Tools](project-portfolio-development.html)
 
 ## Artikel Insight
+
+- [`insight-etika-bisnis-tata-kelola-kesejahteraan.html`](insight-etika-bisnis-tata-kelola-kesejahteraan.html) — Kajian panjang etika bisnis, tata kelola, transparansi, kesejahteraan kerja, 18 pembahasan, serta simulasi HPP dan kalkulator bagi hasil (ID/EN).
 
 - [`insight-funnel-traffic-penjualan.html`](insight-funnel-traffic-penjualan.html)
 - [`insight-voucher-promo-data.html`](insight-voucher-promo-data.html)

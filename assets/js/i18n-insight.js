@@ -1,6 +1,12 @@
 /* ===================== KAMUS HALAMAN: insight.html ===================== */
 window.I18N_PAGE = {
   id: {
+    'post11.category': "Operations",
+    'post11.title': "Ketika Bisnis Menjadi Instrumen Akumulasi Kekayaan Pribadi, Bukan Pertumbuhan dan Kesejahteraan Bersama",
+    'post11.desc': "Refleksi kritis tentang etika bisnis, kepemimpinan, risiko eksploitasi tenaga kerja, transparansi keuangan, dan tanggung jawab pemilik modal.",
+    'post11.date': "24 Des 2026",
+    'post11.readtime': "22 min baca",
+
     '_title': 'Insight — Dian Purna Nugraha, S.Kom.',
     '_metaDesc': 'Insight praktis berbasis project aktif Dian Purna Nugraha, S.Kom. tentang e-commerce, branding & design, digital marketing, reporting & data, dan business operations.',
     '_ogTitle': 'Insight — Dian Purna Nugraha, S.Kom.',
@@ -81,6 +87,12 @@ window.I18N_PAGE = {
     'connect.footerNote': 'Berbasis Pengalaman &nbsp;•&nbsp; Praktis &nbsp;•&nbsp; Terus Diperbarui'
   },
   en: {
+    'post11.category': "Operations",
+    'post11.title': "When Business Becomes an Instrument of Personal Wealth Accumulation, Not Shared Growth and Well-Being",
+    'post11.desc': "A critical reflection on business ethics, leadership, labour exploitation risks, financial transparency, and the responsibilities of capital owners.",
+    'post11.date': "Dec 24, 2026",
+    'post11.readtime': "22 min read",
+
     '_title': 'Insight — Dian Purna Nugraha, S.Kom.',
     '_metaDesc': 'Practical insights based on Dian Purna Nugraha, S.Kom.’s active projects across e-commerce, branding & design, digital marketing, reporting & data, and business operations.',
     '_ogTitle': 'Insight — Dian Purna Nugraha, S.Kom.',
