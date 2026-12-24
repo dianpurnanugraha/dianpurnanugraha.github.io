@@ -2,10 +2,10 @@
 window.I18N_PAGE = {
   id: {
     'post11.category': "Operations",
-    'post11.title': "Ketika Keuntungan Bisnis Tumbuh, tetapi Kesejahteraan Karyawan Tertinggal",
-    'post11.desc': "Refleksi tata kelola bisnis tentang upah, HPP, cashback pemasok, bagi hasil, konflik kepentingan, target, biaya operasional, serta penghormatan terhadap karyawan.",
+    'post11.title': "Ketika Bisnis Menjadi Instrumen Akumulasi Kekayaan Pribadi, Bukan Pertumbuhan dan Kesejahteraan Bersama",
+    'post11.desc': "Refleksi kritis tentang etika bisnis, kepemimpinan, risiko eksploitasi tenaga kerja, transparansi keuangan, dan tanggung jawab pemilik modal.",
     'post11.date': "24 Des 2026",
-    'post11.readtime': "17 min baca",
+    'post11.readtime': "22 min baca",
 
     '_title': 'Insight — Dian Purna Nugraha, S.Kom.',
     '_metaDesc': 'Insight praktis berbasis project aktif Dian Purna Nugraha, S.Kom. tentang e-commerce, branding & design, digital marketing, reporting & data, dan business operations.',
@@ -88,10 +88,10 @@ window.I18N_PAGE = {
   },
   en: {
     'post11.category': "Operations",
-    'post11.title': "When Business Profits Grow but Employee Well-Being Falls Behind",
-    'post11.desc': "A governance reflection on wages, supplier rebates, profit sharing, conflicts of interest, targets, operating costs, and respect for employees.",
+    'post11.title': "When Business Becomes an Instrument of Personal Wealth Accumulation, Not Shared Growth and Well-Being",
+    'post11.desc': "A critical reflection on business ethics, leadership, labour exploitation risks, financial transparency, and the responsibilities of capital owners.",
     'post11.date': "Dec 24, 2026",
-    'post11.readtime': "17 min read",
+    'post11.readtime': "22 min read",
 
     '_title': 'Insight — Dian Purna Nugraha, S.Kom.',
     '_metaDesc': 'Practical insights based on Dian Purna Nugraha, S.Kom.’s active projects across e-commerce, branding & design, digital marketing, reporting & data, and business operations.',
