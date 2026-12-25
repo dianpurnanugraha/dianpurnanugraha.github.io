@@ -36,3 +36,7 @@
 
 /* RC18.5 — Ordering information, styled identically to service guidance. */
 .dp-page .dp-intro{display:flex;gap:12px;align-items:flex-start;background:#f5f8fc;border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--navy);font-size:13px;margin:0 0 16px}.dp-page .dp-intro p{margin:0}.dp-page .dp-intro i{margin-top:4px}
+
+/* Keep wrapped mobile categories and search from covering the product cards. */
+@media(max-width:640px){.dp-page .filter-group{position:relative;top:auto;z-index:auto;scroll-margin-top:74px}}
+.dp-page .dp-release-note{color:#52657a} .dp-page [data-product="saham-risk-studio"] .dp-buy:disabled,.dp-page #detail-saham-risk-studio .dp-buy:disabled{white-space:normal;overflow-wrap:anywhere;text-align:center}

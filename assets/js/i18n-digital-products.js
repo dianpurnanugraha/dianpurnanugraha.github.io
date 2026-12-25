@@ -1,5 +1,11 @@
 window.I18N_PAGE = {
   "id": {
+    "riskstudio.title": "Saham Risk Studio — Full Edition",
+    "riskstudio.desc": "Aplikasi analisis risiko saham Indonesia dengan 11 kategori, dashboard, perbandingan emiten, impor CSV, dan laporan PDF. Data disimpan secara lokal.",
+    "riskstudio.full": "Analisis berbasis data yang Anda masukkan, termasuk indikator perbankan dari rasio yang dipublikasikan emiten. Mendukung perbandingan emiten, grafik historis, impor CSV, cetak laporan PDF, serta pencadangan dan pemulihan data.",
+    "riskstudio.limit": "Tidak menyediakan harga pasar real-time, sinkronisasi cloud, atau rekomendasi transaksi saham. Akses web saat ini terbatas; penggunaan offline tersedia sebagai aplikasi HTML.",
+    "riskstudio.status": "Belum tersedia untuk dibeli",
+    "riskstudio.release": "Produk masih dalam validasi rilis. Penjualan dibuka setelah persyaratan teknis dan persetujuan legal terpenuhi.",
     "hero.title": "Produk Digital",
     "hero.desc": "Template dan sistem bisnis untuk membantu operasional e-commerce.",
     "grid.title": "Semua Produk",
@@ -75,6 +81,12 @@ window.I18N_PAGE = {
     "noPaymentYet": "Ringkasan ini bukan bukti pembayaran."
   },
   "en": {
+    "riskstudio.title": "Saham Risk Studio — Full Edition",
+    "riskstudio.desc": "Indonesian equity risk analysis with 11 categories, dashboards, issuer comparison, CSV import, and PDF reports. Data stays local.",
+    "riskstudio.full": "Analyze data you enter, including banking indicators from published issuer ratios. Supports issuer comparison, historical charts, CSV import, PDF report printing, and data backup and restore.",
+    "riskstudio.limit": "Does not provide real-time market prices, cloud synchronization, or trading recommendations. Web access is currently restricted; offline use is available as an HTML application.",
+    "riskstudio.status": "Not yet available for purchase",
+    "riskstudio.release": "Release validation is in progress. Sales will open after technical requirements and legal approval are met.",
     "hero.title": "Digital Products",
     "hero.desc": "Business templates and systems for e-commerce operations.",
     "grid.title": "All Products",
