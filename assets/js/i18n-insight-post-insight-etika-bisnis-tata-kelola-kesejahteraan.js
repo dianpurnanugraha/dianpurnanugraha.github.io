@@ -468,6 +468,13 @@ window.I18N_PAGE = {
     "refs.all.18": "Perubahan kedua ketentuan pengupahan untuk melengkapi rujukan regulasi sebelumnya.",
     "refs.all.19": "Hubungan dukungan organisasi, persepsi dehumanisasi dan kesejahteraan pekerja.",
     "refs.all.20": "Konteks penelitian pengukuran quiet quitting; tidak menyamakan batasan kerja yang wajar dengan kinerja buruk.",
+    "refs.panel.title": "Daftar referensi — 21 sumber, 22 poin pembahasan",
+    "refs.panel.group.0": "Etika bisnis & tata kelola (2)",
+    "refs.panel.group.1": "Manajemen SDM & psikologi organisasi (6)",
+    "refs.panel.group.2": "Akuntansi & pengendalian internal (2)",
+    "refs.panel.group.3": "Ketenagakerjaan & kesejahteraan (7)",
+    "refs.panel.group.4": "Perpajakan & pelindungan data (3)",
+    "refs.panel.group.5": "Batas profesional & quiet quitting (1)",
     "toc.refs": "Referensi konseptual"
   },
   "en": {
@@ -938,6 +945,13 @@ window.I18N_PAGE = {
     "refs.all.18": "Second amendment to wage provisions, supplementing the earlier regulatory references.",
     "refs.all.19": "The relationship between organizational support, perceived dehumanization and employee well-being.",
     "refs.all.20": "Research context for measuring quiet quitting; reasonable work boundaries are not equated with poor performance.",
+    "refs.panel.title": "Reference list — 21 sources, 22 discussion points",
+    "refs.panel.group.0": "Business ethics & governance (2)",
+    "refs.panel.group.1": "HR management & organizational psychology (6)",
+    "refs.panel.group.2": "Accounting & internal control (2)",
+    "refs.panel.group.3": "Employment & well-being (7)",
+    "refs.panel.group.4": "Taxation & data protection (3)",
+    "refs.panel.group.5": "Professional boundaries & quiet quitting (1)",
     "toc.refs": "Conceptual references"
   }
 };
