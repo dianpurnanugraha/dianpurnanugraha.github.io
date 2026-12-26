@@ -305,6 +305,14 @@ window.I18N_PAGE = {
     "sec.18.p1": "Keputusan tidak lagi mengorbankan tenaga serta waktu secara berlebihan demi memperbesar kekayaan pemilik merupakan penetapan batas profesional. Fenomena ini sering dikaitkan dengan quiet quitting: seseorang tetap menjalankan pekerjaan, tetapi tidak lagi memberikan kontribusi ekstra di luar kewajiban yang disepakati.",
     "sec.18.p2": "Hal ini berbeda dari sengaja mengabaikan tanggung jawab, merusak pekerjaan, melanggar kerahasiaan atau melakukan tindakan merugikan perusahaan. Pekerja tetap harus menjaga integritas, kualitas pekerjaan, kedisiplinan dan profesionalisme.",
     "sec.18.p3": "Karyawan juga memiliki hak menggunakan waktu, tenaga dan kemampuan yang tersisa untuk mengembangkan diri, membangun masa depan, meningkatkan kompetensi dan memperbaiki kondisi ekonomi. Bekerja secara profesional tidak berarti menyerahkan seluruh kehidupan kepada perusahaan.",
+    "sec.19.heading": "19. Ketika kegagalan manajemen dibebankan kepada karyawan",
+    "toc.19": "19. Ketika kegagalan manajemen dibebankan kepada karyawan",
+    "sec.19.p0": "Ketidakmampuan mengelola prioritas merupakan salah satu sumber inefisiensi operasional. Ketika pimpinan terus memberikan tugas baru sebelum pekerjaan utama selesai, tanpa menentukan urutan prioritas, tenggat waktu yang realistis, atau tugas mana yang harus ditunda, kapasitas kerja karyawan dapat terpecah dan perhatian mereka terus berpindah dari satu pekerjaan ke pekerjaan lain.",
+    "sec.19.p1": "Akibatnya, pekerjaan yang semestinya dapat diselesaikan secara sistematis justru menumpuk, tertunda, atau bahkan terbengkalai. Penambahan pekerjaan tidak selalu menghasilkan peningkatan produktivitas; tanpa koordinasi yang baik, hal tersebut dapat memperbesar risiko kesalahan, pekerjaan ulang, dan penurunan kualitas hasil.",
+    "sec.19.p2": "Ironisnya, ketika pekerjaan tidak selesai, pimpinan dapat merespons dengan kemarahan dan menyalahkan karyawan, tanpa mengevaluasi keputusan pemberian tugas yang turut menciptakan penumpukan tersebut. Karyawan tetap bertanggung jawab atas pelaksanaan tugasnya, tetapi manajemen juga bertanggung jawab atas penetapan prioritas, pembagian beban kerja, dan penyediaan waktu serta sumber daya yang memadai.",
+    "sec.19.p3": "Persoalan menjadi semakin serius ketika pimpinan mengabaikan batas jam kerja dan menuntut seluruh pekerjaan selesai meskipun waktu kerja telah berakhir, tanpa kompensasi lembur yang semestinya. Waktu istirahat dan waktu pribadi karyawan bukanlah sumber daya gratis untuk menutupi kelemahan perencanaan operasional. Tambahan pekerjaan perlu dikelola dengan mempertimbangkan kapasitas, kesepakatan kerja, dan ketentuan yang berlaku.",
+    "sec.19.p4": "Kepemimpinan yang sehat menuntut penetapan prioritas yang jelas, pengendalian jumlah pekerjaan yang berjalan bersamaan, komunikasi ketika prioritas berubah, penyesuaian tenggat dan sumber daya, serta penghormatan terhadap waktu dan kontribusi karyawan. Evaluasi kinerja seharusnya juga membedakan kendala sistemik dari kelalaian individu, bukan menjadikan kemarahan sebagai pengganti evaluasi yang konstruktif.",
+    "sec.19.p5": "Karyawan tidak seharusnya menanggung seluruh konsekuensi dari kegagalan manajemen yang berada di luar kendalinya. Kepemimpinan bukan sekadar kemampuan memberi perintah dan menuntut hasil, melainkan kemampuan menciptakan kondisi yang memungkinkan pekerjaan diselesaikan dengan baik.",
     "sec.root.heading": "Analisis akar permasalahan secara menyeluruh",
     "toc.root": "Analisis akar permasalahan secara menyeluruh",
     "sec.root.p0": "Jika rangkaian masalah ini dianalisis sebagai sistem, persoalannya tidak berdiri sendiri. Setiap masalah saling berkaitan dan berpotensi memperkuat masalah lainnya.",
@@ -339,7 +347,7 @@ window.I18N_PAGE = {
     "toc.essence": "Intisari profesional",
     "sec.essence.p0": "Akar persoalannya dapat dirangkum dalam satu pernyataan: ingin menikmati hak sebagai pemilik modal, keuntungan sebagai pengusaha, kekuasaan sebagai pemimpin dan loyalitas sebagai atasan, tetapi enggan menjalankan tanggung jawab terhadap manusia, tata kelola, kepatuhan serta kesejahteraan yang seharusnya menyertai seluruh posisi tersebut.",
     "sec.essence.p1": "Bukan karena pemilik memiliki kekayaan. Bukan karena pemilik ingin memperoleh keuntungan besar. Bukan pula karena perusahaan ingin melakukan efisiensi. Melainkan karena terdapat ketidakseimbangan antara apa yang ingin diperoleh dan apa yang bersedia diberikan.",
-    "toc.article": "Daftar isi — 18 pembahasan dan analisis",
+    "toc.article": "Daftar isi — 19 pembahasan dan analisis",
     "edit.final": "Catatan penyusunan: simulasi HPP, kalkulator pembagian keuntungan, tabel, grafik siklus bisnis dan diagram sebab-akibat merupakan alat pembelajaran berbasis skenario hipotetis, bukan bukti hasil audit. Artikel tidak menetapkan kesalahan pihak tertentu."
   },
   "en": {
@@ -647,6 +655,14 @@ window.I18N_PAGE = {
     "sec.18.p1": "Choosing not to sacrifice excessive energy or time to expand another person&#x27;s wealth is a professional boundary. This phenomenon is often associated with quiet quitting: continuing to do one&#x27;s job while no longer contributing extra beyond agreed obligations.",
     "sec.18.p2": "This differs from deliberately neglecting duties, sabotaging work, breaching confidentiality or taking actions that harm the company. Employees should maintain integrity, work quality, discipline and professionalism.",
     "sec.18.p3": "Employees should also be able to use remaining time, energy and abilities to develop themselves, build their future, expand their skills and improve their economic circumstances. Working professionally does not mean giving one&#x27;s entire life to a company.",
+    "sec.19.heading": "19. When management failures are shifted onto employees",
+    "toc.19": "19. When management failures are shifted onto employees",
+    "sec.19.p0": "Poor priority management is a source of operational inefficiency. When leaders continually assign new tasks before the primary task is completed, without establishing priorities, realistic deadlines or which tasks should be deferred, employees’ working capacity may be fragmented and their attention repeatedly redirected from one task to another.",
+    "sec.19.p1": "As a result, work that could otherwise be completed systematically accumulates, is delayed or is even left unfinished. Assigning more work does not necessarily increase productivity; without proper coordination, it can increase the risk of errors, rework and declining output quality.",
+    "sec.19.p2": "Ironically, when tasks remain unfinished, leaders may respond with anger and blame employees without evaluating the task-allocation decisions that contributed to the backlog. Employees remain accountable for carrying out their duties, but management is also accountable for prioritisation, workload distribution and providing adequate time and resources.",
+    "sec.19.p3": "The issue becomes more serious when leaders disregard working-hour boundaries and demand that all tasks be completed after normal working hours without appropriate overtime compensation. Employees’ rest and personal time are not free resources to cover weaknesses in operational planning. Additional work should be managed with due regard for capacity, employment agreements and applicable requirements.",
+    "sec.19.p4": "Healthy leadership requires clear priorities, limits on work in progress, communication when priorities change, adjustments to deadlines and resources, and respect for employees’ time and contributions. Performance evaluation should also distinguish systemic constraints from individual negligence rather than treating anger as a substitute for constructive assessment.",
+    "sec.19.p5": "Employees should not bear all the consequences of management failures beyond their control. Leadership is not merely the ability to give orders and demand results; it is the ability to create conditions in which work can be completed effectively.",
     "sec.root.heading": "A comprehensive root-cause analysis",
     "toc.root": "A comprehensive root-cause analysis",
     "sec.root.p0": "When these problems are analysed as a system, they do not exist in isolation. Each issue is interconnected and can reinforce the others.",
@@ -681,7 +697,7 @@ window.I18N_PAGE = {
     "toc.essence": "Professional synthesis",
     "sec.essence.p0": "The root issue can be expressed in one statement: seeking the rights of a capital owner, profits of an entrepreneur, power of a leader and loyalty owed to a supervisor, while resisting the responsibilities toward people, governance, compliance and well-being that should accompany those positions.",
     "sec.essence.p1": "It is not because owners possess wealth. Not because they seek substantial profits. Nor because companies pursue efficiency. It is because of the imbalance between what one seeks to receive and what one is willing to give.",
-    "toc.article": "Contents — 18 discussions and analyses",
+    "toc.article": "Contents — 19 discussions and analyses",
     "edit.final": "Editorial methodology: the COGS simulation, profit-sharing calculator, tables, business-cycle chart and causal diagrams are learning tools based on hypothetical scenarios, not audit evidence. The article makes no finding of wrongdoing by any particular party."
   }
 };
