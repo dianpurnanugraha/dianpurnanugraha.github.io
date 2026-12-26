@@ -111,6 +111,10 @@
 /* Scoped to long-form governance article; retains portfolio's typography, blue palette and cards. */
 .ethics-hero h1{font-size:clamp(26px,3vw,36px);max-width:780px;line-height:1.26;overflow-wrap:anywhere}
 .ethics-hero .detail-hero-icon{opacity:.7}
+/* Separate update line within the existing blue hero; no shared layout changes. */
+.ethics-hero .ethics-updated-row{margin-top:10px}
+.ethics-hero .ethics-updated-row .ethics-updated-text{display:block;min-width:0;overflow-wrap:anywhere}
+.ethics-hero .ethics-updated-row .ethics-updated-text [data-i18n="meta.updatedLabel"]{display:inline}
 .ethics-heading{scroll-margin-top:105px}
 .ethics-term{font-size:12px;line-height:1.6;color:#526780;font-weight:600;margin:-6px 0 16px}
 .ethics-editorial{display:flex;gap:12px;align-items:flex-start;background:#eef3fb;border-left:3px solid #2563eb;padding:15px 17px;border-radius:0 12px 12px 0;margin:0 0 26px}
@@ -287,6 +291,9 @@
         <span><i class="fa-regular fa-clock"></i> <span data-i18n="meta.readTimeVal">30 min baca</span></span>
         <span><i class="fa-regular fa-user"></i> Dian Purna Nugraha</span>
       </div>
+      <div class="article-meta-row ethics-updated-row">
+        <span><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> <span class="ethics-updated-text"><span data-i18n="meta.updatedLabel">Diperbarui</span>: <time datetime="2026-12-26" data-i18n="meta.updatedVal">26 Desember 2026</time></span></span>
+      </div>
       <div class="detail-hero-icon"><i class="fa-solid fa-scale-balanced"></i></div>
     </div>
 
@@ -314,7 +321,6 @@
         <div>
           <h5>Dian Purna Nugraha, S.Kom.</h5>
           <p data-i18n="author.bio">E-commerce &amp; Business Operations Specialist — refleksi praktik operasional, pembukuan, manajemen, dan tata kelola.</p>
-          <p><span><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> <span  data-i18n="meta.updatedLabel">Diperbarui</span>: <time datetime="2026-12-26" data-i18n="meta.updatedVal">26 Desember 2026</time></span></p>
         </div>
       </div>
 
