@@ -1,7 +1,9 @@
 const {test}=require('node:test'), assert=require('node:assert/strict'), fs=require('node:fs'), vm=require('node:vm');
 const read=p=>fs.readFileSync(p,'utf8');
-function fixture({bad=false,uncertain=false,lang='id',missingKey=false,proofUncertain=false,clock=null,proofMode=null}={}){
+function fixture({bad=false,uncertain=false,lang='id',missingKey=false,proofUncertain=false,clock=null,proofMode=null,storage=new Map(),storageDenied=false,submitMode=null,submitResult=null,proofResult=null}={}){
  const calls=[], events=[], transport=[], late=[];
+ const nonce='00000000-0000-4000-8000-000000000000';
+ const sessionStorage={getItem:k=>storage.has(k)?storage.get(k):null,setItem:(k,v)=>{if(storageDenied)throw Error('storage denied');storage.set(k,v);},removeItem:k=>storage.delete(k)};
  class Element{
   constructor(tag){this.tag=tag;this.children=[];this.handlers={};this.textContent='';this.disabled=false;this.value='';}
   append(...nodes){this.children.push(...nodes);}
@@ -14,15 +16,15 @@ function fixture({bad=false,uncertain=false,lang='id',missingKey=false,proofUnce
  const all=e=>[e,...e.children.flatMap(all)];
  const document={documentElement:{lang},createElement:tag=>new Element(tag),getElementById:()=>null};
  const window={};let uncertainNext=uncertain, proofUncertainNext=proofUncertain;
- const context=vm.createContext({window,document,URL,AbortSignal,AbortController,performance:clock?.performance||performance,setTimeout:clock?.setTimeout||setTimeout,clearTimeout:clock?.clearTimeout||clearTimeout,setInterval:clock?.setInterval||setInterval,clearInterval:clock?.clearInterval||clearInterval,FileReader:class{readAsDataURL(f){this.result='data:'+f.type+';base64,QUJD';this.onload();}},location:{hostname:'localhost'},CustomEvent:class{constructor(type,props={}){this.type=type;this.detail=props.detail}},fetch:async(url,opt)=>{
+ const context=vm.createContext({window,document,sessionStorage,URL,AbortSignal,AbortController,performance:clock?.performance||performance,setTimeout:clock?.setTimeout||setTimeout,clearTimeout:clock?.clearTimeout||clearTimeout,setInterval:clock?.setInterval||setInterval,clearInterval:clock?.clearInterval||clearInterval,FileReader:class{readAsDataURL(f){this.result='data:'+f.type+';base64,QUJD';this.onload();}},location:{hostname:'localhost'},CustomEvent:class{constructor(type,props={}){this.type=type;this.detail=props.detail}},fetch:async(url,opt)=>{
   const p=JSON.parse(opt.body);calls.push(p);transport.push({url,headers:opt.headers,credentials:opt.credentials,signal:opt.signal});
-  if(p.action==='checkoutBoot')return {ok:true,json:async()=>({ok:true,nonce:'dummy',checkoutKey:missingKey?undefined:'a'.repeat(64),items:[{sku:'dummy',price:bad?10:1000,title:'Produk Dummy',titleEN:'Dummy Product'}],total:bad?10:1000})};
-  if(p.action==='checkoutSubmit'){const ok=!uncertainNext;uncertainNext=false;return {ok:true,json:async()=>({ok,id:'W-00000000-0000-4000-8000-000000000000',total:1000,payNow:true,proofToken:'mock-only'})};}
-  if(p.action==='checkoutProof'){if(proofMode&&late.length===0){if(proofMode==='body')return {ok:true,json:()=>new Promise(resolve=>late.push(()=>resolve({ok:true})))};return new Promise(resolve=>late.push(()=>resolve({ok:true,json:async()=>({ok:true})})));}if(proofUncertainNext){proofUncertainNext=false;throw Error('connection lost after save');}return {ok:true,json:async()=>({ok:true,alreadySaved:true})};}
+  if(p.action==='checkoutBoot')return {ok:true,json:async()=>({ok:true,nonce,checkoutKey:missingKey?undefined:'a'.repeat(64),items:[{sku:'dummy',price:bad?10:1000,title:'Produk Dummy',titleEN:'Dummy Product'}],total:bad?10:1000})};
+  if(p.action==='checkoutSubmit'){const ok=!uncertainNext;uncertainNext=false;const body=submitResult||{ok,id:'W-'+nonce,total:1000,payNow:true,proofToken:'mock-only'};if(submitMode&&late.length===0)return {ok:true,json:()=>new Promise(resolve=>late.push(()=>resolve(body)))};return {ok:true,json:async()=>body};}
+  if(p.action==='checkoutProof'){if(proofMode&&late.length===0){if(proofMode==='body')return {ok:true,json:()=>new Promise(resolve=>late.push(()=>resolve({ok:true})))};return new Promise(resolve=>late.push(()=>resolve({ok:true,json:async()=>({ok:true})})));}if(proofUncertainNext){proofUncertainNext=false;throw Error('connection lost after save');}return {ok:true,json:async()=>proofResult||({ok:true,alreadySaved:true})};}
   throw Error('unexpected action');
  }});
  vm.runInContext(read('assets/js/rc20-native-checkout.js'),context);
- return {window,root:new Element('div'),calls,events,all,transport,late};
+ return {window,root:new Element('div'),calls,events,all,transport,late,storage,sessionStorage};
 }
 test('production config points to exact Gateway and staging URL is rejected',()=>{
  const f=fixture();const c=vm.createContext({window:{}});vm.runInContext(read('assets/js/rc20-checkout-config.js'),c);assert.equal(c.window.RC20_CHECKOUT_CONFIG.enabled,true);assert.equal(c.window.RC20_CHECKOUT_CONFIG.endpoint,'https://script.google.com/macros/s/AKfycbz2tnu6gDUt_Adaa4F6jsjxGg6BbXGt40uV5T9IKmhdS_pLyKAhofh-P4jtHnH_iyy1/exec');for(const u of ['http://example.com','https://staging.example.com','https://example.com/?secret=x','https://user:secret@example.com'])assert.equal(f.window.rc20ValidCheckoutEndpoint(u),false);assert.equal(f.window.rc20ValidCheckoutEndpoint('https://checkout.example.com/'),true);
@@ -112,3 +114,84 @@ for(const [proofMode,lang] of [['fetch','id'],['body','en']]){
   await f.button.handlers.click();assert.equal(f.calls.length,4);
  });
 }
+
+const recoveryKey='rc20.checkout.recovery.v1',ref='W-00000000-0000-4000-8000-000000000000';
+async function orderFixture(options={}){
+ const f=fixture(options);await f.window.mountRC20Checkout(f.root,['dummy'],'https://checkout.example.com/',{expectedTotal:1000,testMode:true});
+ const form=f.all(f.root).find(x=>x.tag==='form');
+ return {...f,form};
+}
+test('refresh after uncertain submit preserves reference, blocks new boot, never stores credentials or PII',async()=>{
+ const f=await orderFixture({uncertain:true});
+ const fields=f.all(f.form).filter(x=>x.tag==='input');fields[0].value='Dummy';fields[1].value='test@example.invalid';fields[3].checked=true;
+ await f.form.handlers.submit({preventDefault(){}});
+ assert.deepEqual(JSON.parse(f.storage.get(recoveryKey)),{id:ref,phase:'uncertain'});
+ const fresh=await orderFixture({storage:f.storage,lang:'en'});
+ assert.equal(fresh.calls.length,0);assert.equal(fresh.form,undefined);
+ assert.ok(fresh.all(fresh.root).some(x=>x.textContent.includes(ref)&&x.textContent.includes('not confirmed')));
+ const clear=fresh.all(fresh.root).find(x=>x.textContent==='Support has checked — start a new order');
+ clear.handlers.click();assert.equal(fresh.storage.has(recoveryKey),false);
+ const next=await orderFixture({storage:f.storage});assert.equal(next.calls.length,1);assert.ok(next.form);
+});
+test('recorded order recovery contains only reference; proof resubmission after refresh is blocked',async()=>{
+ const f=await proofFixture({lang:'en',proofUncertain:true});await f.button.handlers.click();
+ assert.deepEqual(JSON.parse(f.storage.get(recoveryKey)),{id:ref,phase:'recorded'});
+ const fresh=await orderFixture({storage:f.storage,lang:'en'});assert.equal(fresh.calls.length,0);
+ assert.ok(fresh.all(fresh.root).some(x=>x.textContent.includes(ref)));
+ assert.ok(!fresh.all(fresh.root).some(x=>x.type==='file'||x.tag==='select'));
+ await f.button.handlers.click();assert.deepEqual(JSON.parse(f.storage.get(recoveryKey)),{id:ref,phase:'proofReceived'});
+ const next=await orderFixture({storage:f.storage});assert.ok(next.form);assert.equal(next.calls.length,1);
+});
+test('storage write denied: fail closed before first submission',async()=>{
+ const f=await orderFixture({storageDenied:true,lang:'en'});await f.form.handlers.submit({preventDefault(){}});
+ assert.equal(f.calls.length,1);assert.ok(f.all(f.form).some(x=>x.textContent.includes('Order was not sent')));
+});
+test('expired fresh quote never sends an order; old retry unchanged',async()=>{
+ const clock=fakeClock(),f=await orderFixture({clock,lang:'en'});
+ clock.advance(540000);await f.form.handlers.submit({preventDefault(){}});
+ assert.equal(f.calls.length,1);assert.equal(f.storage.size,0);assert.ok(f.all(f.form).some(x=>x.textContent.includes('Quote expired')));
+});
+test('25-second order response body deadline; old response ignored and identical retry succeeds',async()=>{
+ const clock=fakeClock(),f=await orderFixture({clock,submitMode:'body',lang:'en'});
+ const first=f.form.handlers.submit({preventDefault(){}});await flush();assert.equal(f.late.length,1);
+ clock.advance(25000);await first;assert.equal(f.transport[1].signal.aborted,true);
+ assert.deepEqual(JSON.parse(f.storage.get(recoveryKey)),{id:ref,phase:'uncertain'});
+ f.late[0]();await flush();assert.ok(f.all(f.form).some(x=>x.textContent.startsWith('Order status uncertain')));
+ await f.form.handlers.submit({preventDefault(){}});assert.deepEqual(f.calls[1],f.calls[2]);assert.deepEqual(JSON.parse(f.storage.get(recoveryKey)),{id:ref,phase:'recorded'});
+ await f.form.handlers.submit({preventDefault(){}});assert.equal(f.calls.length,3);
+});
+test('malformed success or mismatched reference never unlocks payment',async()=>{
+ for(const result of [{ok:'true',id:ref,total:1000,payNow:true,proofToken:'mock-only'},{ok:true,id:'W-11111111-1111-4111-8111-111111111111',total:1000,payNow:true,proofToken:'mock-only'}]){
+  const f=await orderFixture({submitResult:result,lang:'en'});await f.form.handlers.submit({preventDefault(){}});
+  assert.ok(f.all(f.form).some(x=>x.textContent.startsWith('Order status uncertain')));
+  assert.ok(!f.all(f.root).some(x=>x.tag==='select'));assert.deepEqual(JSON.parse(f.storage.get(recoveryKey)),{id:ref,phase:'uncertain'});
+ }
+});
+test('missing proof grant or server denies payNow: no bank/QRIS instructions; manual support only',async()=>{
+ for(const result of [{ok:true,id:ref,total:1000,payNow:true},{ok:true,id:ref,total:1000,payNow:false,proofToken:'mock-only'},{ok:true,id:ref,total:999,payNow:true,proofToken:'mock-only'}]){
+  const f=await orderFixture({submitResult:result,lang:'en'});await f.form.handlers.submit({preventDefault(){}});
+  assert.ok(!f.all(f.root).some(x=>x.tag==='select'||x.type==='file'));assert.ok(f.all(f.root).some(x=>x.textContent.includes('Do not pay yet')));
+ }
+});
+test('non-boolean proof response never marks proof received',async()=>{
+ const f=await proofFixture({proofResult:{ok:'true'},lang:'en'});await f.button.handlers.click();
+ assert.equal(f.button.textContent,'Retry confirmation');assert.deepEqual(JSON.parse(f.storage.get(recoveryKey)),{id:ref,phase:'recorded'});
+});
+test('uncertain exit retains attempted reference and support link; no extra network request',async()=>{
+ const f=await orderFixture({uncertain:true,lang:'en'});await f.form.handlers.submit({preventDefault(){}});
+ const exit=f.all(f.form).find(x=>x.className?.includes('rc20-uncertain-exit'));exit.onclick();
+ assert.ok(f.all(f.root).some(x=>x.tag==='a'&&x.href.includes(encodeURIComponent(ref))));
+ assert.deepEqual(JSON.parse(f.storage.get(recoveryKey)),{id:ref,phase:'uncertain'});
+ await f.form.handlers.submit({preventDefault(){}});assert.equal(f.calls.length,2);
+});
+test('corrupt recovery marker blocks boot and fallback rather than guessing an order',async()=>{
+ const f=await orderFixture({storage:new Map([[recoveryKey,'{"id":"https://bad.invalid","phase":"recorded"}']]),lang:'en'});
+ assert.equal(f.calls.length,0);assert.ok(f.all(f.root).some(x=>x.textContent.includes('Checkout recovery unavailable')));
+ assert.ok(f.all(f.root).filter(x=>x.tag==='a').every(x=>x.href.startsWith('https://wa.me/')));
+});
+test('production payNow is fail-closed for malformed proof token',async()=>{
+ const f=fixture({submitResult:{ok:true,id:ref,total:1000,payNow:true,proofToken:'not-a-grant'},lang:'en'});
+ await f.window.mountRC20Checkout(f.root,['dummy'],'https://script.google.com/macros/s/AKfycbz2tnu6gDUt_Adaa4F6jsjxGg6BbXGt40uV5T9IKmhdS_pLyKAhofh-P4jtHnH_iyy1/exec',{expectedTotal:1000});
+ const form=f.all(f.root).find(x=>x.tag==='form');await form.handlers.submit({preventDefault(){}});
+ assert.ok(f.all(f.root).some(x=>x.textContent.includes('Do not pay yet')));assert.ok(!f.all(f.root).some(x=>x.tag==='select'||x.type==='file'));
+});
