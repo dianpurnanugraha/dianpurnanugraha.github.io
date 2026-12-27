@@ -16,7 +16,7 @@ with sync_playwright() as p:
  browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or None,args=['--no-sandbox'])
  for width in (360,1440):
   page=browser.new_page(viewport={'width':width,'height':850})
-  calls=[]; mode={'bad':False,'uncertain':False}
+  calls=[]; mode={'bad':False,'uncertain':False,'proofUncertain':False}
   def route(r):
    url=r.request.url
    if url.startswith(local): return r.continue_()
@@ -27,7 +27,7 @@ with sync_playwright() as p:
     assert r.request.headers['content-type'].lower().startswith('text/plain'); data=json.loads(r.request.post_data);calls.append(data)
     if data['action']=='checkoutBoot': result={'ok':True,'items':[{'sku':'dashboard','title':'Dashboard Uji','titleEN':'Test Dashboard','price':1 if mode['bad'] else 69000}],'total':1 if mode['bad'] else 69000,'nonce':'test-nonce','checkoutKey':'a'*64}
     elif data['action']=='checkoutSubmit': result={'ok':not mode['uncertain'],'id':'W-00000000-0000-4000-8000-000000000000','total':69000,'payNow':True,'proofToken':'mock-only'}
-    else: result={'ok':True}
+    else: result={'ok':not mode['proofUncertain'],'alreadySaved':not mode['proofUncertain']}
     return r.fulfill(content_type='application/json',headers={'Access-Control-Allow-Origin':'*'},body=json.dumps(result))
    return r.abort()
   page.route('**/*',route)
@@ -73,9 +73,14 @@ with sync_playwright() as p:
   a,b=[x for x in calls if x['action']=='checkoutSubmit'];assert a==b
   assert page.locator('#dp-count').inner_text()=='0'
   page.locator('.rc20-native-dialog input[type=file]').set_input_files({'name':'dummy.png','mimeType':'image/png','buffer':png})
+  mode['proofUncertain']=True
   page.get_by_role('button',name='Submit payment proof').click()
+  page.get_by_text('Proof not confirmed.',exact=False).wait_for()
+  assert page.locator('.rc20-native-dialog input[type=file]').is_disabled()
+  mode['proofUncertain']=False
+  page.get_by_role('button',name='Retry confirmation').click()
   page.get_by_text('Proof received. Awaiting admin verification.').wait_for()
-  assert len([x for x in calls if x['action']=='checkoutProof'])==1
+  a,b=[x for x in calls if x['action']=='checkoutProof'];assert a==b
   page.locator('.rc20-native-dialog .dp-close').click()
   print(f'PASS {width}px: metadata, language, dynamic detail, sale hold, price rejection, same-payload retry, proof, cart reset')
   # The server explicitly opens Full Edition; no actual order is submitted.
