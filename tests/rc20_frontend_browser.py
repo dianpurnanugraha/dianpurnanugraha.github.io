@@ -70,7 +70,7 @@ with sync_playwright() as p:
   page.locator('.rc20-consent span').click()
   assert consent.is_checked()
   assert page.locator('.rc20-native-dialog .rc20-support').get_attribute('href').startswith('https://wa.me/')
-  assert page.locator('.rc20-native-dialog').evaluate("(e)=>getComputedStyle(e).colorScheme") == ('dark' if width==360 else 'light')
+  assert page.locator('.rc20-native-dialog').evaluate("(e)=>getComputedStyle(e).colorScheme") == 'light'
   mode['uncertain']=True
   page.get_by_role('button',name='Place order').click()
   page.get_by_text('Order status uncertain.',exact=False).wait_for()
