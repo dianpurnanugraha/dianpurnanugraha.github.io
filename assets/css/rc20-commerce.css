@@ -13,3 +13,97 @@
 .dp-page .rc20-native-dialog img{max-width:100%;height:auto}
 .dp-page .rc20-native-dialog p,.dp-page .rc20-native-dialog li{overflow-wrap:anywhere}
 .dp-page [data-rc20-sale-hold]{opacity:.65;cursor:not-allowed}
+
+/* RC20 Stable checkout presentation only. Scope to the dialog and recovery card. */
+.dp-page :is(.rc20-native-dialog,.rc20-recovery-card){
+  --rc-surface:#fff;--rc-panel:#f4f7fb;--rc-text:#10233d;--rc-muted:#52647a;
+  --rc-border:#d6e0ec;--rc-primary:#174b9b;--rc-focus:#2469e2;
+  --rc-green:#126a3e;--rc-green-bg:#eaf8ef;--rc-amber:#814b0c;--rc-amber-bg:#fff5e1;
+  --rc-blue:#1e4d99;--rc-blue-bg:#eaf1ff;--rc-disabled:#e2e8f0;
+  color:var(--rc-text);color-scheme:light
+}
+.dp-page .rc20-native-dialog{
+  width:min(560px,calc(100% - 24px));max-height:calc(100dvh - 32px);
+  background:var(--rc-surface);border:1px solid var(--rc-border);padding:clamp(16px,3.5vw,24px);
+  border-radius:20px;overscroll-behavior:contain;scrollbar-gutter:stable
+}
+.dp-page .rc20-native-dialog .dp-dialog-head{align-items:center;border-bottom:1px solid var(--rc-border);padding-bottom:12px;margin-bottom:14px}
+.dp-page .rc20-native-dialog .dp-close{min-width:40px;min-height:40px;color:var(--rc-text);background:var(--rc-panel);border:1px solid var(--rc-border);border-radius:10px}
+.dp-page .rc20-native-dialog :is(h2,h3){color:var(--rc-text)}
+.dp-page .rc20-native-dialog .rc20-section-title{font-size:15px;line-height:1.4;margin:0 0 10px;font-weight:700}
+.dp-page .rc20-native-dialog :is(.rc20-order-summary,.rc20-payment-summary,.rc20-payment-instructions,.rc20-upload){border:1px solid var(--rc-border);background:var(--rc-panel);border-radius:13px;padding:12px 14px}
+.dp-page .rc20-order-summary{margin-bottom:16px}
+.dp-page .rc20-order-items{padding:0 0 0 18px;margin:0;line-height:1.5;font-size:14px}
+.dp-page .rc20-native-dialog .rc20-total{border-top:1px solid var(--rc-border);padding-top:10px;margin:10px 0 0;color:var(--rc-text);font-size:17px;font-weight:750;font-variant-numeric:tabular-nums}
+.dp-page .rc20-native-dialog .rc20-reference{color:var(--rc-muted);font-size:12px;margin:0;word-break:break-word}
+.dp-page .rc20-native-dialog .rc20-checkout-form{gap:12px}
+.dp-page .rc20-native-dialog .rc20-checkout-form .rc20-section-title{margin:0}
+.dp-page .rc20-native-dialog :is(.rc20-field,.rc20-method-label,.rc20-upload-label){font-weight:650;color:var(--rc-text);min-width:0}
+.dp-page .rc20-native-dialog input:not([type=checkbox]),.dp-page .rc20-native-dialog select{
+  border-color:var(--rc-border);background:var(--rc-surface);color:var(--rc-text);border-radius:10px;
+  font-size:16px;min-height:44px;padding:10px 12px;line-height:1.3
+}
+.dp-page .rc20-native-dialog :is(input,select,button,a):focus-visible,.dp-page .rc20-recovery-card :is(a,button):focus-visible{outline:3px solid var(--rc-focus);outline-offset:3px}
+.dp-page .rc20-native-dialog .rc20-consent{
+  display:grid;grid-template-columns:22px minmax(0,1fr);align-items:start;gap:10px;
+  padding:12px;background:var(--rc-panel);border:1px solid var(--rc-border);border-radius:10px;
+  cursor:pointer;min-height:48px;line-height:1.5;font-size:13px
+}
+.dp-page .rc20-native-dialog .rc20-consent input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--rc-primary);cursor:pointer}
+.dp-page .rc20-native-dialog .rc20-consent:has(input:checked){border-color:var(--rc-focus)}
+.dp-page .rc20-native-dialog :is(.dp-buy,.dp-copy-account),.dp-page .rc20-recovery-card button{
+  min-height:44px;border-radius:10px;white-space:normal;line-height:1.4;font-weight:650;padding:10px 14px
+}
+.dp-page .rc20-native-dialog .dp-buy:not(:disabled){background:var(--rc-primary);color:white}
+.dp-page .rc20-native-dialog .dp-buy:disabled{background:var(--rc-disabled);color:var(--rc-muted)}
+.dp-page :is(.rc20-native-dialog,.rc20-recovery-card) .dp-copy-account{background:var(--rc-surface);border:1px solid var(--rc-border);color:var(--rc-text)}
+.dp-page .rc20-payment{display:grid;gap:12px}
+.dp-page .rc20-payment>.rc20-section-title{margin:0}
+.dp-page .rc20-payment-instructions{text-align:center}
+.dp-page .rc20-native-dialog .rc20-payment-instructions p{margin:4px 0;font-size:13px}
+.dp-page .rc20-native-dialog .rc20-payment-instructions p:first-child{font-weight:700;font-size:14px}
+.dp-page .rc20-native-dialog .rc20-payment-instructions img{display:block;margin:10px auto;max-width:min(100%,180px);border-radius:8px;background:#fff;padding:6px;box-sizing:border-box}
+.dp-page .rc20-native-dialog .rc20-upload{background:var(--rc-surface)}
+.dp-page .rc20-native-dialog input[type=file]{border:1px dashed var(--rc-border);background:var(--rc-panel);font-size:13px;padding:8px;max-width:100%}
+.dp-page .rc20-native-dialog input[type=file]::file-selector-button{font:inherit;font-weight:650;background:var(--rc-surface);color:var(--rc-text);border:1px solid var(--rc-border);border-radius:7px;padding:9px;margin-inline-end:8px;cursor:pointer}
+.dp-page .rc20-native-dialog .rc20-hint{font-size:12px;line-height:1.5;color:var(--rc-muted);margin:8px 0}
+.dp-page .rc20-native-dialog .rc20-status{border:1px solid var(--rc-border);border-radius:10px;padding:10px 12px;margin:10px 0;line-height:1.5;font-size:13px}
+.dp-page .rc20-native-dialog .rc20-status:empty{display:none}
+.dp-page .rc20-native-dialog .rc20-success{color:var(--rc-green);background:var(--rc-green-bg);border-color:currentColor}
+.dp-page .rc20-native-dialog .rc20-warning{color:var(--rc-amber);background:var(--rc-amber-bg);border-color:currentColor}
+.dp-page .rc20-native-dialog .rc20-pending{color:var(--rc-blue);background:var(--rc-blue-bg)}
+.dp-page .rc20-timer{padding:10px 12px;border:1px solid var(--rc-border);background:var(--rc-panel);border-radius:10px}
+.dp-page .rc20-native-dialog .rc20-countdown{font-weight:700;font-size:13px;margin:0 0 8px;font-variant-numeric:tabular-nums;color:var(--rc-text)}
+.dp-page .rc20-time-progress{display:block;width:100%;height:8px;border:0;border-radius:8px;overflow:hidden;accent-color:var(--rc-focus);background:var(--rc-border)}
+.dp-page .rc20-time-progress::-webkit-progress-bar{background:var(--rc-border);border-radius:8px}
+.dp-page .rc20-time-progress::-webkit-progress-value{background:var(--rc-focus);border-radius:8px}
+.dp-page .rc20-time-progress::-moz-progress-bar{background:var(--rc-focus);border-radius:8px}
+.dp-page .rc20-support{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;
+  color:#fff;background:#137447;border:1px solid #137447;border-radius:10px;padding:11px 14px;
+  font:inherit;font-size:14px;font-weight:650;text-align:center;text-decoration:none;min-height:44px;margin-top:10px
+}
+.dp-page .rc20-support::before{content:"\f232";font-family:"Font Awesome 6 Brands","Font Awesome 5 Brands";font-weight:400;font-size:18px}
+.dp-page .rc20-support:hover{background:#0c5a36;color:#fff;text-decoration:none}
+.dp-page .rc20-recovery-card:not([hidden]){padding:14px;border:1px solid var(--rc-border);background:var(--rc-panel);border-radius:12px;overflow-wrap:anywhere}
+.dp-page .rc20-recovery-card p{color:var(--rc-text);font-size:13px;margin:6px 0}
+.dp-page .rc20-recovery-card button{margin:8px 0 0;max-width:100%;text-align:left}
+.dp-page :is(.rc20-native-dialog,.rc20-recovery-card) [hidden],.dp-page .rc20-recovery-card[hidden]{display:none!important}
+@media(prefers-color-scheme:dark){
+  html:not([data-theme=light]) .dp-page :is(.rc20-native-dialog,.rc20-recovery-card){
+    --rc-surface:#15243a;--rc-panel:#1c304b;--rc-text:#f3f6fc;--rc-muted:#b6c7de;
+    --rc-border:#3b506c;--rc-primary:#245ec1;--rc-focus:#8ab7ff;--rc-disabled:#30445f;
+    --rc-green:#a2ebbb;--rc-green-bg:#153c2c;--rc-amber:#ffdd9c;--rc-amber-bg:#45331c;
+    --rc-blue:#c0d8ff;--rc-blue-bg:#233b63;color-scheme:dark
+  }
+}
+html[data-theme=dark] .dp-page :is(.rc20-native-dialog,.rc20-recovery-card){
+  --rc-surface:#15243a;--rc-panel:#1c304b;--rc-text:#f3f6fc;--rc-muted:#b6c7de;
+  --rc-border:#3b506c;--rc-primary:#245ec1;--rc-focus:#8ab7ff;--rc-disabled:#30445f;
+  --rc-green:#a2ebbb;--rc-green-bg:#153c2c;--rc-amber:#ffdd9c;--rc-amber-bg:#45331c;
+  --rc-blue:#c0d8ff;--rc-blue-bg:#233b63;color-scheme:dark
+}
+@media(max-width:480px){
+  .dp-page .rc20-native-dialog{padding:14px;max-height:calc(100dvh - 20px);border-radius:15px;scrollbar-gutter:auto}
+  .dp-page .rc20-native-dialog :is(.rc20-order-summary,.rc20-payment-summary,.rc20-payment-instructions,.rc20-upload){padding:11px}
+}
