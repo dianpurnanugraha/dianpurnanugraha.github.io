@@ -1,6 +1,6 @@
 const {test}=require('node:test'), assert=require('node:assert/strict'), fs=require('node:fs'), vm=require('node:vm');
 const read=p=>fs.readFileSync(p,'utf8');
-function fixture({bad=false,uncertain=false,lang='id',missingKey=false}={}){
+function fixture({bad=false,uncertain=false,lang='id',missingKey=false,proofUncertain=false}={}){
  const calls=[], events=[], transport=[];
  class Element{
   constructor(tag){this.tag=tag;this.children=[];this.handlers={};this.textContent='';this.disabled=false;this.value='';}
@@ -13,11 +13,12 @@ function fixture({bad=false,uncertain=false,lang='id',missingKey=false}={}){
  }
  const all=e=>[e,...e.children.flatMap(all)];
  const document={documentElement:{lang},createElement:tag=>new Element(tag),getElementById:()=>null};
- const window={};let uncertainNext=uncertain;
- const context=vm.createContext({window,document,URL,AbortSignal,location:{hostname:'localhost'},CustomEvent:class{constructor(type,props={}){this.type=type;this.detail=props.detail}},fetch:async(url,opt)=>{
+ const window={};let uncertainNext=uncertain, proofUncertainNext=proofUncertain;
+ const context=vm.createContext({window,document,URL,AbortSignal,FileReader:class{readAsDataURL(f){this.result='data:'+f.type+';base64,QUJD';this.onload();}},location:{hostname:'localhost'},CustomEvent:class{constructor(type,props={}){this.type=type;this.detail=props.detail}},fetch:async(url,opt)=>{
   const p=JSON.parse(opt.body);calls.push(p);transport.push({url,headers:opt.headers,credentials:opt.credentials});
   if(p.action==='checkoutBoot')return {ok:true,json:async()=>({ok:true,nonce:'dummy',checkoutKey:missingKey?undefined:'a'.repeat(64),items:[{sku:'dummy',price:bad?10:1000,title:'Produk Dummy',titleEN:'Dummy Product'}],total:bad?10:1000})};
   if(p.action==='checkoutSubmit'){const ok=!uncertainNext;uncertainNext=false;return {ok:true,json:async()=>({ok,id:'W-00000000-0000-4000-8000-000000000000',total:1000,payNow:true,proofToken:'mock-only'})};}
+  if(p.action==='checkoutProof'){if(proofUncertainNext){proofUncertainNext=false;throw Error('connection lost after save');}return {ok:true,json:async()=>({ok:true,alreadySaved:true})};}
   throw Error('unexpected action');
  }});
  vm.runInContext(read('assets/js/rc20-native-checkout.js'),context);
@@ -53,3 +54,22 @@ test('portfolio scripts preserve original and fail-closed sale release',()=>{
 test('direct transport uses simple POST, omits credentials, retains checkout capability on retry',async()=>{const f=fixture({uncertain:true});await f.window.mountRC20Checkout(f.root,['dummy'],'https://checkout.example.com/',{expectedTotal:1000,testMode:true});const form=f.all(f.root).find(x=>x.tag==='form');await form.handlers.submit({preventDefault(){}});await form.handlers.submit({preventDefault(){}});assert.equal(f.calls[1].checkoutKey,'a'.repeat(64));assert.deepEqual(f.calls[1],f.calls[2]);for(const r of f.transport){assert.equal(r.headers['Content-Type'],'text/plain;charset=UTF-8');assert.equal(r.credentials,'omit');}});
 
 test('production transport accepts only exact Gateway and denies missing capability before submit',async()=>{const wrong=fixture();await wrong.window.mountRC20Checkout(wrong.root,['dummy'],'https://checkout.example.com/',{expectedTotal:1000});assert.equal(wrong.calls.length,0);const f=fixture({missingKey:true});await f.window.mountRC20Checkout(f.root,['dummy'],'https://script.google.com/macros/s/AKfycbz2tnu6gDUt_Adaa4F6jsjxGg6BbXGt40uV5T9IKmhdS_pLyKAhofh-P4jtHnH_iyy1/exec',{expectedTotal:1000});assert.equal(f.calls.length,1);assert.ok(!f.all(f.root).some(x=>x.tag==='form'));});
+
+test('proof timeout and immutable retry payload are explicit',()=>{const s=read('assets/js/rc20-native-checkout.js');assert.ok(s.includes("body.action==='checkoutProof'?90000:25000"));assert.ok(s.includes('if(!pendingProof)'));assert.ok(s.includes('await call(pendingProof)'));assert.ok(s.includes('Retry confirmation'));});
+
+test('lost proof response permits identical confirmation retry without new order or editable proof',async()=>{
+ const f=fixture({lang:'en',proofUncertain:true});
+ await f.window.mountRC20Checkout(f.root,['dummy'],'https://checkout.example.com/',{expectedTotal:1000,testMode:true});
+ const form=f.all(f.root).find(x=>x.tag==='form');
+ const fields=f.all(form).filter(x=>x.tag==='input');fields[0].value='Dummy';fields[1].value='test@example.invalid';fields[3].checked=true;
+ await form.handlers.submit({preventDefault(){}});
+ const file=f.all(f.root).find(x=>x.type==='file'),select=f.all(f.root).find(x=>x.tag==='select'),button=f.all(f.root).find(x=>x.textContent==='Submit payment proof');
+ file.files=[{size:3,type:'image/png'}];select.value='QRIS';
+ await button.handlers.click();
+ assert.equal(button.textContent,'Retry confirmation');assert.equal(button.disabled,false);assert.equal(file.disabled,true);assert.equal(select.disabled,true);
+ assert.ok(f.all(f.root).some(x=>x.textContent.startsWith('Proof not confirmed')));
+ await button.handlers.click();
+ assert.deepEqual(f.calls[2],f.calls[3]);assert.equal(f.calls[2].action,'checkoutProof');assert.equal(f.calls[2].data,'QUJD');
+ assert.equal(f.calls.filter(x=>x.action==='checkoutSubmit').length,1);
+ assert.equal(button.disabled,true);assert.ok(f.all(f.root).some(x=>x.textContent==='Proof received. Awaiting admin verification.'));
+});
