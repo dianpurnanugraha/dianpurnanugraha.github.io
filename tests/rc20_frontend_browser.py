@@ -1,0 +1,82 @@
+"""Local Chromium regression; all external requests are intercepted, no real orders."""
+import json, pathlib, threading, http.server, functools, base64, os
+from playwright.sync_api import sync_playwright
+ROOT=pathlib.Path(__file__).resolve().parents[1]
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self,*args): pass
+server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT)))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+local=f'http://127.0.0.1:{server.server_port}'
+items=[
+ dict(kind='DIGITAL',sku='dashboard',category='finance',price=69000,titleID='Dashboard Uji',titleEN='Test Dashboard',summaryID='Ringkasan',summaryEN='Summary',detailID='<script>literal</script>',detailEN='English detail',productVersion='1.0',gallery='https://images.invalid/a.png | javascript:alert(1) | https://images.invalid/b.png'),
+ dict(kind='DIGITAL',sku='saham-risk-studio',category='finance',price=149000,titleID='Risk Studio',titleEN='Risk Studio',summaryID='Risiko',summaryEN='Risk'),
+ dict(kind='DIGITAL',sku='new-item',category='operations',price=1000,titleID='Baru',titleEN='New',summaryID='Tes',summaryEN='Test',detailID='Detail baru',gallery='https://images.invalid/a.png')]
+png=base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aN9sAAAAASUVORK5CYII=')
+with sync_playwright() as p:
+ browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or None,args=['--no-sandbox'])
+ for width in (360,1440):
+  page=browser.new_page(viewport={'width':width,'height':850})
+  calls=[]; mode={'bad':False,'uncertain':False}
+  def route(r):
+   url=r.request.url
+   if url.startswith(local): return r.continue_()
+   if 'action=catalog18' in url: return r.fulfill(content_type='application/javascript',body='portfolioCatalogRC18('+json.dumps({'ok':True,'version':18,'items':items})+');')
+   if url.startswith('https://images.invalid/'): return r.fulfill(content_type='image/png',body=png)
+   if url.startswith('https://checkout.example.invalid/'):
+    if r.request.method=='OPTIONS': return r.fulfill(status=204,headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'Content-Type','Access-Control-Allow-Methods':'POST, OPTIONS'})
+    data=r.request.post_data_json;calls.append(data)
+    if data['action']=='checkoutBoot': result={'ok':True,'items':[{'sku':'dashboard','title':'Dashboard Uji','titleEN':'Test Dashboard','price':1 if mode['bad'] else 69000}],'total':1 if mode['bad'] else 69000,'nonce':'test-nonce'}
+    elif data['action']=='checkoutSubmit': result={'ok':not mode['uncertain'],'id':'W-00000000-0000-4000-8000-000000000000','total':69000,'payNow':True,'proofToken':'mock-only'}
+    else: result={'ok':True}
+    return r.fulfill(content_type='application/json',headers={'Access-Control-Allow-Origin':'*'},body=json.dumps(result))
+   return r.abort()
+  page.route('**/*',route)
+  page.goto(local+'/digital-products.html',wait_until='domcontentloaded')
+  page.wait_for_function('window.portfolioRC18?.ok===true')
+  assert page.locator('.dp-grid [data-product]').count()==3
+  assert page.locator('[data-add=saham-risk-studio]').count()==0
+  assert page.locator('[data-rc20-sale-hold]').count()==2
+  assert page.locator('#detail-dashboard .rc20-gallery img').count()==2
+  assert page.locator('#detail-dashboard .rc20-details').inner_text().find('<script>literal</script>')>=0
+  assert page.locator('#detail-new-item [data-add=new-item]').count()==1
+  page.locator('[data-product=new-item] [data-dialog]').click(); assert page.locator('#detail-new-item').is_visible()
+  page.locator('#detail-new-item .dp-close').click()
+  page.evaluate("document.documentElement.lang='en'")
+  assert page.locator('#detail-dashboard .rc20-details').inner_text().find('English detail')>=0
+  page.locator('[data-product=dashboard] [data-add]').click()
+  page.locator('#dp-cart-open').click()
+  assert page.locator('#dp-total').inner_text()=='Rp69.000'
+  assert page.evaluate('window.RC20_CHECKOUT_CONFIG.enabled')==False
+  # Test the gated integration with a mocked endpoint and no payment network.
+  page.evaluate("""const mount=window.mountRC20Checkout;window.mountRC20Checkout=(root,skus,endpoint,options)=>mount(root,skus,endpoint,{...options,testMode:true});window.RC20_CHECKOUT_CONFIG={enabled:true,endpoint:'https://checkout.example.invalid/'}""")
+  mode['bad']=True
+  page.locator('#dp-checkout-next').click()
+  page.get_by_text('Invalid price quote.',exact=True).wait_for()
+  assert not page.locator('.rc20-checkout-form').count()
+  page.locator('.rc20-native-dialog .dp-close').click()
+  mode['bad']=False
+  page.locator('#dp-checkout-next').click()
+  page.locator('.rc20-checkout-form').wait_for()
+  assert page.locator('.rc20-native-dialog').evaluate('(e)=>e.getBoundingClientRect().width<=innerWidth && e.scrollWidth<=e.clientWidth+2')
+  assert page.get_by_text('Test Dashboard — Rp69.000',exact=True).is_visible()
+  page.locator('.rc20-checkout-form input[type=text]').first.fill('Dummy')
+  page.locator('.rc20-checkout-form input[type=email]').fill('test@example.invalid')
+  page.locator('.rc20-checkout-form input[type=checkbox]').check()
+  mode['uncertain']=True
+  page.get_by_role('button',name='Place order').click()
+  page.get_by_text('Order status uncertain.',exact=False).wait_for()
+  assert page.locator('.rc20-native-dialog .dp-close').is_disabled()
+  mode['uncertain']=False
+  page.get_by_role('button',name='Place order').click()
+  page.get_by_text('Order recorded:',exact=False).wait_for()
+  a,b=[x for x in calls if x['action']=='checkoutSubmit'];assert a==b
+  assert page.locator('#dp-count').inner_text()=='0'
+  page.locator('.rc20-native-dialog input[type=file]').set_input_files({'name':'dummy.png','mimeType':'image/png','buffer':png})
+  page.get_by_role('button',name='Submit payment proof').click()
+  page.get_by_text('Proof received. Awaiting admin verification.').wait_for()
+  assert len([x for x in calls if x['action']=='checkoutProof'])==1
+  page.locator('.rc20-native-dialog .dp-close').click()
+  print(f'PASS {width}px: metadata, language, dynamic detail, sale hold, price rejection, same-payload retry, proof, cart reset')
+  page.close()
+ browser.close()
+server.shutdown()

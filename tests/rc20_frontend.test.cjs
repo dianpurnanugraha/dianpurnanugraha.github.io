@@ -1,0 +1,47 @@
+const {test}=require('node:test'), assert=require('node:assert/strict'), fs=require('node:fs'), vm=require('node:vm');
+const read=p=>fs.readFileSync(p,'utf8');
+function fixture({bad=false,uncertain=false,lang='id'}={}){
+ const calls=[], events=[];
+ class Element{
+  constructor(tag){this.tag=tag;this.children=[];this.handlers={};this.textContent='';this.disabled=false;this.value='';}
+  append(...nodes){this.children.push(...nodes);}
+  replaceChildren(...nodes){this.children=nodes;}
+  setAttribute(){}
+  addEventListener(n,fn){this.handlers[n]=fn;}
+  dispatchEvent(e){events.push(e);}
+  querySelector(sel){return all(this).find(e=>sel==='.'+e.className)||null;}
+ }
+ const all=e=>[e,...e.children.flatMap(all)];
+ const document={documentElement:{lang},createElement:tag=>new Element(tag),getElementById:()=>null};
+ const window={};let uncertainNext=uncertain;
+ const context=vm.createContext({window,document,URL,AbortSignal,location:{hostname:'localhost'},CustomEvent:class{constructor(type,props={}){this.type=type;this.detail=props.detail}},fetch:async(url,opt)=>{
+  const p=JSON.parse(opt.body);calls.push(p);
+  if(p.action==='checkoutBoot')return {ok:true,json:async()=>({ok:true,nonce:'dummy',items:[{sku:'dummy',price:bad?10:1000,title:'Produk Dummy',titleEN:'Dummy Product'}],total:bad?10:1000})};
+  if(p.action==='checkoutSubmit'){const ok=!uncertainNext;uncertainNext=false;return {ok:true,json:async()=>({ok,id:'W-00000000-0000-4000-8000-000000000000',total:1000,payNow:true,proofToken:'mock-only'})};}
+  throw Error('unexpected action');
+ }});
+ vm.runInContext(read('assets/js/rc20-native-checkout.js'),context);
+ return {window,root:new Element('div'),calls,events,all};
+}
+test('default checkout is disabled and staging URL is rejected',()=>{
+ const f=fixture();const c=vm.createContext({window:{}});vm.runInContext(read('assets/js/rc20-checkout-config.js'),c);assert.equal(c.window.RC20_CHECKOUT_CONFIG.enabled,false);assert.equal(c.window.RC20_CHECKOUT_CONFIG.endpoint,'');for(const u of ['http://example.com','https://staging.example.com','https://example.com/?secret=x','https://user:secret@example.com'])assert.equal(f.window.rc20ValidCheckoutEndpoint(u),false);assert.equal(f.window.rc20ValidCheckoutEndpoint('https://checkout.example.com/'),true);
+});
+test('rejects changed price before order form',async()=>{
+ const f=fixture({bad:true});await f.window.mountRC20Checkout(f.root,['dummy'],'https://checkout.example.com/',{expectedTotal:1000,testMode:true});assert.equal(f.calls.length,1);assert.match(f.root.children[0].textContent,/Kutipan harga tidak valid/);assert.ok(!f.all(f.root).some(x=>x.tag==='form'));
+});
+test('English order, uncertain response retries identical payload, simulated payment',async()=>{
+ const f=fixture({uncertain:true,lang:'en'});await f.window.mountRC20Checkout(f.root,['dummy'],'https://checkout.example.com/',{expectedTotal:1000,testMode:true});
+ assert.ok(f.all(f.root).some(x=>x.textContent==='Dummy Product — Rp1.000'));
+ const form=f.all(f.root).find(x=>x.tag==='form');const fields=f.all(form).filter(x=>x.tag==='input');fields[0].value='Dummy';fields[1].value='test@example.invalid';fields[3].checked=true;
+ await form.handlers.submit({preventDefault(){}});assert.ok(f.all(form).some(x=>x.textContent.startsWith('Order status uncertain')));
+ await form.handlers.submit({preventDefault(){}});assert.deepEqual(f.calls[1],f.calls[2]);assert.ok(f.events.some(e=>e.type==='rc20-order-created'));assert.ok(f.all(f.root).some(x=>x.textContent.includes('TEST ONLY')));assert.ok(!f.all(f.root).some(x=>x.textContent.includes('6282072013')));
+});
+test('portfolio scripts preserve original and sale hold',()=>{
+ const html=read('digital-products.html'), cart=read('assets/js/digital-products.js'), catalog=read('assets/js/portfolio-catalog-rc18.js');
+ assert.equal((html.match(/data-rc20-sale-hold="saham-risk-studio"/g)||[]).length,2);
+ assert.ok(!html.includes('data-add="saham-risk-studio"'));
+ assert.ok(cart.includes("if(!config?.enabled){location.assign(window.portfolioRC18.url('digitalcart',[...selected]));return;}"));
+ assert.ok(catalog.includes('window.rc20DecorateDigital?.(c,x,bind)'));
+ assert.ok(catalog.includes('if(svc)updateServices()'));
+ assert.ok(html.includes('portfolio-catalog-filters-rc184.js?v=18.4'));
+});

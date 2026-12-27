@@ -42,7 +42,21 @@ function render(){refreshInquiry();syncAddButtons();syncDock();count.textContent
  for(const k of selected){const row=document.createElement('div');row.className='dp-cart-row';const title=document.createElement('span');title.textContent=t(k+'.title');const price=document.createElement('strong');price.textContent=money(prices[k]);const rm=document.createElement('button');rm.type='button';rm.className='dp-remove';rm.textContent=t('remove');rm.setAttribute('aria-label',t('remove')+' '+title.textContent);rm.addEventListener('click',()=>{selected.delete(k);ref="";$('dp-add-status').textContent='';render();});row.append(title,price,rm);items.append(row);}}
 addButtons.forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.add;if(!Object.prototype.hasOwnProperty.call(prices,k))return;const already=selected.has(k);if(!already){selected.add(k);ref="";}const detail=b.closest('dialog');if(detail?.open)detail.close();render();$('dp-add-status').textContent=t(already?'inCart':'added')+' — '+t(k+'.title');queueDock();}));
 $('dp-cart-open').addEventListener('click',()=>{paying=false;render();msg.textContent='';cart.showModal();});
-$('dp-checkout-next').addEventListener('click',()=>{if(!selected.size||!window.portfolioRC18.ok)return;location.assign(window.portfolioRC18.url('digitalcart',[...selected]));});
+$('dp-checkout-next').addEventListener('click',()=>{if(!selected.size||!window.portfolioRC18.ok)return;const config=window.RC20_CHECKOUT_CONFIG;
+ if(!config?.enabled){location.assign(window.portfolioRC18.url('digitalcart',[...selected]));return;}
+ const en=document.documentElement.lang.toLowerCase().startsWith('en');
+ if(!window.rc20ValidCheckoutEndpoint?.(config.endpoint)||typeof window.mountRC20Checkout!=='function'){msg.textContent=en?'Checkout temporarily unavailable.':'Checkout sementara tidak tersedia.';return;}
+ const dialog=document.createElement('dialog');dialog.className='dp-dialog dp-cart-dialog rc20-native-dialog';dialog.setAttribute('aria-labelledby','rc20-native-title');
+ const head=document.createElement('div');head.className='dp-dialog-head';const title=document.createElement('h2');title.id='rc20-native-title';title.textContent=en?'Checkout':'Pembayaran';
+ const close=document.createElement('button');close.type='button';close.className='dp-close';close.textContent='×';close.setAttribute('aria-label',en?'Close':'Tutup');
+ const root=document.createElement('div');head.append(title,close);dialog.append(head,root);page.append(dialog);
+ let created=false;
+ close.addEventListener('click',()=>{if(!close.disabled)dialog.close();});
+ dialog.addEventListener('cancel',e=>{if(close.disabled)e.preventDefault();});
+ root.addEventListener('rc20-busy',e=>{close.disabled=e.detail===true;});
+ root.addEventListener('rc20-order-created',()=>{created=true;selected.clear();ref='';paying=false;render();},{once:true});
+ dialog.addEventListener('close',()=>{dialog.remove();if(!created&&selected.size)cart.showModal();else $('dp-cart-open').focus();},{once:true});
+ cart.close();dialog.showModal();window.mountRC20Checkout(root,[...selected],config.endpoint,{expectedTotal:sum()});});
 $('dp-back-cart').addEventListener('click',()=>{paying=false;msg.textContent='';render();$('dp-checkout-next').focus();});
 page.querySelectorAll('input[name="dp-pay"]').forEach(r=>r.addEventListener('change',()=>refreshInquiry()));
 copy.addEventListener('click',async()=>{if(!paying||!selected.size)return;const text=orderText(t('summaryTitle'))+'\n'+t('noPaymentYet');try{await navigator.clipboard.writeText(text);msg.textContent=t('copied');}catch(e){msg.textContent=t('copyFail');}});
@@ -50,3 +64,4 @@ const accountButton=$('dp-copy-account');accountButton?.addEventListener('click'
 document.querySelectorAll('.lang-btn').forEach(b=>b.addEventListener('click',()=>queueMicrotask(()=>{render();msg.textContent='';$('dp-add-status').textContent='';})));render();})();
 
 });
+
