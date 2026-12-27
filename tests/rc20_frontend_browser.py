@@ -77,6 +77,22 @@ with sync_playwright() as p:
   assert len([x for x in calls if x['action']=='checkoutProof'])==1
   page.locator('.rc20-native-dialog .dp-close').click()
   print(f'PASS {width}px: metadata, language, dynamic detail, sale hold, price rejection, same-payload retry, proof, cart reset')
+  # The server explicitly opens Full Edition; no actual order is submitted.
+  items[1]['saleReleased']=True
+  page.reload(wait_until='domcontentloaded')
+  page.wait_for_function('window.portfolioRC18?.ok===true')
+  assert page.locator('[data-product=saham-risk-studio] [data-add=saham-risk-studio]').is_enabled()
+  assert page.locator('#detail-saham-risk-studio [data-add=saham-risk-studio]').is_enabled()
+  page.locator('[data-product=saham-risk-studio] [data-add=saham-risk-studio]').click()
+  page.locator('#dp-cart-open').click()
+  assert page.locator('#dp-total').inner_text()=='Rp149.000'
+  items[1]['saleReleased']='true'
+  page.reload(wait_until='domcontentloaded')
+  page.wait_for_function('window.portfolioRC18?.ok===true')
+  assert page.locator('[data-add=saham-risk-studio]').count()==0
+  assert page.locator('[data-rc20-sale-hold]').count()==2
+  del items[1]['saleReleased']
+  print(f'PASS {width}px: strict boolean release, cart total, fail-closed string flag')
   page.close()
  browser.close()
 server.shutdown()

@@ -29,9 +29,20 @@
    bind(c.querySelector('.unified-category span'),()=>categoryLabel(x));
    c.querySelector('.dp-price').textContent=money(x.price);
    const d=document.getElementById('detail-'+x.sku);if(d){bind(d.querySelector('h2 span'),()=>api.title(x));const price=d.querySelector('.dp-detail-price');if(price)price.textContent=money(x.price);}
-   // Sale hold is explicit, including dynamically recreated cards.
-   if(x.sku==='saham-risk-studio')for(const b of [...c.querySelectorAll('[data-add]'),...Array.from(d?.querySelectorAll('[data-add]')||[])]){b.removeAttribute('data-add');b.dataset.rc20SaleHold=x.sku;b.disabled=true;b.setAttribute('aria-disabled','true');}
-   if(x.sku==='saham-risk-studio')for(const b of [...c.querySelectorAll('[data-rc20-sale-hold]'),...Array.from(d?.querySelectorAll('[data-rc20-sale-hold]')||[])]){const label=b.querySelector('span');if(label)bind(label,()=>isEn()?'Not available yet':'Belum tersedia');}
+   // Default-closed: only a strict true value from the production catalog can unlock Full Edition.
+   if(x.sku==='saham-risk-studio'){
+    const released=x.saleReleased===true;
+    for(const b of [...c.querySelectorAll('[data-add],[data-rc20-sale-hold]'),...Array.from(d?.querySelectorAll('[data-add],[data-rc20-sale-hold]')||[])]){
+     const label=b.querySelector('span');
+     if(released){
+      b.removeAttribute('data-rc20-sale-hold');b.dataset.add=x.sku;b.removeAttribute('aria-disabled');
+      if(label){label.dataset.i18n='add';label.textContent=isEn()?'Add to cart':'Tambah ke keranjang';}
+     }else{
+      b.removeAttribute('data-add');b.dataset.rc20SaleHold=x.sku;b.disabled=true;b.setAttribute('aria-disabled','true');
+      if(label)bind(label,()=>isEn()?'Not available yet':'Belum tersedia');
+     }
+    }
+   }
    window.rc20DecorateDigital?.(c,x,bind);
    grid.append(c);
   }
