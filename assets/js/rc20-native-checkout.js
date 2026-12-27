@@ -1,0 +1,67 @@
+const rc20English = {"Pilih gambar PNG/JPEG.": "Choose a PNG/JPEG image.", "Gambar terlalu besar (maksimal 20 MB sebelum kompresi).": "Image too large (maximum 20 MB before compression).", "Gambar belum dapat dikompresi hingga 1 MB.": "Unable to compress image to 1 MB.", "Layanan checkout sementara tidak tersedia.": "Checkout temporarily unavailable.", "Instruksi pembayaran": "Payment instructions", "Referensi: ": "Reference: ", "Total: ": "Total: ", "Metode pembayaran": "Payment method", "Periksa nama penerima dan bayar sesuai nominal. Pembayaran belum terverifikasi.": "Check the recipient and pay the exact amount. Payment is not verified yet.", "Kirim bukti pembayaran": "Submit payment proof", "PNG/JPEG maksimal 1 MB setelah kompresi otomatis. Pastikan tulisan tetap terbaca.": "PNG/JPEG up to 1 MB after automatic compression. Ensure text remains readable.", "Pilih PNG/JPEG maksimal 1 MB.": "Choose PNG/JPEG up to 1 MB.", "Bukti diterima. Menunggu verifikasi admin.": "Proof received. Awaiting admin verification.", "Upload gagal.": "Upload failed.", "Memuat checkout...": "Loading checkout...", "Kutipan harga tidak valid.": "Invalid price quote.", "Nama": "Name", "Catatan (opsional)": "Notes (optional)", "Saya setuju data digunakan untuk memproses pesanan": "I consent to data use for order processing", "Buat pesanan": "Place order", "Pesanan tercatat: ": "Order recorded: ", "Tunggu konfirmasi admin. Jangan melakukan pembayaran dahulu.": "Wait for admin confirmation. Do not pay yet.", "Gagal mengirim pesanan": "Failed to submit order", "Checkout tidak tersedia": "Checkout unavailable"};
+function rc20T(s){return document.documentElement.lang.toLowerCase().startsWith("en")?(rc20English[s]||s):s;}
+// Compress locally; never send the original oversized image.
+async function rc20PrepareProof(file){
+ if(!file||!['image/png','image/jpeg'].includes(file.type))throw Error(rc20T("Pilih gambar PNG/JPEG."));
+ if(file.size<=1048576)return file;
+ if(file.size>20*1024*1024)throw Error(rc20T("Gambar terlalu besar (maksimal 20 MB sebelum kompresi)."));
+ const img=await createImageBitmap(file);
+ try{let scale=Math.min(1,1600/Math.max(img.width,img.height));
+ for(let i=0;i<8;i++){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);const b=await new Promise(resolve=>c.toBlob(resolve,'image/jpeg',0.85));if(b&&b.size<=1048576)return b;scale*=0.8;}
+ throw Error(rc20T("Gambar belum dapat dikompresi hingga 1 MB."));}finally{img.close();}
+}
+/* Native checkout, using existing server-authoritative order creation. */
+window.rc20ValidCheckoutEndpoint=function(endpoint){
+ try{const u=new URL(endpoint);return u.protocol==='https:'&&!u.username&&!u.password&&!u.search&&!u.hash&&!/staging|preview|localhost/i.test(u.hostname);}catch{return false;}
+};
+window.mountRC20Checkout=async function(root,skus,endpoint,options={}){
+ const en=document.documentElement.lang.toLowerCase().startsWith('en');
+ const L=(id,eng)=>en?eng:id;
+ const busy=value=>root.dispatchEvent(new CustomEvent('rc20-busy',{detail:value}));
+ const demo=options.testMode===true&&['localhost','127.0.0.1'].includes(location.hostname);
+ if(!demo&&!window.rc20ValidCheckoutEndpoint(endpoint)){root.textContent=L('Checkout sementara tidak tersedia.','Checkout temporarily unavailable.');return;}
+ const fail=()=>Error(L('Permintaan belum berhasil. Coba lagi atau hubungi admin.','Request unsuccessful. Retry or contact support.'));
+ const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
+ const money=n=>'Rp'+n.toLocaleString('id-ID');
+ const call=async body=>{const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),credentials:'omit',signal:AbortSignal.timeout(25000)});if(!r.ok)throw fail();return r.json();};
+ const payment=(result)=>{
+  const section=el('section');section.append(el('h3',rc20T("Instruksi pembayaran")),el('p',rc20T("Referensi: ")+result.id),el('p',rc20T("Total: ")+money(result.total)));
+  const label=el('label',rc20T("Metode pembayaran")),select=el('select');for(const method of ['BCA','QRIS']){const o=el('option',method);o.value=method;select.append(o);}label.append(select);section.append(label);
+  const instructions=el('div');section.append(instructions);
+  const draw=()=>{instructions.replaceChildren();if(demo){instructions.append(el('p',L('SIMULASI — jangan transfer dana.','TEST ONLY — do not transfer funds.')));return;}if(select.value==='BCA'){instructions.append(el('p','BCA: 6282072013 — Dian Purna Nugraha'));}else{const img=el('img');img.src=document.getElementById('dp-qr-original')?.src||'assets/img/payments/qris-epicpicks.png';img.alt='QRIS Epicpicks';img.width=220;img.addEventListener('error',()=>{img.replaceWith(el('p',L('QRIS tidak tersedia. Jangan bayar melalui QRIS.','QRIS unavailable. Do not pay using QRIS.')));});img.style.maxWidth='100%';instructions.append(el('p','QRIS — Epicpicks'),img);}instructions.append(el('p',rc20T("Periksa nama penerima dan bayar sesuai nominal. Pembayaran belum terverifikasi.")));};select.addEventListener('change',draw);draw();
+  if(result.proofToken){const file=el('input');file.type='file';file.accept='image/png,image/jpeg';const button=el('button',rc20T("Kirim bukti pembayaran"));button.type='button';button.className='dp-buy';const status=el('p');status.setAttribute('role','status');section.append(el('p',rc20T("PNG/JPEG maksimal 1 MB setelah kompresi otomatis. Pastikan tulisan tetap terbaca.")),file,button,status);button.addEventListener('click',async()=>{let f=file.files[0];if(!f||!['image/png','image/jpeg'].includes(f.type)){status.textContent=rc20T("Pilih PNG/JPEG maksimal 1 MB.");return;}button.disabled=true;file.disabled=true;select.disabled=true;busy(true);try{f=await rc20PrepareProof(f);const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result.split(',')[1]);reader.onerror=reject;reader.readAsDataURL(f);});const r=await call({action:'checkoutProof',token:result.proofToken,mime:f.type,data,method:select.value});if(!r.ok)throw fail();status.textContent=rc20T("Bukti diterima. Menunggu verifikasi admin.");file.disabled=true;select.disabled=true;}catch(e){status.textContent=e.message||rc20T("Upload gagal.");button.disabled=false;file.disabled=false;select.disabled=false;}finally{busy(false);}});}return section;
+ };
+ root.replaceChildren(el('p',rc20T("Memuat checkout...")));
+ try{
+ const quote=await call({action:'checkoutBoot',items:skus.join(',')});if(!quote.ok)throw fail();
+ if(!Array.isArray(quote.items)||typeof quote.nonce!=='string'||!quote.nonce||!Number.isSafeInteger(quote.total)||quote.total<=0||quote.items.length!==skus.length||new Set(quote.items.map(x=>x.sku)).size!==skus.length||quote.items.some(x=>!skus.includes(x.sku)||!Number.isSafeInteger(x.price)||x.price<=0)||quote.items.reduce((n,x)=>n+x.price,0)!==quote.total||quote.total!==options.expectedTotal)throw Error(rc20T("Kutipan harga tidak valid."));
+ const form=el('form'),status=el('p'),list=el('ul');status.setAttribute('role','status');
+ for(const item of quote.items)list.append(el('li',(en?(item.titleEN||item.title):item.title)+' — '+money(item.price)));
+ const field=(label,type,max,required=true)=>{const l=el('label',label),i=el('input');i.type=type;i.maxLength=max;i.required=required;l.append(i);form.append(l);return i;};
+ form.className='rc20-checkout-form';const name=field(rc20T("Nama"),'text',100),email=field('Email','email',254),topic=field(rc20T("Catatan (opsional)"),'text',1000,false);name.autocomplete='name';email.autocomplete='email';
+ const consent=field(rc20T("Saya setuju data digunakan untuk memproses pesanan"),'checkbox',1);const submit=el('button',rc20T("Buat pesanan"));submit.type='submit';submit.className='dp-buy';form.append(submit,status);
+ root.replaceChildren(list,el('p',rc20T("Total: ")+money(quote.total)),form);
+ let submitting=false, payload;
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();if(submitting)return;submitting=true;submit.disabled=true;busy(true);
+  if(!payload)payload={action:'checkoutSubmit',form:{mode:'digitalcart',nonce:quote.nonce,name:name.value,email:email.value,topic:topic.value,honey:'',consent:consent.checked}};
+  for(const field of [name,email,topic,consent])field.disabled=true;
+  try{
+   const result=await call(payload);
+   if(!result.ok||typeof result.id!=='string'||!/^W-[a-f0-9-]{36}$/i.test(result.id))throw fail();
+   root.replaceChildren(el('p',rc20T("Pesanan tercatat: ")+result.id));
+   root.dispatchEvent(new CustomEvent('rc20-order-created'));
+   if(result.payNow===true&&Number.isSafeInteger(result.total)&&result.total===quote.total)root.append(payment(result));
+   else root.append(el('p',rc20T("Tunggu konfirmasi admin. Jangan melakukan pembayaran dahulu.")));
+   busy(false);
+  }catch(err){
+   status.textContent=L('Status pesanan belum pasti. Ulangi pengiriman yang sama; jangan membuat pesanan baru atau membayar.','Order status uncertain. Retry this same submission; do not create another order or pay.');
+   submitting=false;submit.disabled=false;busy(true);
+   if(!form.querySelector('.rc20-uncertain-exit')){
+    const exit=el('button',L('Tutup dan hubungi admin','Close and contact support'));exit.type='button';exit.className='rc20-uncertain-exit dp-copy-account';
+    exit.onclick=()=>{root.dispatchEvent(new CustomEvent('rc20-order-created'));root.replaceChildren(el('p',L('Hubungi admin sebelum membuat pesanan baru.','Contact support before creating another order.')));busy(false);};form.append(exit);
+   }
+  }
+ });
+ }catch(err){root.replaceChildren(el('p',err.message||rc20T("Checkout tidak tersedia")));}
+};
