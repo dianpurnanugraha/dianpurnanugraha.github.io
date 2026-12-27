@@ -23,14 +23,69 @@ window.mountRC20Checkout=async function(root,skus,endpoint,options={}){
  const fail=()=>Error(L('Permintaan belum berhasil. Coba lagi atau hubungi admin.','Request unsuccessful. Retry or contact support.'));
  const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
  const money=n=>'Rp'+n.toLocaleString('id-ID');
- const call=async body=>{const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(body),credentials:'omit',signal:AbortSignal.timeout(body.action==='checkoutProof'?90000:25000)});if(!r.ok)throw fail();return r.json();};
+ const request=async(body,signal)=>{const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(body),credentials:'omit',signal});if(!r.ok)throw fail();return r.json();};
+ const call=body=>request(body,AbortSignal.timeout(25000));
+ // Bound the whole proof request (including reading JSON), not just response headers.
+ const proofLimit=90000;
+ const callProof=async(body,onTick)=>{
+  const controller=new AbortController(),deadline=performance.now()+proofLimit;
+  let expired=false,timer,interval;
+  const timeoutError=()=>Object.assign(Error('Proof confirmation deadline exceeded'),{name:'ProofTimeout'});
+  const expire=()=>{expired=true;controller.abort();};
+  const limit=new Promise((_,reject)=>{timer=setTimeout(()=>{expire();reject(timeoutError());},proofLimit);});
+  try{
+   onTick(Math.ceil(proofLimit/1000));
+   interval=setInterval(()=>onTick(Math.max(0,Math.ceil((deadline-performance.now())/1000))),250);
+   const response=await Promise.race([request(body,controller.signal),limit]);
+   if(expired||performance.now()>=deadline){expire();throw timeoutError();}
+   return response;
+  }catch(error){
+   if(expired||performance.now()>=deadline){expire();throw timeoutError();}
+   throw error;
+  }finally{clearTimeout(timer);clearInterval(interval);}
+ };
  const support=(id)=>{const a=el('a',L('Hubungi admin via WhatsApp','Contact support via WhatsApp'));a.href='https://wa.me/6281295733476?text='+encodeURIComponent(L('Konfirmasi pesanan: ','Order reference: ')+id);a.target='_blank';a.rel='noopener noreferrer';return a;};
  const payment=(result)=>{
   const section=el('section');section.append(el('h3',rc20T("Instruksi pembayaran")),el('p',rc20T("Referensi: ")+result.id),el('p',rc20T("Total: ")+money(result.total)));
   const label=el('label',rc20T("Metode pembayaran")),select=el('select');for(const method of ['BCA','QRIS']){const o=el('option',method);o.value=method;select.append(o);}label.append(select);section.append(label);
   const instructions=el('div');section.append(instructions);
   const draw=()=>{instructions.replaceChildren();if(demo){instructions.append(el('p',L('SIMULASI — jangan transfer dana.','TEST ONLY — do not transfer funds.')));return;}if(select.value==='BCA'){instructions.append(el('p','BCA: 6282072013 — Dian Purna Nugraha'));}else{const img=el('img');img.src=document.getElementById('dp-qr-original')?.src||'assets/img/payments/qris-epicpicks.png';img.alt='QRIS Epicpicks';img.width=220;img.addEventListener('error',()=>{img.replaceWith(el('p',L('QRIS tidak tersedia. Jangan bayar melalui QRIS.','QRIS unavailable. Do not pay using QRIS.')));});img.style.maxWidth='100%';instructions.append(el('p','QRIS — Epicpicks'),img);}instructions.append(el('p',rc20T("Periksa nama penerima dan bayar sesuai nominal. Pembayaran belum terverifikasi.")));};select.addEventListener('change',draw);draw();
-  if(result.proofToken){const file=el('input');file.type='file';file.accept='image/png,image/jpeg';const button=el('button',rc20T("Kirim bukti pembayaran"));button.type='button';button.className='dp-buy';const status=el('p');let pendingProof=null;status.setAttribute('role','status');section.append(el('p',rc20T("PNG/JPEG maksimal 1 MB setelah kompresi otomatis. Pastikan tulisan tetap terbaca.")),file,button,status);button.addEventListener('click',async()=>{let f=file.files[0];if(!f||!['image/png','image/jpeg'].includes(f.type)){status.textContent=rc20T("Pilih PNG/JPEG maksimal 1 MB.");return;}button.disabled=true;file.disabled=true;select.disabled=true;busy(true);status.textContent=L('Mengunggah atau mengonfirmasi bukti…','Uploading or confirming proof…');try{if(!pendingProof){f=await rc20PrepareProof(f);const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result.split(',')[1]);reader.onerror=reject;reader.readAsDataURL(f);});pendingProof={action:'checkoutProof',token:result.proofToken,mime:f.type,data,method:select.value};}const r=await call(pendingProof);if(!r.ok)throw fail();status.textContent=rc20T("Bukti diterima. Menunggu verifikasi admin.");file.disabled=true;select.disabled=true;}catch(e){status.textContent=L('Bukti belum dapat dikonfirmasi. Jangan bayar ulang; hubungi admin dengan referensi pesanan.','Proof not confirmed. Do not pay again; contact support with your order reference.');button.disabled=false;if(pendingProof){button.textContent=L('Coba konfirmasi lagi','Retry confirmation');}else{status.textContent=e.message||rc20T('Upload gagal.');file.disabled=false;select.disabled=false;}}finally{busy(false);}});}section.append(support(result.id));return section;
+  if(result.proofToken){
+   const file=el('input');file.type='file';file.accept='image/png,image/jpeg';
+   const button=el('button',rc20T("Kirim bukti pembayaran"));button.type='button';button.className='dp-buy';
+   const status=el('p'),countdown=el('p');countdown.hidden=true;countdown.setAttribute('aria-hidden','true');
+   let pendingProof=null,active=false,confirmed=false;
+   status.setAttribute('role','status');
+   section.append(el('p',rc20T("PNG/JPEG maksimal 1 MB setelah kompresi otomatis. Pastikan tulisan tetap terbaca.")),file,button,status,countdown);
+   button.addEventListener('click',async()=>{
+    if(active||confirmed)return;
+    let f=file.files[0];
+    if(!pendingProof&&(!f||!['image/png','image/jpeg'].includes(f.type))){status.textContent=rc20T("Pilih PNG/JPEG maksimal 1 MB.");return;}
+    active=true;button.disabled=true;file.disabled=true;select.disabled=true;busy(true);
+    try{
+     if(!pendingProof){
+      status.textContent=L('Menyiapkan bukti pembayaran…','Preparing payment proof…');
+      f=await rc20PrepareProof(f);
+      const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result.split(',')[1]);reader.onerror=reject;reader.onabort=reject;reader.readAsDataURL(f);});
+      pendingProof=Object.freeze({action:'checkoutProof',token:result.proofToken,mime:f.type,data,method:select.value});
+     }
+     status.textContent=L('Mengunggah atau mengonfirmasi bukti (maksimal 90 detik)…','Uploading or confirming proof (up to 90 seconds)…');
+     countdown.hidden=false;
+     const r=await callProof(pendingProof,seconds=>{countdown.textContent=L('Sisa waktu: ','Time remaining: ')+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');});
+     if(!r.ok)throw fail();
+     confirmed=true;
+     status.textContent=rc20T("Bukti diterima. Menunggu verifikasi admin.");
+    }catch(e){
+     button.disabled=false;
+     if(pendingProof){
+      status.textContent=e.name==='ProofTimeout'
+       ?L('Batas waktu 90 detik tercapai. Status bukti belum pasti. Jangan bayar ulang; coba konfirmasi lagi atau hubungi admin dengan referensi pesanan.','90-second timeout. Proof status is uncertain. Do not pay again; retry confirmation or contact support with your order reference.')
+       :L('Bukti belum dapat dikonfirmasi. Jangan bayar ulang; hubungi admin dengan referensi pesanan.','Proof not confirmed. Do not pay again; contact support with your order reference.');
+      button.textContent=L('Coba konfirmasi lagi','Retry confirmation');
+     }else{status.textContent=e.message||rc20T('Upload gagal.');file.disabled=false;select.disabled=false;}
+    }finally{countdown.hidden=true;countdown.textContent='';active=false;busy(false);}
+   });
+  }section.append(support(result.id));return section;
  };
  root.replaceChildren(el('p',rc20T("Memuat checkout...")));
  try{
