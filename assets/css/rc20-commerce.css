@@ -17,7 +17,7 @@
 /* RC20 Stable checkout presentation only. Scope to the dialog and recovery card. */
 .dp-page :is(.rc20-native-dialog,.rc20-recovery-card){
   --rc-surface:#fff;--rc-panel:#f4f7fb;--rc-text:#10233d;--rc-muted:#52647a;
-  --rc-border:#d6e0ec;--rc-primary:#174b9b;--rc-focus:#2469e2;
+  --rc-border:#d6e0ec;--rc-primary:#112b49;--rc-focus:#2469e2;
   --rc-green:#126a3e;--rc-green-bg:#eaf8ef;--rc-amber:#814b0c;--rc-amber-bg:#fff5e1;
   --rc-blue:#1e4d99;--rc-blue-bg:#eaf1ff;--rc-disabled:#e2e8f0;
   color:var(--rc-text);color-scheme:light
@@ -89,21 +89,37 @@
 .dp-page .rc20-recovery-card p{color:var(--rc-text);font-size:13px;margin:6px 0}
 .dp-page .rc20-recovery-card button{margin:8px 0 0;max-width:100%;text-align:left}
 .dp-page :is(.rc20-native-dialog,.rc20-recovery-card) [hidden],.dp-page .rc20-recovery-card[hidden]{display:none!important}
-@media(prefers-color-scheme:dark){
-  html:not([data-theme=light]) .dp-page :is(.rc20-native-dialog,.rc20-recovery-card){
-    --rc-surface:#15243a;--rc-panel:#1c304b;--rc-text:#f3f6fc;--rc-muted:#b6c7de;
-    --rc-border:#3b506c;--rc-primary:#245ec1;--rc-focus:#8ab7ff;--rc-disabled:#30445f;
-    --rc-green:#a2ebbb;--rc-green-bg:#153c2c;--rc-amber:#ffdd9c;--rc-amber-bg:#45331c;
-    --rc-blue:#c0d8ff;--rc-blue-bg:#233b63;color-scheme:dark
-  }
-}
-html[data-theme=dark] .dp-page :is(.rc20-native-dialog,.rc20-recovery-card){
-  --rc-surface:#15243a;--rc-panel:#1c304b;--rc-text:#f3f6fc;--rc-muted:#b6c7de;
-  --rc-border:#3b506c;--rc-primary:#245ec1;--rc-focus:#8ab7ff;--rc-disabled:#30445f;
-  --rc-green:#a2ebbb;--rc-green-bg:#153c2c;--rc-amber:#ffdd9c;--rc-amber-bg:#45331c;
-  --rc-blue:#c0d8ff;--rc-blue-bg:#233b63;color-scheme:dark
-}
 @media(max-width:480px){
   .dp-page .rc20-native-dialog{padding:14px;max-height:calc(100dvh - 20px);border-radius:15px;scrollbar-gutter:auto}
   .dp-page .rc20-native-dialog :is(.rc20-order-summary,.rc20-payment-summary,.rc20-payment-instructions,.rc20-upload){padding:11px}
+}
+
+/* Match the original Services dialog; deliberately light regardless of OS theme. */
+.dp-page :is(.dp-dialog,.rc20-native-dialog,.rc20-recovery-card){
+  --navy:#112b49;--muted:#66717d;--line:#e0e5eb;
+  --rc-surface:#fff;--rc-panel:#f5f8fc;--rc-text:#112b49;--rc-border:#e0e5eb;
+  color:#112b49;background:#fff;color-scheme:light;
+}
+.dp-page :is(.dp-dialog,.rc20-native-dialog){
+  box-sizing:border-box;width:calc(100% - 24px);max-width:540px;
+  max-height:90vh;max-height:90dvh;border-radius:16px;
+  border:1px solid var(--line);padding:20px;box-shadow:0 18px 55px #0f2a4d38;
+}
+.dp-page :is(.dp-dialog,.rc20-native-dialog)::backdrop{background:#0f2a4d80}
+.dp-page :is(.dp-dialog,.rc20-native-dialog) .dp-dialog-head{
+  align-items:center;gap:12px;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--line)
+}
+.dp-page :is(.dp-dialog,.rc20-native-dialog) .dp-dialog-head h2{font-size:19px;margin:0;color:var(--navy)}
+.dp-page :is(.dp-dialog,.rc20-native-dialog) .dp-close{
+  border:0;background:transparent;color:var(--navy);font-size:30px;line-height:1;
+  min-width:40px;min-height:40px;box-shadow:none
+}
+.dp-page :is(.dp-dialog,.rc20-native-dialog) .dp-buy:not(:disabled){background:#112b49;color:#fff}
+.dp-page .dp-cart-dialog .dp-total{background:#f5f8fc;border-radius:10px;padding:12px;margin:12px 0}
+.dp-page .rc20-native-dialog .rc20-consent{background:#fff;border-color:transparent;padding:8px 0;font-weight:600}
+.dp-page .rc20-native-dialog .rc20-consent:has(input:checked){border-color:transparent}
+.dp-page .rc20-native-dialog .rc20-consent input[type=checkbox]{accent-color:#112b49}
+.dp-page .rc20-recovery-card:not([hidden]){background:#f5f8fc}
+@media(max-width:480px){
+  .dp-page :is(.dp-dialog,.rc20-native-dialog){padding:14px}
 }
