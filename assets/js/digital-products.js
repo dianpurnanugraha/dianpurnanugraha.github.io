@@ -1,3 +1,5 @@
+window.rc20RenderRecovery?.();
+window.addEventListener('pageshow',()=>window.rc20RenderRecovery?.());
 window.portfolioRC18.ready.then(ok=>{if(!ok)return;
 (function(){'use strict';
 const prices=Object.fromEntries(window.portfolioRC18.items.filter(x=>x.kind==="DIGITAL").map(x=>[x.sku,x.price])),selected=new Set();
@@ -43,6 +45,7 @@ function render(){refreshInquiry();syncAddButtons();syncDock();count.textContent
 addButtons.forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.add;if(!Object.prototype.hasOwnProperty.call(prices,k))return;const already=selected.has(k);if(!already){selected.add(k);ref="";}const detail=b.closest('dialog');if(detail?.open)detail.close();render();$('dp-add-status').textContent=t(already?'inCart':'added')+' — '+t(k+'.title');queueDock();}));
 $('dp-cart-open').addEventListener('click',()=>{paying=false;render();msg.textContent='';cart.showModal();});
 $('dp-checkout-next').addEventListener('click',()=>{if(!selected.size||!window.portfolioRC18.ok)return;const config=window.RC20_CHECKOUT_CONFIG;
+ if(window.rc20RecoveryBlocked?.()){msg.textContent=document.documentElement.lang.toLowerCase().startsWith('en')?'Previous checkout unresolved. Close the cart and see the recovery reference above.':'Checkout sebelumnya belum selesai. Tutup keranjang dan lihat referensi pemulihan di atas.';return;}
  if(!config?.enabled){location.assign(window.portfolioRC18.url('digitalcart',[...selected]));return;}
  const en=document.documentElement.lang.toLowerCase().startsWith('en');
  if(!window.rc20ValidCheckoutEndpoint?.(config.endpoint)||typeof window.mountRC20Checkout!=='function'){msg.textContent=en?'Checkout temporarily unavailable.':'Checkout sementara tidak tersedia.';return;}
@@ -61,7 +64,7 @@ $('dp-back-cart').addEventListener('click',()=>{paying=false;msg.textContent='';
 page.querySelectorAll('input[name="dp-pay"]').forEach(r=>r.addEventListener('change',()=>refreshInquiry()));
 copy.addEventListener('click',async()=>{if(!paying||!selected.size)return;const text=orderText(t('summaryTitle'))+'\n'+t('noPaymentYet');try{await navigator.clipboard.writeText(text);msg.textContent=t('copied');}catch(e){msg.textContent=t('copyFail');}});
 const accountButton=$('dp-copy-account');accountButton?.addEventListener('click',async()=>{const account=accountButton.dataset.account;if(!account||accountButton.disabled)return;try{await navigator.clipboard.writeText(account);msg.textContent=t('accountCopied');}catch(e){msg.textContent=t('copyFail');}});
-document.querySelectorAll('.lang-btn').forEach(b=>b.addEventListener('click',()=>queueMicrotask(()=>{render();msg.textContent='';$('dp-add-status').textContent='';})));render();})();
+document.querySelectorAll('.lang-btn').forEach(b=>b.addEventListener('click',()=>queueMicrotask(()=>{render();window.rc20RenderRecovery?.();msg.textContent='';$('dp-add-status').textContent='';})));render();})();
 
 });
 

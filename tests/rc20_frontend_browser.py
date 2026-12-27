@@ -25,7 +25,7 @@ with sync_playwright() as p:
    if url.startswith('https://checkout.example.invalid/'):
     if r.request.method=='OPTIONS': return r.fulfill(status=204,headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'Content-Type','Access-Control-Allow-Methods':'POST, OPTIONS'})
     assert r.request.headers['content-type'].lower().startswith('text/plain'); data=json.loads(r.request.post_data);calls.append(data)
-    if data['action']=='checkoutBoot': result={'ok':True,'items':[{'sku':'dashboard','title':'Dashboard Uji','titleEN':'Test Dashboard','price':1 if mode['bad'] else 69000}],'total':1 if mode['bad'] else 69000,'nonce':'test-nonce','checkoutKey':'a'*64}
+    if data['action']=='checkoutBoot': result={'ok':True,'items':[{'sku':'dashboard','title':'Dashboard Uji','titleEN':'Test Dashboard','price':1 if mode['bad'] else 69000}],'total':1 if mode['bad'] else 69000,'nonce':'00000000-0000-4000-8000-000000000000','checkoutKey':'a'*64}
     elif data['action']=='checkoutSubmit': result={'ok':not mode['uncertain'],'id':'W-00000000-0000-4000-8000-000000000000','total':69000,'payNow':True,'proofToken':'mock-only'}
     else: result={'ok':not mode['proofUncertain'],'alreadySaved':not mode['proofUncertain']}
     return r.fulfill(content_type='application/json',headers={'Access-Control-Allow-Origin':'*'},body=json.dumps(result))
@@ -78,15 +78,48 @@ with sync_playwright() as p:
   page.get_by_text('Proof not confirmed.',exact=False).wait_for()
   assert page.locator('.rc20-native-dialog input[type=file]').is_disabled()
   mode['proofUncertain']=False
+  # Delay reading an otherwise successful response beyond the deadline.
+  # Ignore the abort in this synthetic response to prove late completion cannot update UI.
+  page.evaluate("""() => {
+    const realFetch=window.fetch;
+    let delay=true;
+    window.fetch=async (url,options)=>{
+      const response=await realFetch(url,options);
+      if(delay&&typeof options?.body==='string'&&JSON.parse(options.body).action==='checkoutProof'){
+        delay=false;
+        window.proofSignal=options.signal;
+        const saved=await response.json();
+        return {ok:response.ok,json:()=>new Promise(resolve=>{window.finishLateProof=()=>resolve(saved);})};
+      }
+      return response;
+    };
+  }""")
+  page.clock.install()
+  page.get_by_role('button',name='Retry confirmation').click()
+  page.wait_for_function('typeof window.finishLateProof === "function"')
+  assert page.get_by_text('Time remaining:',exact=False).is_visible()
+  assert page.locator('.rc20-native-dialog .dp-close').is_disabled()
+  page.clock.fast_forward(88000)
+  assert page.evaluate('window.proofSignal.aborted')==False
+  page.clock.fast_forward(2000)
+  page.get_by_text('90-second timeout.',exact=False).wait_for()
+  assert page.evaluate('window.proofSignal.aborted')==True
+  assert not page.get_by_text('Time remaining:',exact=False).is_visible()
+  assert page.get_by_role('button',name='Retry confirmation').is_enabled()
+  assert page.locator('.rc20-native-dialog input[type=file]').is_disabled()
+  page.evaluate('window.finishLateProof()')
+  assert page.get_by_text('90-second timeout.',exact=False).is_visible()
   page.get_by_role('button',name='Retry confirmation').click()
   page.get_by_text('Proof received. Awaiting admin verification.').wait_for()
-  a,b=[x for x in calls if x['action']=='checkoutProof'];assert a==b
+  a,b,c=[x for x in calls if x['action']=='checkoutProof'];assert a==b==c
   page.locator('.rc20-native-dialog .dp-close').click()
   print(f'PASS {width}px: metadata, language, dynamic detail, sale hold, price rejection, same-payload retry, proof, cart reset')
   # The server explicitly opens Full Edition; no actual order is submitted.
   items[1]['saleReleased']=True
   page.reload(wait_until='domcontentloaded')
   page.wait_for_function('window.portfolioRC18?.ok===true')
+  assert page.locator('#rc20-recovery').is_visible()
+  assert 'W-00000000-0000-4000-8000-000000000000' in page.locator('#rc20-recovery').inner_text()
   assert page.locator('[data-product=saham-risk-studio] [data-add=saham-risk-studio]').is_enabled()
   assert page.locator('#detail-saham-risk-studio [data-add=saham-risk-studio]').is_enabled()
   page.locator('[data-product=saham-risk-studio] [data-add=saham-risk-studio]').click()
@@ -98,6 +131,21 @@ with sync_playwright() as p:
   assert page.locator('[data-add=saham-risk-studio]').count()==0
   assert page.locator('[data-rc20-sale-hold]').count()==2
   del items[1]['saleReleased']
+  # Simulate interrupted order after the actual in-memory retry flow, then reload.
+  page.evaluate("sessionStorage.setItem('rc20.checkout.recovery.v1', JSON.stringify({id:'W-00000000-0000-4000-8000-000000000000',phase:'uncertain'}))")
+  page.reload(wait_until='domcontentloaded')
+  page.wait_for_function('window.portfolioRC18?.ok===true')
+  assert page.locator('#rc20-recovery').is_visible()
+  page.locator('[data-product=dashboard] [data-add]').click()
+  page.locator('#dp-cart-open').click()
+  before=len(calls)
+  page.locator('#dp-checkout-next').click()
+  assert len(calls)==before and not page.locator('.rc20-native-dialog').count()
+  assert page.locator('#dp-cart-message').inner_text()
+  page.locator('#dp-cart .dp-close').click()
+  page.locator('#rc20-recovery button').click()
+  assert not page.locator('#rc20-recovery').is_visible()
+  print(f'PASS {width}px: refresh recovery, blocked duplicate checkout, explicit support acknowledgement')
   print(f'PASS {width}px: strict boolean release, cart total, fail-closed string flag')
   page.close()
  browser.close()
