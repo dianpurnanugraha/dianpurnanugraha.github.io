@@ -56,7 +56,7 @@ $('dp-checkout-next').addEventListener('click',()=>{if(!selected.size||!window.p
  root.addEventListener('rc20-busy',e=>{close.disabled=e.detail===true;});
  root.addEventListener('rc20-order-created',()=>{created=true;selected.clear();ref='';paying=false;render();},{once:true});
  dialog.addEventListener('close',()=>{dialog.remove();if(!created&&selected.size)cart.showModal();else $('dp-cart-open').focus();},{once:true});
- cart.close();dialog.showModal();window.mountRC20Checkout(root,[...selected],config.endpoint,{expectedTotal:sum()});});
+ cart.close();dialog.showModal();window.mountRC20Checkout(root,[...selected],config.endpoint,{expectedTotal:sum(),fallbackUrl:window.portfolioRC18.url('digitalcart',[...selected])});});
 $('dp-back-cart').addEventListener('click',()=>{paying=false;msg.textContent='';render();$('dp-checkout-next').focus();});
 page.querySelectorAll('input[name="dp-pay"]').forEach(r=>r.addEventListener('change',()=>refreshInquiry()));
 copy.addEventListener('click',async()=>{if(!paying||!selected.size)return;const text=orderText(t('summaryTitle'))+'\n'+t('noPaymentYet');try{await navigator.clipboard.writeText(text);msg.textContent=t('copied');}catch(e){msg.textContent=t('copyFail');}});
