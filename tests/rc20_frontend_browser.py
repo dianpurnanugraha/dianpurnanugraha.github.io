@@ -25,7 +25,7 @@ with sync_playwright() as p:
    if url.startswith('https://checkout.example.invalid/'):
     if r.request.method=='OPTIONS': return r.fulfill(status=204,headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'Content-Type','Access-Control-Allow-Methods':'POST, OPTIONS'})
     assert r.request.headers['content-type'].lower().startswith('text/plain'); data=json.loads(r.request.post_data);calls.append(data)
-    if data['action']=='checkoutBoot': result={'ok':True,'items':[{'sku':'dashboard','title':'Dashboard Uji','titleEN':'Test Dashboard','price':1 if mode['bad'] else 69000}],'total':1 if mode['bad'] else 69000,'nonce':'test-nonce','checkoutKey':'a'*64}
+    if data['action']=='checkoutBoot': result={'ok':True,'items':[{'sku':'dashboard','title':'Dashboard Uji','titleEN':'Test Dashboard','price':1 if mode['bad'] else 69000}],'total':1 if mode['bad'] else 69000,'nonce':'00000000-0000-4000-8000-000000000000','checkoutKey':'a'*64}
     elif data['action']=='checkoutSubmit': result={'ok':not mode['uncertain'],'id':'W-00000000-0000-4000-8000-000000000000','total':69000,'payNow':True,'proofToken':'mock-only'}
     else: result={'ok':not mode['proofUncertain'],'alreadySaved':not mode['proofUncertain']}
     return r.fulfill(content_type='application/json',headers={'Access-Control-Allow-Origin':'*'},body=json.dumps(result))
@@ -118,6 +118,8 @@ with sync_playwright() as p:
   items[1]['saleReleased']=True
   page.reload(wait_until='domcontentloaded')
   page.wait_for_function('window.portfolioRC18?.ok===true')
+  assert page.locator('#rc20-recovery').is_visible()
+  assert 'W-00000000-0000-4000-8000-000000000000' in page.locator('#rc20-recovery').inner_text()
   assert page.locator('[data-product=saham-risk-studio] [data-add=saham-risk-studio]').is_enabled()
   assert page.locator('#detail-saham-risk-studio [data-add=saham-risk-studio]').is_enabled()
   page.locator('[data-product=saham-risk-studio] [data-add=saham-risk-studio]').click()
@@ -129,6 +131,21 @@ with sync_playwright() as p:
   assert page.locator('[data-add=saham-risk-studio]').count()==0
   assert page.locator('[data-rc20-sale-hold]').count()==2
   del items[1]['saleReleased']
+  # Simulate interrupted order after the actual in-memory retry flow, then reload.
+  page.evaluate("sessionStorage.setItem('rc20.checkout.recovery.v1', JSON.stringify({id:'W-00000000-0000-4000-8000-000000000000',phase:'uncertain'}))")
+  page.reload(wait_until='domcontentloaded')
+  page.wait_for_function('window.portfolioRC18?.ok===true')
+  assert page.locator('#rc20-recovery').is_visible()
+  page.locator('[data-product=dashboard] [data-add]').click()
+  page.locator('#dp-cart-open').click()
+  before=len(calls)
+  page.locator('#dp-checkout-next').click()
+  assert len(calls)==before and not page.locator('.rc20-native-dialog').count()
+  assert page.locator('#dp-cart-message').inner_text()
+  page.locator('#dp-cart .dp-close').click()
+  page.locator('#rc20-recovery button').click()
+  assert not page.locator('#rc20-recovery').is_visible()
+  print(f'PASS {width}px: refresh recovery, blocked duplicate checkout, explicit support acknowledgement')
   print(f'PASS {width}px: strict boolean release, cart total, fail-closed string flag')
   page.close()
  browser.close()
