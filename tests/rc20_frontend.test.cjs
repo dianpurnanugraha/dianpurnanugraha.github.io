@@ -36,11 +36,15 @@ test('English order, uncertain response retries identical payload, simulated pay
  await form.handlers.submit({preventDefault(){}});assert.ok(f.all(form).some(x=>x.textContent.startsWith('Order status uncertain')));
  await form.handlers.submit({preventDefault(){}});assert.deepEqual(f.calls[1],f.calls[2]);assert.ok(f.events.some(e=>e.type==='rc20-order-created'));assert.ok(f.all(f.root).some(x=>x.textContent.includes('TEST ONLY')));assert.ok(!f.all(f.root).some(x=>x.textContent.includes('6282072013')));
 });
-test('portfolio scripts preserve original and sale hold',()=>{
+test('portfolio scripts preserve original and fail-closed sale release',()=>{
  const html=read('digital-products.html'), cart=read('assets/js/digital-products.js'), catalog=read('assets/js/portfolio-catalog-rc18.js');
  assert.equal((html.match(/data-rc20-sale-hold="saham-risk-studio"/g)||[]).length,2);
  assert.ok(!html.includes('data-add="saham-risk-studio"'));
  assert.ok(cart.includes("if(!config?.enabled){location.assign(window.portfolioRC18.url('digitalcart',[...selected]));return;}"));
+ assert.ok(catalog.includes('const released=x.saleReleased===true;'));
+ assert.ok(catalog.includes("b.removeAttribute('data-rc20-sale-hold');b.dataset.add=x.sku;"));
+ assert.ok(catalog.includes("label.dataset.i18n='add'"));
+ assert.ok(html.includes('portfolio-catalog-rc18.js?v=20.6'));
  assert.ok(catalog.includes('window.rc20DecorateDigital?.(c,x,bind)'));
  assert.ok(catalog.includes('if(svc)updateServices()'));
  assert.ok(html.includes('portfolio-catalog-filters-rc184.js?v=18.4'));
