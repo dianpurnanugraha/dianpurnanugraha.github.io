@@ -15,7 +15,7 @@ png=base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42m
 with sync_playwright() as p:
  browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or None,args=['--no-sandbox'])
  for width in (360,1440):
-  page=browser.new_page(viewport={'width':width,'height':850})
+  page=browser.new_page(viewport={'width':width,'height':850},color_scheme='dark' if width==360 else 'light')
   calls=[]; mode={'bad':False,'uncertain':False,'proofUncertain':False}
   def route(r):
    url=r.request.url
@@ -62,16 +62,28 @@ with sync_playwright() as p:
   assert page.get_by_text('Test Dashboard — Rp69.000',exact=True).is_visible()
   page.locator('.rc20-checkout-form input[type=text]').first.fill('Dummy')
   page.locator('.rc20-checkout-form input[type=email]').fill('test@example.invalid')
-  page.locator('.rc20-checkout-form input[type=checkbox]').check()
+  consent=page.locator('.rc20-checkout-form input[type=checkbox]')
+  assert not consent.is_checked() and consent.evaluate('(e)=>e.required')
+  before=len(calls)
+  page.get_by_role('button',name='Place order').click()
+  assert len(calls)==before and consent.evaluate('(e)=>!e.validity.valid')
+  page.locator('.rc20-consent span').click()
+  assert consent.is_checked()
+  assert page.locator('.rc20-native-dialog .rc20-support').get_attribute('href').startswith('https://wa.me/')
+  assert page.locator('.rc20-native-dialog').evaluate("(e)=>getComputedStyle(e).colorScheme") == ('dark' if width==360 else 'light')
   mode['uncertain']=True
   page.get_by_role('button',name='Place order').click()
   page.get_by_text('Order status uncertain.',exact=False).wait_for()
   assert page.locator('.rc20-native-dialog .dp-close').is_disabled()
+  assert 'W-00000000-0000-4000-8000-000000000000' in page.locator('.rc20-native-dialog .rc20-support').get_attribute('href')
   mode['uncertain']=False
   page.get_by_role('button',name='Place order').click()
   page.get_by_text('Order recorded:',exact=False).wait_for()
   a,b=[x for x in calls if x['action']=='checkoutSubmit'];assert a==b
   assert page.locator('#dp-count').inner_text()=='0'
+  assert page.locator('.rc20-native-dialog select option').all_text_contents()==['BCA','QRIS']
+  assert 'W-00000000-0000-4000-8000-000000000000' in page.locator('.rc20-native-dialog .rc20-support').get_attribute('href')
+  assert page.locator('.rc20-upload-label input').count()==1
   page.locator('.rc20-native-dialog input[type=file]').set_input_files({'name':'dummy.png','mimeType':'image/png','buffer':png})
   mode['proofUncertain']=True
   page.get_by_role('button',name='Submit payment proof').click()
@@ -98,19 +110,26 @@ with sync_playwright() as p:
   page.get_by_role('button',name='Retry confirmation').click()
   page.wait_for_function('typeof window.finishLateProof === "function"')
   assert page.get_by_text('Time remaining:',exact=False).is_visible()
+  progress=page.locator('.rc20-time-progress')
+  assert progress.is_visible() and progress.evaluate('(e)=>e.max===90 && e.value>0 && e.value<=90')
   assert page.locator('.rc20-native-dialog .dp-close').is_disabled()
   page.clock.fast_forward(88000)
   assert page.evaluate('window.proofSignal.aborted')==False
+  assert progress.evaluate('(e)=>e.value<=2')
   page.clock.fast_forward(2000)
   page.get_by_text('90-second timeout.',exact=False).wait_for()
   assert page.evaluate('window.proofSignal.aborted')==True
   assert not page.get_by_text('Time remaining:',exact=False).is_visible()
+  assert not progress.is_visible()
+  assert page.locator('.rc20-upload .rc20-status.rc20-warning').is_visible()
   assert page.get_by_role('button',name='Retry confirmation').is_enabled()
   assert page.locator('.rc20-native-dialog input[type=file]').is_disabled()
   page.evaluate('window.finishLateProof()')
   assert page.get_by_text('90-second timeout.',exact=False).is_visible()
   page.get_by_role('button',name='Retry confirmation').click()
   page.get_by_text('Proof received. Awaiting admin verification.').wait_for()
+  assert page.locator('.rc20-upload .rc20-status.rc20-success').is_visible()
+  assert not progress.is_visible()
   a,b,c=[x for x in calls if x['action']=='checkoutProof'];assert a==b==c
   page.locator('.rc20-native-dialog .dp-close').click()
   print(f'PASS {width}px: metadata, language, dynamic detail, sale hold, price rejection, same-payload retry, proof, cart reset')
@@ -147,6 +166,17 @@ with sync_playwright() as p:
   assert not page.locator('#rc20-recovery').is_visible()
   print(f'PASS {width}px: refresh recovery, blocked duplicate checkout, explicit support acknowledgement')
   print(f'PASS {width}px: strict boolean release, cart total, fail-closed string flag')
+  page.evaluate("document.documentElement.lang='id'")
+  page.locator('#dp-cart-open').click()
+  page.locator('#dp-cart .dp-close').click()
+  # Check ID checkout labels again without writing a new order.
+  page.locator('#dp-cart-open').click()
+  page.evaluate("window.RC20_CHECKOUT_CONFIG={enabled:true,endpoint:'https://checkout.example.invalid/'}; if(!window.rc20UiTestMount){const m=window.mountRC20Checkout;window.mountRC20Checkout=(root,skus,endpoint,options)=>m(root,skus,endpoint,{...options,testMode:true});window.rc20UiTestMount=true;}")
+  page.locator('#dp-checkout-next').click()
+  page.get_by_text('Detail pemesanan',exact=True).wait_for()
+  assert page.get_by_text('Saya setuju data digunakan untuk memproses pesanan',exact=True).is_visible()
+  assert page.get_by_role('link',name='Hubungi admin via WhatsApp').last.is_visible()
+  print(f'PASS {width}px: ID/EN UI, required consent, support, countdown presentation and color scheme')
   page.close()
  browser.close()
 server.shutdown()
