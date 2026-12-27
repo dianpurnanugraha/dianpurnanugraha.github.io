@@ -10,6 +10,58 @@ async function rc20PrepareProof(file){
  for(let i=0;i<8;i++){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);const b=await new Promise(resolve=>c.toBlob(resolve,'image/jpeg',0.85));if(b&&b.size<=1048576)return b;scale*=0.8;}
  throw Error(rc20T("Gambar belum dapat dikompresi hingga 1 MB."));}finally{img.close();}
 }
+// Recovery stores only the public order reference and a local observation, never form data,
+// checkout/proof capabilities, proof images or payment state. Session scoped, not a server lookup.
+const rc20RecoveryKey='rc20.checkout.recovery.v1';
+const rc20NoncePattern=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
+const rc20RefValid=id=>typeof id==='string'&&id.startsWith('W-')&&rc20NoncePattern.test(id.slice(2));
+function rc20ReadRecovery(){
+ const raw=sessionStorage.getItem(rc20RecoveryKey);if(raw===null)return null;
+ const r=JSON.parse(raw);
+ if(!r||!rc20RefValid(r.id)||!['uncertain','recorded','proofReceived'].includes(r.phase))throw Error('Recovery unavailable');
+ return {id:r.id,phase:r.phase};
+}
+window.rc20RecoveryBlocked=()=>{try{const r=rc20ReadRecovery();return !!r&&r.phase!=='proofReceived';}catch{return true;}};
+function rc20Support(id,L){
+ const a=document.createElement('a');a.textContent=L('Hubungi admin via WhatsApp','Contact support via WhatsApp');
+ a.href='https://wa.me/6281295733476?text='+encodeURIComponent(id?L('Konfirmasi pesanan: ','Order reference: ')+id:L('Bantuan checkout','Checkout assistance'));a.target='_blank';a.rel='noopener noreferrer';return a;
+}
+window.rc20RenderRecovery=function(root=document.getElementById('rc20-recovery')){
+ if(!root)return;
+ const en=document.documentElement.lang.toLowerCase().startsWith('en'),L=(id,eng)=>en?eng:id;
+ const el=(tag,t)=>{const n=document.createElement(tag);n.textContent=t;return n;};
+ root.replaceChildren();root.hidden=true;
+ let r;try{r=rc20ReadRecovery();}catch{
+  root.hidden=false;root.append(el('p',L('Pemulihan checkout tidak tersedia. Jangan buat pesanan baru sampai status lama diperiksa admin.','Checkout recovery unavailable. Do not place a new order until support checks the previous status.')),rc20Support('',L));return;
+ }
+ if(!r)return;
+ root.hidden=false;
+ const message=r.phase==='uncertain'
+  ?L('Referensi percobaan pesanan (belum dikonfirmasi): ','Attempted order reference (not confirmed): ')
+  :L('Referensi pesanan terakhir: ','Last order reference: ');
+ const detail=r.phase==='proofReceived'
+  ?L('Bukti telah diterima pada sesi sebelumnya. Pembayaran masih menunggu verifikasi admin.','Proof was received earlier in this session. Payment still awaits admin verification.')
+  :L('Status belum selesai. Jangan bayar ulang atau membuat pesanan duplikat; hubungi admin menggunakan referensi ini.','Status is unresolved. Do not pay again or create a duplicate order; contact support with this reference.');
+ root.append(el('p',message+r.id),el('p',detail),rc20Support(r.id,L));
+ if(r.phase!=='proofReceived'){
+  const button=el('button',L('Admin sudah memeriksa — mulai pesanan baru','Support has checked — start a new order'));button.type='button';button.className='dp-copy-account';
+  button.addEventListener('click',()=>{try{
+   const current=rc20ReadRecovery();
+   if(current&&current.id===r.id&&current.phase===r.phase)sessionStorage.removeItem(rc20RecoveryKey);
+   window.rc20RenderRecovery(root);
+   window.rc20RenderRecovery();
+  }catch{window.rc20RenderRecovery(root);}});
+  root.append(el('p',L('Gunakan tombol ini hanya setelah admin memastikan pesanan lama tidak perlu dilanjutkan.','Use this only after support confirms the previous order does not need to continue.')),button);
+ }
+};
+function rc20WriteRecovery(id,phase){
+ if(!rc20RefValid(id))throw Error('Invalid reference');
+ sessionStorage.setItem(rc20RecoveryKey,JSON.stringify({id,phase}));
+ // Verify persistence before any initial write request.
+ const r=rc20ReadRecovery();if(!r||r.id!==id||r.phase!==phase)throw Error('Recovery unavailable');
+ window.rc20RenderRecovery();
+}
+function rc20ObserveRecovery(id,phase){try{rc20WriteRecovery(id,phase);}catch{/* Keep previous uncertain marker; never repeat a server write just to fix local state. */}}
 /* Native checkout, using existing server-authoritative order creation. */
 window.rc20ValidCheckoutEndpoint=function(endpoint){
  try{const u=new URL(endpoint);return u.protocol==='https:'&&!u.username&&!u.password&&!u.search&&!u.hash&&!/staging|preview|localhost/i.test(u.hostname);}catch{return false;}
@@ -24,17 +76,16 @@ window.mountRC20Checkout=async function(root,skus,endpoint,options={}){
  const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
  const money=n=>'Rp'+n.toLocaleString('id-ID');
  const request=async(body,signal)=>{const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(body),credentials:'omit',signal});if(!r.ok)throw fail();return r.json();};
- const call=body=>request(body,AbortSignal.timeout(25000));
- // Bound the whole proof request (including reading JSON), not just response headers.
+ // Deadline covers both fetch and JSON body; no late response can change the UI.
  const proofLimit=90000;
- const callProof=async(body,onTick)=>{
-  const controller=new AbortController(),deadline=performance.now()+proofLimit;
+ const bounded=async(body,ms,onTick=()=>{})=>{
+  const controller=new AbortController(),deadline=performance.now()+ms;
   let expired=false,timer,interval;
-  const timeoutError=()=>Object.assign(Error('Proof confirmation deadline exceeded'),{name:'ProofTimeout'});
+  const timeoutError=()=>Object.assign(Error('Checkout request deadline exceeded'),{name:body.action==='checkoutProof'?'ProofTimeout':'CheckoutTimeout'});
   const expire=()=>{expired=true;controller.abort();};
-  const limit=new Promise((_,reject)=>{timer=setTimeout(()=>{expire();reject(timeoutError());},proofLimit);});
+  const limit=new Promise((_,reject)=>{timer=setTimeout(()=>{expire();reject(timeoutError());},ms);});
   try{
-   onTick(Math.ceil(proofLimit/1000));
+   onTick(Math.ceil(ms/1000));
    interval=setInterval(()=>onTick(Math.max(0,Math.ceil((deadline-performance.now())/1000))),250);
    const response=await Promise.race([request(body,controller.signal),limit]);
    if(expired||performance.now()>=deadline){expire();throw timeoutError();}
@@ -44,7 +95,10 @@ window.mountRC20Checkout=async function(root,skus,endpoint,options={}){
    throw error;
   }finally{clearTimeout(timer);clearInterval(interval);}
  };
- const support=(id)=>{const a=el('a',L('Hubungi admin via WhatsApp','Contact support via WhatsApp'));a.href='https://wa.me/6281295733476?text='+encodeURIComponent(L('Konfirmasi pesanan: ','Order reference: ')+id);a.target='_blank';a.rel='noopener noreferrer';return a;};
+ const call=body=>bounded(body,25000);
+ const callProof=(body,onTick)=>bounded(body,proofLimit,onTick);
+ const support=id=>rc20Support(id,L);
+ if(window.rc20RecoveryBlocked()){window.rc20RenderRecovery(root);return;}
  const payment=(result)=>{
   const section=el('section');section.append(el('h3',rc20T("Instruksi pembayaran")),el('p',rc20T("Referensi: ")+result.id),el('p',rc20T("Total: ")+money(result.total)));
   const label=el('label',rc20T("Metode pembayaran")),select=el('select');for(const method of ['BCA','QRIS']){const o=el('option',method);o.value=method;select.append(o);}label.append(select);section.append(label);
@@ -72,54 +126,66 @@ window.mountRC20Checkout=async function(root,skus,endpoint,options={}){
      status.textContent=L('Mengunggah atau mengonfirmasi bukti (maksimal 90 detik)…','Uploading or confirming proof (up to 90 seconds)…');
      countdown.hidden=false;
      const r=await callProof(pendingProof,seconds=>{countdown.textContent=L('Sisa waktu: ','Time remaining: ')+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');});
-     if(!r.ok)throw fail();
-     confirmed=true;
+     if(!r||r.ok!==true)throw fail();
+     rc20ObserveRecovery(result.id,'proofReceived');
+     confirmed=true;pendingProof=null;
      status.textContent=rc20T("Bukti diterima. Menunggu verifikasi admin.");
     }catch(e){
      button.disabled=false;
      if(pendingProof){
-      status.textContent=e.name==='ProofTimeout'
+      status.textContent=e?.name==='ProofTimeout'
        ?L('Batas waktu 90 detik tercapai. Status bukti belum pasti. Jangan bayar ulang; coba konfirmasi lagi atau hubungi admin dengan referensi pesanan.','90-second timeout. Proof status is uncertain. Do not pay again; retry confirmation or contact support with your order reference.')
-       :L('Bukti belum dapat dikonfirmasi. Jangan bayar ulang; hubungi admin dengan referensi pesanan.','Proof not confirmed. Do not pay again; contact support with your order reference.');
+       :L('Bukti belum dapat dikonfirmasi. Izin unggah mungkin kedaluwarsa atau tidak tersedia. Jangan bayar ulang; hubungi admin dengan referensi pesanan.','Proof not confirmed. The grant may be expired or unavailable. Do not pay again; contact support with your order reference.');
       button.textContent=L('Coba konfirmasi lagi','Retry confirmation');
-     }else{status.textContent=e.message||rc20T('Upload gagal.');file.disabled=false;select.disabled=false;}
+     }else{status.textContent=e?.message||rc20T('Upload gagal.');file.disabled=false;select.disabled=false;}
     }finally{countdown.hidden=true;countdown.textContent='';active=false;busy(false);}
    });
   }section.append(support(result.id));return section;
  };
  root.replaceChildren(el('p',rc20T("Memuat checkout...")));
  try{
- const quote=await call({action:'checkoutBoot',items:skus.join(',')});if(!quote.ok)throw fail();
- if(!Array.isArray(quote.items)||(!demo&&!/^[a-f0-9]{64}$/.test(quote.checkoutKey||''))||typeof quote.nonce!=='string'||!quote.nonce||!Number.isSafeInteger(quote.total)||quote.total<=0||quote.items.length!==skus.length||new Set(quote.items.map(x=>x.sku)).size!==skus.length||quote.items.some(x=>!skus.includes(x.sku)||!Number.isSafeInteger(x.price)||x.price<=0)||quote.items.reduce((n,x)=>n+x.price,0)!==quote.total||quote.total!==options.expectedTotal)throw Error(rc20T("Kutipan harga tidak valid."));
+ const quoteStarted=performance.now();
+ const quote=await call({action:'checkoutBoot',items:skus.join(',')});if(!quote||quote.ok!==true)throw fail();
+ if(!Array.isArray(quote.items)||(!demo&&!/^[a-f0-9]{64}$/.test(quote.checkoutKey||''))||typeof quote.nonce!=='string'||!rc20NoncePattern.test(quote.nonce)||!Number.isSafeInteger(quote.total)||quote.total<=0||quote.items.length!==skus.length||new Set(quote.items.map(x=>x.sku)).size!==skus.length||quote.items.some(x=>!skus.includes(x.sku)||!Number.isSafeInteger(x.price)||x.price<=0)||quote.items.reduce((n,x)=>n+x.price,0)!==quote.total||quote.total!==options.expectedTotal)throw Error(rc20T("Kutipan harga tidak valid."));
  const form=el('form'),status=el('p'),list=el('ul');status.setAttribute('role','status');
  for(const item of quote.items)list.append(el('li',(en?(item.titleEN||item.title):item.title)+' — '+money(item.price)));
  const field=(label,type,max,required=true)=>{const l=el('label',label),i=el('input');i.type=type;i.maxLength=max;i.required=required;l.append(i);form.append(l);return i;};
  form.className='rc20-checkout-form';const name=field(rc20T("Nama"),'text',100),email=field('Email','email',254),topic=field(rc20T("Catatan (opsional)"),'text',1000,false);name.autocomplete='name';email.autocomplete='email';
  const consent=field(rc20T("Saya setuju data digunakan untuk memproses pesanan"),'checkbox',1);const submit=el('button',rc20T("Buat pesanan"));submit.type='submit';submit.className='dp-buy';form.append(submit,status);
  root.replaceChildren(list,el('p',rc20T("Total: ")+money(quote.total)),form);
- let submitting=false, payload;
+ let submitting=false,finished=false,payload;
+ const expectedId='W-'+quote.nonce;
  form.addEventListener('submit',async e=>{
-  e.preventDefault();if(submitting)return;submitting=true;submit.disabled=true;busy(true);
-  if(!payload)payload={action:'checkoutSubmit',checkoutKey:quote.checkoutKey,form:{mode:'digitalcart',nonce:quote.nonce,name:name.value,email:email.value,topic:topic.value,honey:'',consent:consent.checked}};
+  e.preventDefault();if(submitting||finished)return;
+  if(!payload){
+   // The server's initial quote expires after 10 minutes. Stop stale fresh submissions
+   // before any network write; this never prevents an identical uncertain retry.
+   if(performance.now()-quoteStarted>=540000){status.textContent=L('Kutipan kedaluwarsa. Tutup checkout dan buka kembali untuk harga terbaru. Belum ada pesanan dikirim.','Quote expired. Close and reopen checkout for a fresh quote. No order was sent.');return;}
+   if(window.rc20RecoveryBlocked()){status.textContent=L('Pesanan sebelumnya belum selesai. Hubungi admin sebelum melanjutkan.','Previous order unresolved. Contact support before continuing.');return;}
+   try{rc20WriteRecovery(expectedId,'uncertain');}catch{status.textContent=L('Penyimpanan pemulihan tidak tersedia. Pesanan belum dikirim. Hubungi admin.','Recovery storage unavailable. Order was not sent. Contact support.');return;}
+   payload=Object.freeze({action:'checkoutSubmit',checkoutKey:quote.checkoutKey,form:Object.freeze({mode:'digitalcart',nonce:quote.nonce,name:name.value,email:email.value,topic:topic.value,honey:'',consent:consent.checked})});
+  }
+  submitting=true;submit.disabled=true;busy(true);
   for(const field of [name,email,topic,consent])field.disabled=true;
   try{
    const result=await call(payload);
-   if(!result.ok||typeof result.id!=='string'||!/^W-[a-f0-9-]{36}$/i.test(result.id))throw fail();
+   if(!result||result.ok!==true||result.id!==expectedId)throw fail();
+   finished=true;rc20ObserveRecovery(result.id,'recorded');
    root.replaceChildren(el('p',rc20T("Pesanan tercatat: ")+result.id));
    root.dispatchEvent(new CustomEvent('rc20-order-created'));
-   if(result.payNow===true&&Number.isSafeInteger(result.total)&&result.total===quote.total)root.append(payment(result));
+   if(result.payNow===true&&Number.isSafeInteger(result.total)&&result.total===quote.total&&(demo?typeof result.proofToken==='string'&&!!result.proofToken:/^[a-f0-9]{64}$/.test(result.proofToken||'')))root.append(payment(result));
    else root.append(el('p',rc20T("Tunggu konfirmasi admin. Jangan melakukan pembayaran dahulu.")),support(result.id));
    busy(false);
   }catch(err){
-   status.textContent=L('Status pesanan belum pasti. Ulangi pengiriman yang sama; jangan membuat pesanan baru atau membayar.','Order status uncertain. Retry this same submission; do not create another order or pay.');
+   status.textContent=L('Status pesanan belum pasti. Ulangi pengiriman yang sama; jangan membuat pesanan baru atau membayar. Referensi percobaan: ','Order status uncertain. Retry this same submission; do not create another order or pay. Attempted reference: ')+expectedId;
    submitting=false;submit.disabled=false;busy(true);
    if(!form.querySelector('.rc20-uncertain-exit')){
     const exit=el('button',L('Tutup dan hubungi admin','Close and contact support'));exit.type='button';exit.className='rc20-uncertain-exit dp-copy-account';
-    exit.onclick=()=>{root.dispatchEvent(new CustomEvent('rc20-order-created'));root.replaceChildren(el('p',L('Hubungi admin sebelum membuat pesanan baru.','Contact support before creating another order.')));busy(false);};form.append(exit);
+    exit.onclick=()=>{if(submitting||finished)return;finished=true;root.dispatchEvent(new CustomEvent('rc20-order-created'));root.replaceChildren(el('p',L('Hubungi admin sebelum membuat pesanan baru. Referensi percobaan: ','Contact support before creating another order. Attempted reference: ')+expectedId),support(expectedId));busy(false);};form.append(exit);
    }
   }
  });
- }catch(err){root.replaceChildren(el('p',err.message||rc20T("Checkout tidak tersedia")));
+ }catch(err){root.replaceChildren(el('p',err?.message||rc20T("Checkout tidak tersedia")));
   // Explicit fallback only before submitting an order; never redirect an uncertain submission.
   if(options.fallbackUrl&&typeof options.fallbackUrl==='string'&&options.fallbackUrl.startsWith('https://script.google.com/macros/s/AKfycbz2tnu6gDUt_Adaa4F6jsjxGg6BbXGt40uV5T9IKmhdS_pLyKAhofh-P4jtHnH_iyy1/exec?')){
    const a=el('a',L('Gunakan checkout cadangan','Use backup checkout'));a.href=options.fallbackUrl;root.append(a);
