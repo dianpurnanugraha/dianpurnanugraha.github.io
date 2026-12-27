@@ -24,8 +24,8 @@ with sync_playwright() as p:
    if url.startswith('https://images.invalid/'): return r.fulfill(content_type='image/png',body=png)
    if url.startswith('https://checkout.example.invalid/'):
     if r.request.method=='OPTIONS': return r.fulfill(status=204,headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'Content-Type','Access-Control-Allow-Methods':'POST, OPTIONS'})
-    data=r.request.post_data_json;calls.append(data)
-    if data['action']=='checkoutBoot': result={'ok':True,'items':[{'sku':'dashboard','title':'Dashboard Uji','titleEN':'Test Dashboard','price':1 if mode['bad'] else 69000}],'total':1 if mode['bad'] else 69000,'nonce':'test-nonce'}
+    assert r.request.headers['content-type'].lower().startswith('text/plain'); data=json.loads(r.request.post_data);calls.append(data)
+    if data['action']=='checkoutBoot': result={'ok':True,'items':[{'sku':'dashboard','title':'Dashboard Uji','titleEN':'Test Dashboard','price':1 if mode['bad'] else 69000}],'total':1 if mode['bad'] else 69000,'nonce':'test-nonce','checkoutKey':'a'*64}
     elif data['action']=='checkoutSubmit': result={'ok':not mode['uncertain'],'id':'W-00000000-0000-4000-8000-000000000000','total':69000,'payNow':True,'proofToken':'mock-only'}
     else: result={'ok':True}
     return r.fulfill(content_type='application/json',headers={'Access-Control-Allow-Origin':'*'},body=json.dumps(result))
@@ -46,7 +46,8 @@ with sync_playwright() as p:
   page.locator('[data-product=dashboard] [data-add]').click()
   page.locator('#dp-cart-open').click()
   assert page.locator('#dp-total').inner_text()=='Rp69.000'
-  assert page.evaluate('window.RC20_CHECKOUT_CONFIG.enabled')==False
+  assert page.evaluate('window.RC20_CHECKOUT_CONFIG.enabled')==True
+  assert page.evaluate('window.RC20_CHECKOUT_CONFIG.endpoint')=='https://script.google.com/macros/s/AKfycbz2tnu6gDUt_Adaa4F6jsjxGg6BbXGt40uV5T9IKmhdS_pLyKAhofh-P4jtHnH_iyy1/exec'
   # Test the gated integration with a mocked endpoint and no payment network.
   page.evaluate("""const mount=window.mountRC20Checkout;window.mountRC20Checkout=(root,skus,endpoint,options)=>mount(root,skus,endpoint,{...options,testMode:true});window.RC20_CHECKOUT_CONFIG={enabled:true,endpoint:'https://checkout.example.invalid/'}""")
   mode['bad']=True
