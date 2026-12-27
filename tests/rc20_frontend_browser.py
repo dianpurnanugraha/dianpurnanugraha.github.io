@@ -78,9 +78,40 @@ with sync_playwright() as p:
   page.get_by_text('Proof not confirmed.',exact=False).wait_for()
   assert page.locator('.rc20-native-dialog input[type=file]').is_disabled()
   mode['proofUncertain']=False
+  # Delay reading an otherwise successful response beyond the deadline.
+  # Ignore the abort in this synthetic response to prove late completion cannot update UI.
+  page.evaluate("""() => {
+    const realFetch=window.fetch;
+    let delay=true;
+    window.fetch=async (url,options)=>{
+      const response=await realFetch(url,options);
+      if(delay&&typeof options?.body==='string'&&JSON.parse(options.body).action==='checkoutProof'){
+        delay=false;
+        window.proofSignal=options.signal;
+        const saved=await response.json();
+        return {ok:response.ok,json:()=>new Promise(resolve=>{window.finishLateProof=()=>resolve(saved);})};
+      }
+      return response;
+    };
+  }""")
+  page.clock.install()
+  page.get_by_role('button',name='Retry confirmation').click()
+  page.wait_for_function('typeof window.finishLateProof === "function"')
+  assert page.get_by_text('Time remaining:',exact=False).is_visible()
+  assert page.locator('.rc20-native-dialog .dp-close').is_disabled()
+  page.clock.fast_forward(88000)
+  assert page.evaluate('window.proofSignal.aborted')==False
+  page.clock.fast_forward(2000)
+  page.get_by_text('90-second timeout.',exact=False).wait_for()
+  assert page.evaluate('window.proofSignal.aborted')==True
+  assert not page.get_by_text('Time remaining:',exact=False).is_visible()
+  assert page.get_by_role('button',name='Retry confirmation').is_enabled()
+  assert page.locator('.rc20-native-dialog input[type=file]').is_disabled()
+  page.evaluate('window.finishLateProof()')
+  assert page.get_by_text('90-second timeout.',exact=False).is_visible()
   page.get_by_role('button',name='Retry confirmation').click()
   page.get_by_text('Proof received. Awaiting admin verification.').wait_for()
-  a,b=[x for x in calls if x['action']=='checkoutProof'];assert a==b
+  a,b,c=[x for x in calls if x['action']=='checkoutProof'];assert a==b==c
   page.locator('.rc20-native-dialog .dp-close').click()
   print(f'PASS {width}px: metadata, language, dynamic detail, sale hold, price rejection, same-payload retry, proof, cart reset')
   # The server explicitly opens Full Edition; no actual order is submitted.
