@@ -195,3 +195,27 @@ test('production payNow is fail-closed for malformed proof token',async()=>{
  const form=f.all(f.root).find(x=>x.tag==='form');await form.handlers.submit({preventDefault(){}});
  assert.ok(f.all(f.root).some(x=>x.textContent.includes('Do not pay yet')));assert.ok(!f.all(f.root).some(x=>x.tag==='select'||x.type==='file'));
 });
+
+test('checkout UI preserves required consent and support reference without a new request',async()=>{
+ const f=await orderFixture({uncertain:true,lang:'en'});
+ const consent=f.all(f.form).find(x=>x.type==='checkbox');
+ assert.equal(consent.required,true);assert.notEqual(consent.checked,true);
+ assert.ok(f.all(f.form).some(x=>x.className==='rc20-consent'&&x.children.includes(consent)));
+ const support=f.all(f.root).find(x=>x.tag==='a'&&x.className==='rc20-support');
+ assert.ok(support.href.startsWith('https://wa.me/'));assert.ok(!support.href.includes(ref));
+ await f.form.handlers.submit({preventDefault(){}});
+ assert.ok(support.href.includes(ref));assert.equal(f.calls.length,2);
+ assert.ok(f.all(f.form).some(x=>x.className==='rc20-status rc20-warning'));
+});
+
+test('countdown progress reflects remaining time and resets after proof confirmation',async()=>{
+ const clock=fakeClock(),f=await proofFixture({proofMode:'body',lang:'en',clock});
+ const progress=f.all(f.root).find(x=>x.tag==='progress'),timer=f.all(f.root).find(x=>x.className==='rc20-timer');
+ assert.equal(progress.max,90);assert.equal(timer.hidden,true);
+ const request=f.button.handlers.click();await flush();
+ assert.equal(progress.value,90);assert.equal(timer.hidden,false);
+ clock.advance(30000);assert.equal(progress.value,60);
+ f.late[0]();await request;
+ assert.equal(progress.value,0);assert.equal(timer.hidden,true);
+ assert.ok(f.all(f.root).some(x=>x.className==='rc20-status rc20-success'&&x.textContent.startsWith('Proof received')));
+});
