@@ -24,6 +24,8 @@ Estimasi DP mengikuti nilai penawaran; ketentuan akhir, jadwal, revisi dan pemba
 
 Pembayaran dan pengiriman file diverifikasi secara manual. Referensi pesanan lokal bukan bukti pembayaran. Keranjang mendukung ringkasan pesanan dan pilihan pembayaran.
 
+Saham Risk Studio — Full Edition memiliki jalur akses online Native License yang terpisah dari checkout, menggunakan Apps Script. Kode dan tautan login diberikan admin secara privat kepada pemegang lisensi yang sah; fitur ini tidak mengubah status penjualan atau verifikasi pembayaran. Lihat [catatan integrasi RC20](docs/RC20-FRONTEND.md).
+
 ## Free Business Tools
 
 [Tools](tools.html) berisi enam aplikasi lokal dengan navigasi tab (satu aplikasi tampil pada satu waktu; input dan hasil dipertahankan saat berpindah tab dalam halaman): Profit Calculator, ROAS Simulator, Invoice/Delivery Note/Quotation (print/PDF), Inventory (localStorage + CSV), Data Converter (CSV/TSV UTF-8), Barcode Code 39 & QR Code ASCII (SVG). Tarif manual, hasil estimasi. XLSX harus dikonversi ke CSV dahulu. Tidak ada backend Tools; inventaris tidak sinkron antarperangkat. QR encoder MIT/Apache attribution: `assets/js/qr-encoder.js` dan `assets/js/QR-LICENSE.txt`.
