@@ -1,6 +1,23 @@
-# RC20.5 Dev10 frontend integration (draft)
-- Uses existing catalog data/JSONP, filter, page design and legacy checkout. Optional RC20 thumbnail, gallery (up to five HTTPS images), detail and version render with textContent. Native checkout is gated OFF by default; no staging URL or relay secret committed.
-- Risk Studio sale hold is explicit on both static and dynamically generated buttons until legal clearance and product release approval. Other SKUs retain RC19 fallback. This branch does not change production.
-- Native checkout validates quoted SKUs and total against selection, accepts server-authoritative order ID, prevents parallel submissions, retries the same payload after an uncertain response, and clears the cart on confirmed order. Proof compression remains local. No payment is automatically verified.
-- Testing: `node --test tests/rc20_frontend.test.cjs` (4 cases); `node --check` on changed JavaScript. Browser fixture `python tests/rc20_frontend_browser.py` requires Python Playwright and installed Chromium (optional CHROMIUM_PATH). It intercepts all network requests other than its own local static server. Browser run NOT passed yet: chromium executable unavailable in the current environment. Do not infer responsive or integrated live testing from mock tests.
-- Before opt-in: verify staging isolation (including dummy-only catalog, no actual SKU orders), audit production gateway/relay configuration, test private file and real email delivery using owner-controlled test address, verify Cloudflare Access activation and revocation without weakening policies, complete desktop/mobile browser regression, validate product payment recipients/QR, verify rollback and obtain legal approval for Risk Studio. Use a verified production HTTPS Worker URL in rc20-checkout-config.js only during approved cutover. Never use browser-visible credentials or staging to accept real orders. Direct gateway authorization and rate limiting are server-side controls; the client gate is not an authorization boundary.
+# RC20 Stable — frontend and Native License integration
+
+Status recorded 2026-12-28. Checkout and license authorization are independent.
+
+| Component | Scope |
+| --- | --- |
+| Public checkout Gateway @11 | Existing direct production checkout; exact endpoint in `assets/js/rc20-checkout-config.js`; unchanged |
+| Portofolio Management Admin @14 | Existing private operations, manual payment verification and Native license administration |
+| Native License Gateway PRODUCTION @1 | Separate Apps Script customer login for Saham Risk Studio Full Edition |
+| Legacy Cloudflare access | Separate historical access path; not disabled or migrated automatically |
+
+- The existing catalog, JSONP, filters, media and bilingual checkout are retained. Direct checkout is enabled in the committed production configuration; server-side authorization and release controls remain authoritative.
+- Checkout validates the quoted selection and total, accepts the server order reference, prevents parallel submission, retries immutable payloads after uncertain responses, and preserves recovery references across refresh. Proof upload has a 90-second deadline and abort/late-response protection. No payment is automatically verified.
+- Risk Studio sale hold remains explicit; dynamic release requires strict approved boolean values from the existing catalog controls. Native licensing does not authorize sale or change price, file availability, legal gates, product flags, checkout endpoint, or other products.
+- Eligible verified orders are handled in Admin. The owner provides the Native login link and code privately; there is no automatic license email or public download. The hosted login uses Apps Script HTML Service rather than a Worker/Cloudflare Access dependency. Existing entitlements are not automatically migrated. Up to two browser profiles; access can be revoked but downloaded/offline HTML is not DRM-protected. Users move local data with JSON backup/import.
+- No Native license secret, private Apps Script ID, database ID, admin URL, customer data, or paid source belongs in this public repository. The public frontend neither creates licenses nor calls the Native license admin API. Keep the production login link out of the public catalog until the owner approves a public-facing release; only distribute it to intended licensees.
+- Retain the previous legacy access until separately authorized; do not change DNS or Cloudflare. A Native rollback involves only the private Admin / license Gateway configuration and backups. Do not touch checkout Gateway @11 or transaction records.
+
+## Regression
+
+`node --test tests/rc20_frontend.test.cjs` checks the exact production checkout endpoint, sale gates, consent, recovery, idempotency, proof deadline and countdown. `python tests/rc20_frontend_browser.py` uses Chromium/Playwright and intercepts external requests so no real orders or payments occur. These are local frontend tests, not live order fulfillment or proof of legal approval.
+
+Separate Native staging validation and production connection checks do not establish first-customer delivery, cross-browser portability or full service availability. Keep the Risk Studio release gate in place until the owner approves technical and legal release.
