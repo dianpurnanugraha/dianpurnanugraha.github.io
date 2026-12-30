@@ -1,6 +1,11 @@
 /* ===================== KAMUS HALAMAN: insight.html ===================== */
 window.I18N_PAGE = {
   id: {
+    'post12.category': "Karier",
+    'post12.title': "Ketika Memaksakan Diri Bertahan dalam Bisnis Bukan Lagi Pilihan Terbaik",
+    'post12.desc': "Refleksi Perjalanan Wirausaha, Mitigasi Risiko Finansial, dan Adaptasi terhadap Ketidakpastian Ekonomi.",
+    'post12.date': "29 Des 2026",
+    'post12.readtime': "13 menit baca",
     'post11.category': "Operations",
     'post11.title': "Ketika Bisnis Menjadi Instrumen Akumulasi Kekayaan Pribadi, Bukan Pertumbuhan dan Kesejahteraan Bersama",
     'post11.desc': "Refleksi kritis tentang etika bisnis, kepemimpinan, risiko eksploitasi tenaga kerja, transparansi keuangan, dan tanggung jawab pemilik modal.",
@@ -87,6 +92,11 @@ window.I18N_PAGE = {
     'connect.footerNote': 'Berbasis Pengalaman &nbsp;•&nbsp; Praktis &nbsp;•&nbsp; Terus Diperbarui'
   },
   en: {
+    'post12.category': "Career",
+    'post12.title': "When Forcing a Business to Continue Is No Longer the Best Choice",
+    'post12.desc': "Reflections on Entrepreneurship, Financial Risk Mitigation, and Adaptation to Economic Uncertainty.",
+    'post12.date': "29 Dec 2026",
+    'post12.readtime': "14 min read",
     'post11.category': "Operations",
     'post11.title': "When Business Becomes an Instrument of Personal Wealth Accumulation, Not Shared Growth and Well-Being",
     'post11.desc': "A critical reflection on business ethics, leadership, labour exploitation risks, financial transparency, and the responsibilities of capital owners.",
