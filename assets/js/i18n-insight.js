@@ -2,8 +2,8 @@
 window.I18N_PAGE = {
   id: {
     'post12.category': "Karier",
-    'post12.title': "Keberanian Memulai, Kebijaksanaan Mengubah Arah",
-    'post12.desc': "Perjalanan merintis toko online herbal sejak 2019, kembali bekerja pada 2024, dan mengelola risiko finansial melalui perubahan strategi serta usaha sampingan.",
+    'post12.title': "Ketika Memaksakan Diri Bertahan dalam Bisnis Bukan Lagi Pilihan Terbaik",
+    'post12.desc': "Refleksi Perjalanan Wirausaha, Mitigasi Risiko Finansial, dan Adaptasi terhadap Ketidakpastian Ekonomi.",
     'post12.date': "29 Des 2026",
     'post12.readtime': "13 menit baca",
     'post11.category': "Operations",
@@ -93,8 +93,8 @@ window.I18N_PAGE = {
   },
   en: {
     'post12.category': "Career",
-    'post12.title': "The Courage to Start, the Wisdom to Change Direction",
-    'post12.desc': "A journey from starting an online herbal store in 2019 to returning to employment in 2024 and managing financial risk through a strategic pivot and side business.",
+    'post12.title': "When Forcing a Business to Continue Is No Longer the Best Choice",
+    'post12.desc': "Reflections on Entrepreneurship, Financial Risk Mitigation, and Adaptation to Economic Uncertainty.",
     'post12.date': "29 Dec 2026",
     'post12.readtime': "14 min read",
     'post11.category': "Operations",
